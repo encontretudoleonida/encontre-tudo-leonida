@@ -76,6 +76,10 @@ iframe.yt{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#0
 #viewTabs{position:fixed;bottom:calc(12px + var(--safeB));left:50%;transform:translateX(-50%);z-index:40;display:flex;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px;box-shadow:0 10px 30px #000a}
 #viewTabs button{border-radius:999px;border:0;padding:11px 20px;font-weight:800;min-height:44px;white-space:nowrap}
 @media(max-width:420px){#viewTabs button{padding:10px 13px;font-size:14px}}
+#viewTabs #tabMusic{flex:none;padding:11px 15px}
+#tabMusic.invite{animation:musicPulse 2.2s ease-in-out infinite}
+@keyframes musicPulse{0%,100%{box-shadow:0 0 0 0 #ff5fa200}50%{box-shadow:0 0 0 5px #ff5fa255}}
+@media(prefers-reduced-motion:reduce){#tabMusic.invite{animation:none}}
 #feedView{display:none;position:fixed;inset:0;background:#000;z-index:20;flex-direction:column}
 #feedBar{padding:10px 10px 8px;background:linear-gradient(180deg,#170b33,#170b33f2);display:flex;gap:6px;flex-wrap:wrap;align-items:center;z-index:3}
 .chip{border-radius:999px;padding:8px 14px;font-weight:700;min-height:38px}
@@ -365,7 +369,7 @@ body.installed [data-install]{display:none!important}
    <button id="share" style="width:100%"></button>
    <div class="row"><input id="codeIn"><button id="codeApply"></button></div>
   </div>
-  <footer>Base e dados: <a href="https://github.com/fbritoferreira/gta6" target="_blank" rel="noopener">Open GTA 6 Map</a>, <a href="https://github.com/fbritoferreira/gta6/blob/main/LICENSE" target="_blank" rel="noopener">CC BY 4.0</a> — ruas e construções adaptadas e simplificadas por nível de zoom. Mapa feito por fãs, sem afiliação com Rockstar/Take-Two.</footer>
+  <footer>Base e dados: <a href="https://github.com/fbritoferreira/gta6" target="_blank" rel="noopener">Open GTA 6 Map</a>, <a href="https://github.com/fbritoferreira/gta6/blob/main/LICENSE" target="_blank" rel="noopener">CC BY 4.0</a> — ruas e construções adaptadas e simplificadas por nível de zoom. Mapa feito por fãs, sem afiliação com Rockstar/Take-Two. Música de fundo (botão 🎵 Som): tema original gerado no navegador, livre de direitos.</footer>
  </aside>
  <div id="scrim"></div>
  <div id="mapwrap"><canvas id="map"></canvas>
@@ -381,7 +385,7 @@ body.installed [data-install]{display:none!important}
  </div>
 </div>
 
-<nav id="viewTabs"><button id="tabMap" class="on"></button><button id="tabFeed"></button><button id="tabProg"></button><button id="tabCheat"></button></nav>
+<nav id="viewTabs"><button id="tabMap" class="on"></button><button id="tabFeed"></button><button id="tabProg"></button><button id="tabCheat"></button><button id="tabMusic" class="invite" aria-pressed="false">🔇 Som</button></nav>
 <section id="feedView">
  <div id="feedBar"></div>
  <div id="feedScroll"></div>
@@ -399,9 +403,9 @@ body.installed [data-install]{display:none!important}
 
 <script>
 var I18N={
-pt:{sub:'Mapa interativo de fãs · 9.640 pontos',search:'Buscar ponto, distrito ou categoria…',night:'🌙 Noite',day:'☀️ Dia',hide:'Esconder encontrados',share:'🔗 Copiar código de progresso',pasteCode:'Colar código de progresso…',apply:'Aplicar',found:'Marcar como encontrado',unfound:'Desmarcar encontrado',info:'📍 Detalhes',video:'🎬 Vídeos',coords:'Coordenadas',district:'Distrito',area:'Área',real:'Na vida real',watch:'Ver vídeos deste ponto no YouTube',creators:'Criadores famosos de GTA',paste:'Colar link de vídeo do YouTube para este ponto',save:'Salvar vídeo',onScreen:'pontos na tela',copied:'Código copiado! Cola ele depois pra recuperar seu progresso.',pointCopied:'Ponto copiado!',codeOk:'Progresso aplicado!',codeBad:'Código inválido.',map:'🗺️ Mapa',feed:'🎬 Feed',all:'Todos',seeMap:'📍 Ver no mapa',shareBtn:'🔗 Compartilhar',watchYt:'▶ Assistir no YouTube',onlyNew:'Só não encontrados',catVideo:'Vídeo da categoria',by:'por',filters:'☰ Filtros',emptyFeed:'Nenhum ponto com esse filtro. 😎',prog:'🏆 Platina',cheat:'🎮 Trapaças',creator:'🎥 Criadores',progTitle:'🏆 Progresso até platinar',progSub:'Baseado nos pontos que você marcou como encontrados neste mapa.',toPlat:'da platina',foundPts:'encontrados',leftPts:'faltam',catsDone:'categorias completas',distDone:'distritos completos',milesT:'Marcos até a platina',groupsT:'Por tipo',distT:'Por distrito',catsT:'Todas as categorias',almostT:'🔥 Quase lá — falta pouco',sortLeft:'Faltam menos',sortPct:'Maior %',sortAz:'A–Z',continueFeed:'🎬 Continuar no Feed — só o que falta',platDone:'🏆 PLATINADO! Leonida é sua, Bryan!',startMsg:'Marca os pontos que você encontrar no mapa ou no Feed e a barra sobe até a platina.',nextMile:'Faltam {n} pontos pro próximo marco: {p}% ({name}).',complete:'Completo ✓',tapHint:'Toca numa linha pra abrir no Feed só o que ainda falta dela.',leftOf:'faltam {n}',groups:{Collectibles:'Colecionáveis',Activities:'Atividades',Crime:'Crime',Places:'Lugares',Other:'Outros'}},
-en:{sub:'Fan interactive map · 9,640 points',search:'Search point, district or category…',night:'🌙 Night',day:'☀️ Day',hide:'Hide found',share:'🔗 Copy progress code',pasteCode:'Paste progress code…',apply:'Apply',found:'Mark as found',unfound:'Unmark found',info:'📍 Details',video:'🎬 Videos',coords:'Coordinates',district:'District',area:'Area',real:'Real life',watch:'Watch videos of this point on YouTube',creators:'Famous GTA creators',paste:'Paste a YouTube video link for this point',save:'Save video',onScreen:'points on screen',copied:'Code copied! Paste it later to restore your progress.',pointCopied:'Point copied!',codeOk:'Progress applied!',codeBad:'Invalid code.',map:'🗺️ Map',feed:'🎬 Feed',all:'All',seeMap:'📍 See on map',shareBtn:'🔗 Share',watchYt:'▶ Watch on YouTube',onlyNew:'Not found only',catVideo:'Category video',by:'by',filters:'☰ Filters',emptyFeed:'No points with this filter. 😎',prog:'🏆 Platinum',cheat:'🎮 Cheats',creator:'🎥 Creators',progTitle:'🏆 Progress to platinum',progSub:'Based on the points you marked as found on this map.',toPlat:'to platinum',foundPts:'found',leftPts:'left',catsDone:'categories complete',distDone:'districts complete',milesT:'Milestones to platinum',groupsT:'By type',distT:'By district',catsT:'All categories',almostT:'🔥 Almost there',sortLeft:'Fewest left',sortPct:'Highest %',sortAz:'A–Z',continueFeed:'🎬 Continue in the Feed — only what is left',platDone:'🏆 PLATINUM! Leonida is yours, Bryan!',startMsg:'Mark the points you find on the map or in the Feed and the bar climbs to platinum.',nextMile:'{n} points to the next milestone: {p}% ({name}).',complete:'Complete ✓',tapHint:'Tap a row to open in the Feed only what is still missing from it.',leftOf:'{n} left',groups:{Collectibles:'Collectibles',Activities:'Activities',Crime:'Crime',Places:'Places',Other:'Other'}},
-es:{sub:'Mapa interactivo de fans · 9.640 puntos',search:'Buscar punto, distrito o categoría…',night:'🌙 Noche',day:'☀️ Día',hide:'Ocultar encontrados',share:'🔗 Copiar código de progreso',pasteCode:'Pegar código de progreso…',apply:'Aplicar',found:'Marcar como encontrado',unfound:'Desmarcar encontrado',info:'📍 Detalles',video:'🎬 Videos',coords:'Coordenadas',district:'Distrito',area:'Área',real:'En la vida real',watch:'Ver videos de este punto en YouTube',creators:'Creadores famosos de GTA',paste:'Pegar enlace de video de YouTube para este punto',save:'Guardar video',onScreen:'puntos en pantalla',copied:'¡Código copiado! Pégalo después para recuperar tu progreso.',pointCopied:'¡Punto copiado!',codeOk:'¡Progreso aplicado!',codeBad:'Código inválido.',map:'🗺️ Mapa',feed:'🎬 Feed',all:'Todos',seeMap:'📍 Ver en el mapa',shareBtn:'🔗 Compartir',watchYt:'▶ Ver en YouTube',onlyNew:'Solo no encontrados',catVideo:'Video de la categoría',by:'por',filters:'☰ Filtros',emptyFeed:'Ningún punto con ese filtro. 😎',prog:'🏆 Platino',cheat:'🎮 Trucos',creator:'🎥 Creadores',progTitle:'🏆 Progreso hasta el platino',progSub:'Basado en los puntos que marcaste como encontrados en este mapa.',toPlat:'del platino',foundPts:'encontrados',leftPts:'faltan',catsDone:'categorías completas',distDone:'distritos completos',milesT:'Hitos hasta el platino',groupsT:'Por tipo',distT:'Por distrito',catsT:'Todas las categorías',almostT:'🔥 Casi listo',sortLeft:'Faltan menos',sortPct:'Mayor %',sortAz:'A–Z',continueFeed:'🎬 Seguir en el Feed — solo lo que falta',platDone:'🏆 ¡PLATINO! Leonida es tuya, Bryan!',startMsg:'Marca los puntos que encuentres en el mapa o en el Feed y la barra sube hasta el platino.',nextMile:'Faltan {n} puntos para el próximo hito: {p}% ({name}).',complete:'Completo ✓',tapHint:'Toca una fila para abrir en el Feed solo lo que aún falta de ella.',leftOf:'faltan {n}',groups:{Collectibles:'Coleccionables',Activities:'Actividades',Crime:'Crimen',Places:'Lugares',Other:'Otros'}}};
+pt:{sub:'Mapa interativo de fãs · 9.640 pontos',search:'Buscar ponto, distrito ou categoria…',night:'🌙 Noite',day:'☀️ Dia',hide:'Esconder encontrados',share:'🔗 Copiar código de progresso',pasteCode:'Colar código de progresso…',apply:'Aplicar',found:'Marcar como encontrado',unfound:'Desmarcar encontrado',info:'📍 Detalhes',video:'🎬 Vídeos',coords:'Coordenadas',district:'Distrito',area:'Área',real:'Na vida real',watch:'Ver vídeos deste ponto no YouTube',creators:'Criadores famosos de GTA',paste:'Colar link de vídeo do YouTube para este ponto',save:'Salvar vídeo',onScreen:'pontos na tela',copied:'Código copiado! Cola ele depois pra recuperar seu progresso.',pointCopied:'Ponto copiado!',codeOk:'Progresso aplicado!',codeBad:'Código inválido.',map:'🗺️ Mapa',feed:'🎬 Feed',all:'Todos',seeMap:'📍 Ver no mapa',shareBtn:'🔗 Compartilhar',watchYt:'▶ Assistir no YouTube',onlyNew:'Só não encontrados',catVideo:'Vídeo da categoria',by:'por',filters:'☰ Filtros',emptyFeed:'Nenhum ponto com esse filtro. 😎',prog:'🏆 Platina',cheat:'🎮 Trapaças',music:'Som',musicToast:'🎵 Tema original de Leonida tocando — música livre de direitos, feita pro site',creator:'🎥 Criadores',progTitle:'🏆 Progresso até platinar',progSub:'Baseado nos pontos que você marcou como encontrados neste mapa.',toPlat:'da platina',foundPts:'encontrados',leftPts:'faltam',catsDone:'categorias completas',distDone:'distritos completos',milesT:'Marcos até a platina',groupsT:'Por tipo',distT:'Por distrito',catsT:'Todas as categorias',almostT:'🔥 Quase lá — falta pouco',sortLeft:'Faltam menos',sortPct:'Maior %',sortAz:'A–Z',continueFeed:'🎬 Continuar no Feed — só o que falta',platDone:'🏆 PLATINADO! Leonida é sua, Bryan!',startMsg:'Marca os pontos que você encontrar no mapa ou no Feed e a barra sobe até a platina.',nextMile:'Faltam {n} pontos pro próximo marco: {p}% ({name}).',complete:'Completo ✓',tapHint:'Toca numa linha pra abrir no Feed só o que ainda falta dela.',leftOf:'faltam {n}',groups:{Collectibles:'Colecionáveis',Activities:'Atividades',Crime:'Crime',Places:'Lugares',Other:'Outros'}},
+en:{sub:'Fan interactive map · 9,640 points',search:'Search point, district or category…',night:'🌙 Night',day:'☀️ Day',hide:'Hide found',share:'🔗 Copy progress code',pasteCode:'Paste progress code…',apply:'Apply',found:'Mark as found',unfound:'Unmark found',info:'📍 Details',video:'🎬 Videos',coords:'Coordinates',district:'District',area:'Area',real:'Real life',watch:'Watch videos of this point on YouTube',creators:'Famous GTA creators',paste:'Paste a YouTube video link for this point',save:'Save video',onScreen:'points on screen',copied:'Code copied! Paste it later to restore your progress.',pointCopied:'Point copied!',codeOk:'Progress applied!',codeBad:'Invalid code.',map:'🗺️ Map',feed:'🎬 Feed',all:'All',seeMap:'📍 See on map',shareBtn:'🔗 Share',watchYt:'▶ Watch on YouTube',onlyNew:'Not found only',catVideo:'Category video',by:'by',filters:'☰ Filters',emptyFeed:'No points with this filter. 😎',prog:'🏆 Platinum',cheat:'🎮 Cheats',music:'Sound',musicToast:'🎵 Original Leonida theme playing — royalty-free music made for this site',creator:'🎥 Creators',progTitle:'🏆 Progress to platinum',progSub:'Based on the points you marked as found on this map.',toPlat:'to platinum',foundPts:'found',leftPts:'left',catsDone:'categories complete',distDone:'districts complete',milesT:'Milestones to platinum',groupsT:'By type',distT:'By district',catsT:'All categories',almostT:'🔥 Almost there',sortLeft:'Fewest left',sortPct:'Highest %',sortAz:'A–Z',continueFeed:'🎬 Continue in the Feed — only what is left',platDone:'🏆 PLATINUM! Leonida is yours, Bryan!',startMsg:'Mark the points you find on the map or in the Feed and the bar climbs to platinum.',nextMile:'{n} points to the next milestone: {p}% ({name}).',complete:'Complete ✓',tapHint:'Tap a row to open in the Feed only what is still missing from it.',leftOf:'{n} left',groups:{Collectibles:'Collectibles',Activities:'Activities',Crime:'Crime',Places:'Places',Other:'Other'}},
+es:{sub:'Mapa interactivo de fans · 9.640 puntos',search:'Buscar punto, distrito o categoría…',night:'🌙 Noche',day:'☀️ Día',hide:'Ocultar encontrados',share:'🔗 Copiar código de progreso',pasteCode:'Pegar código de progreso…',apply:'Aplicar',found:'Marcar como encontrado',unfound:'Desmarcar encontrado',info:'📍 Detalles',video:'🎬 Videos',coords:'Coordenadas',district:'Distrito',area:'Área',real:'En la vida real',watch:'Ver videos de este punto en YouTube',creators:'Creadores famosos de GTA',paste:'Pegar enlace de video de YouTube para este punto',save:'Guardar video',onScreen:'puntos en pantalla',copied:'¡Código copiado! Pégalo después para recuperar tu progreso.',pointCopied:'¡Punto copiado!',codeOk:'¡Progreso aplicado!',codeBad:'Código inválido.',map:'🗺️ Mapa',feed:'🎬 Feed',all:'Todos',seeMap:'📍 Ver en el mapa',shareBtn:'🔗 Compartir',watchYt:'▶ Ver en YouTube',onlyNew:'Solo no encontrados',catVideo:'Video de la categoría',by:'por',filters:'☰ Filtros',emptyFeed:'Ningún punto con ese filtro. 😎',prog:'🏆 Platino',cheat:'🎮 Trucos',music:'Sonido',musicToast:'🎵 Tema original de Leonida sonando — música libre de derechos, hecha para el sitio',creator:'🎥 Creadores',progTitle:'🏆 Progreso hasta el platino',progSub:'Basado en los puntos que marcaste como encontrados en este mapa.',toPlat:'del platino',foundPts:'encontrados',leftPts:'faltan',catsDone:'categorías completas',distDone:'distritos completos',milesT:'Hitos hasta el platino',groupsT:'Por tipo',distT:'Por distrito',catsT:'Todas las categorías',almostT:'🔥 Casi listo',sortLeft:'Faltan menos',sortPct:'Mayor %',sortAz:'A–Z',continueFeed:'🎬 Seguir en el Feed — solo lo que falta',platDone:'🏆 ¡PLATINO! Leonida es tuya, Bryan!',startMsg:'Marca los puntos que encuentres en el mapa o en el Feed y la barra sube hasta el platino.',nextMile:'Faltan {n} puntos para el próximo hito: {p}% ({name}).',complete:'Completo ✓',tapHint:'Toca una fila para abrir en el Feed solo lo que aún falta de ella.',leftOf:'faltan {n}',groups:{Collectibles:'Coleccionables',Activities:'Actividades',Crime:'Crimen',Places:'Lugares',Other:'Otros'}}};
 var KIND_I18N={pt:{"flamingo": "Flamingos de cocaína", "card": "Cartas colecionáveis", "scoop": "Contêineres SCOOP", "waink": "Scans WAiNK", "magazine": "Revistas, livros e quadrinhos", "meditation": "Pontos de meditação", "underwater": "Descobertas subaquáticas", "kenton": "Sets Kenton", "playlist": "Playlists únicas", "hoop": "Cestas de basquete", "bret": "Decks de alvo do Bret", "stunt": "Saltos e acrobacias", "race": "Corridas", "drone": "Provas de drone contra o tempo", "range": "Estandes de tiro", "arcade": "Videogames, sinuca e minigolfe", "gang": "Operações de gangues", "bank": "Bancos e cofres", "smash": "Roubos Smash 'n' Grab", "store": "Lojas para assaltar", "fence": "Receptadores e Pay n Spray", "kittylab": "Laboratórios Kitty Litter", "loot": "Caixas de loot amarelas", "doubloon": "Dobrões", "watch": "Relógios de luxo", "clothing": "Roupas para pegar", "easteregg": "Segredos e easter eggs", "other": "Outros", "package": "Pacotes escondidos", "meteorite": "Meteoritos", "treasure": "Tesouros", "bottle": "Mensagens na garrafa", "bookswap": "Trocas de livros", "mural": "Murais 1010", "streetart": "Arte de rua Ahol", "vehicle": "Veículos raros", "bridge": "Passar por baixo da ponte", "knife": "Voos de faca", "basejump": "BASE jumps e paraquedismo", "fishing": "Pontos de pesca", "hunting": "Caça", "event": "Eventos aleatórios", "safe": "Cofres", "towatm": "Caixas eletrônicos rebocáveis", "payday": "Empréstimos payday", "weapon": "Armas para pegar", "safehouse": "Esconderijos", "shop": "Lojas e serviços", "food": "Comida, bares e clubes", "hotel": "Hotéis", "transport": "Transporte", "civic": "Polícia, hospitais e governo", "leisure": "Lazer e esporte", "nature": "Natureza", "building": "Prédios e pontos de referência"},es:{"flamingo": "Flamencos de cocaína", "card": "Cartas coleccionables", "scoop": "Contenedores SCOOP", "waink": "Escaneos WAiNK", "magazine": "Revistas, libros y cómics", "meditation": "Puntos de meditación", "underwater": "Descubrimientos submarinos", "kenton": "Sets Kenton", "playlist": "Playlists únicas", "hoop": "Canastas de baloncesto", "bret": "Decks de tiro de Bret", "stunt": "Saltos y acrobacias", "race": "Carreras", "drone": "Pruebas de dron contrarreloj", "range": "Campos de tiro", "arcade": "Videojuegos, billar y minigolf", "gang": "Operaciones de pandillas", "bank": "Bancos y bóvedas", "smash": "Robos Smash 'n' Grab", "store": "Tiendas para asaltar", "fence": "Peristas y Pay n Spray", "kittylab": "Laboratorios Kitty Litter", "loot": "Cajas de botín amarillas", "doubloon": "Doblones", "watch": "Relojes de lujo", "clothing": "Ropa para recoger", "easteregg": "Secretos y easter eggs", "other": "Otros", "package": "Paquetes escondidos", "meteorite": "Meteoritos", "treasure": "Tesoros", "bottle": "Mensajes en botella", "bookswap": "Intercambios de libros", "mural": "Murales 1010", "streetart": "Arte urbano Ahol", "vehicle": "Vehículos raros", "bridge": "Pasar bajo el puente", "knife": "Vuelos a cuchillo", "basejump": "Saltos BASE y paracaidismo", "fishing": "Puntos de pesca", "hunting": "Caza", "event": "Eventos aleatorios", "safe": "Cajas fuertes", "towatm": "Cajeros remolcables", "payday": "Préstamos payday", "weapon": "Armas para recoger", "safehouse": "Refugios", "shop": "Tiendas y servicios", "food": "Comida, bares y clubes", "hotel": "Hoteles", "transport": "Transporte", "civic": "Policía, hospitales y gobierno", "leisure": "Ocio y deporte", "nature": "Naturaleza", "building": "Edificios y lugares emblemáticos"}};
 function kindName(k){return (KIND_I18N[lang]&&KIND_I18N[lang][k.key])||k.name}
 /* Nome/descrição dos pontos: dados em inglês, exibição no idioma escolhido.
@@ -513,6 +517,130 @@ function copyText(txt,okMsg){
  function fallback(){var ta=document.createElement('textarea');ta.value=txt;ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.select();
   try{document.execCommand('copy');done()}catch(e){toast(txt)}ta.remove()}
 }
+/* ===== MÚSICA DE FUNDO — tema original de Leonida =====
+   Composição original gerada no navegador (WebAudio): synthwave de
+   pôr do sol / neon, no clima de Vice City, sem usar nenhuma música
+   oficial do GTA nem arquivo de terceiros — livre de direitos, sem
+   download e funciona igual no link público e no GitHub Pages.
+   Navegador nenhum deixa tocar som sozinho ao abrir a página, por
+   isso começa no toque no botão 🎵 Som. Quando um vídeo do YouTube
+   está tocando (Feed ou detalhe do ponto), a música abaixa sozinha
+   e volta quando o vídeo fecha. */
+var musicOn=false,musicTried=false,musicCtx=null,musicGain=null,musicTimer=null,musicStep=0,musicNext=0,musicDuck=false,musicTick=0,musicNoise=null,musicDelay=null;
+var MUSIC_BPM=102,MUSIC_VOL=.55;
+/* 8 compassos: Am F C G | Am F Dm E — root = baixo, tones = acorde */
+var MUSIC_CHORDS=[
+ {root:45,tones:[57,60,64]},{root:41,tones:[53,57,60]},
+ {root:48,tones:[55,60,64]},{root:43,tones:[55,59,62]},
+ {root:45,tones:[57,60,64]},{root:41,tones:[53,57,60]},
+ {root:38,tones:[57,62,65]},{root:40,tones:[56,59,64]}];
+/* melodia original (2ª metade do loop): compasso -> [passo, nota MIDI, duração em passos] */
+var MUSIC_LEAD={4:[[0,76,6],[8,74,4],[12,72,4]],5:[[0,69,6],[8,72,4],[12,74,4]],
+ 6:[[0,74,6],[8,72,4],[12,69,4]],7:[[0,71,6],[8,68,4],[12,64,4]]};
+function mf(m){return 440*Math.pow(2,(m-69)/12)}
+function refreshMusicLabel(){var b=$('tabMusic');if(!b)return;
+ b.textContent=(musicOn?'🎵 ':'🔇 ')+T().music;
+ b.className=musicOn?'on':(musicTried?'':'invite');b.setAttribute('aria-pressed',musicOn?'true':'false');
+ b.title=T().musicToast}
+function musicApplyGain(tc){if(!musicCtx||!musicGain)return;
+ var target=(musicOn&&!musicDuck)?MUSIC_VOL:0;
+ musicGain.gain.cancelScheduledValues(musicCtx.currentTime);
+ musicGain.gain.setTargetAtTime(target,musicCtx.currentTime,tc||.4)}
+function musicInit(){
+ var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;
+ musicCtx=new AC();
+ var comp=musicCtx.createDynamicsCompressor();
+ comp.threshold.value=-18;comp.ratio.value=6;comp.connect(musicCtx.destination);
+ musicGain=musicCtx.createGain();musicGain.gain.value=0;musicGain.connect(comp);
+ /* eco neon pros arpejos e pra melodia */
+ musicDelay=musicCtx.createDelay(1);musicDelay.delayTime.value=60/MUSIC_BPM*.75;
+ var fb=musicCtx.createGain();fb.gain.value=.32;
+ var df=musicCtx.createBiquadFilter();df.type='lowpass';df.frequency.value=1900;
+ var wet=musicCtx.createGain();wet.gain.value=.5;
+ musicDelay.connect(df);df.connect(fb);fb.connect(musicDelay);
+ musicDelay.connect(wet);wet.connect(musicGain);
+ musicNoise=musicCtx.createBuffer(1,musicCtx.sampleRate,musicCtx.sampleRate);
+ var d=musicNoise.getChannelData(0);
+ for(var i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+ return true}
+function mOsc(type,midi,t,dur,vol,cutoff,echo){
+ var o=musicCtx.createOscillator();o.type=type;o.frequency.value=mf(midi);
+ var g=musicCtx.createGain();g.gain.setValueAtTime(0,t);
+ g.gain.linearRampToValueAtTime(vol,t+.012);
+ g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+ var f=musicCtx.createBiquadFilter();f.type='lowpass';f.frequency.value=cutoff||4000;
+ o.connect(f);f.connect(g);g.connect(musicGain);
+ if(echo)g.connect(musicDelay);
+ o.start(t);o.stop(t+dur+.05)}
+function mPad(ch,t,barDur){ch.tones.forEach(function(m){
+ [-6,6].forEach(function(det){
+  var o=musicCtx.createOscillator();o.type='sawtooth';o.frequency.value=mf(m);o.detune.value=det;
+  var f=musicCtx.createBiquadFilter();f.type='lowpass';f.frequency.value=850;
+  var g=musicCtx.createGain();g.gain.setValueAtTime(0,t);
+  g.gain.linearRampToValueAtTime(.032,t+barDur*.35);
+  g.gain.setValueAtTime(.032,t+barDur*.7);
+  g.gain.linearRampToValueAtTime(0,t+barDur+.15);
+  o.connect(f);f.connect(g);g.connect(musicGain);
+  o.start(t);o.stop(t+barDur+.2)})})}
+function mKick(t){var o=musicCtx.createOscillator(),g=musicCtx.createGain();
+ o.type='sine';o.frequency.setValueAtTime(150,t);
+ o.frequency.exponentialRampToValueAtTime(46,t+.11);
+ g.gain.setValueAtTime(.5,t);g.gain.exponentialRampToValueAtTime(.0001,t+.16);
+ o.connect(g);g.connect(musicGain);o.start(t);o.stop(t+.2)}
+function mNoiseHit(t,dur,vol,type,freq,q){var s=musicCtx.createBufferSource();s.buffer=musicNoise;
+ s.loop=true;s.playbackRate.value=.9+Math.random()*.2;
+ var f=musicCtx.createBiquadFilter();f.type=type;f.frequency.value=freq;f.Q.value=q||.8;
+ var g=musicCtx.createGain();g.gain.setValueAtTime(vol,t);
+ g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+ s.connect(f);f.connect(g);g.connect(musicGain);s.start(t);s.stop(t+dur+.05)}
+function musicScheduleStep(step,t){
+ var bar=Math.floor(step/16),s=step%16,ch=MUSIC_CHORDS[bar];
+ var stepDur=60/MUSIC_BPM/4;
+ if(s===0)mPad(ch,t,stepDur*16);
+ /* bateria: bumbo nos tempos, caixa no 2 e 4, chimbal no contratempo */
+ if(s%4===0)mKick(t);
+ if(s===4||s===12){mNoiseHit(t,.16,.20,'bandpass',1900,1);mOsc('triangle',62,t,.09,.10,900)}
+ if(s%4===2)mNoiseHit(t,.22,.055,'highpass',7500);
+ else if(s%2===1)mNoiseHit(t,.04,.022,'highpass',8500);
+ /* baixo pulsante em colcheias: fundamental, oitava e quinta */
+ if(s%2===0){var pat=[0,0,12,0,0,12,7,12];
+  mOsc('sawtooth',ch.root+pat[s/2],t,stepDur*1.8,.13,620);
+  mOsc('sine',ch.root+pat[s/2],t,stepDur*1.8,.10,400)}
+ /* arpejo neon em semicolcheias com eco */
+ var arp=[0,1,2,1,0,1,2,1,0,1,2,1,0,1,2,1];
+ var lift=(s>=8)?12:0;
+ mOsc('square',ch.tones[arp[s]]+12+lift,t,stepDur*1.6,.030,3200,true);
+ /* melodia na segunda metade do loop */
+ var lead=MUSIC_LEAD[bar];
+ if(lead)lead.forEach(function(n){
+  if(n[0]===s)mOsc('sawtooth',n[1],t,stepDur*n[2]*1.05,.062,2600,true)})}
+function musicScheduler(){
+ if(!musicCtx)return;
+ if(musicNext<musicCtx.currentTime-.2)musicNext=musicCtx.currentTime+.05;
+ var stepDur=60/MUSIC_BPM/4;
+ while(musicNext<musicCtx.currentTime+.15){
+  musicScheduleStep(musicStep,musicNext);
+  musicNext+=stepDur;musicStep=(musicStep+1)%128}
+ /* vídeo do YouTube tocando? abaixa a música até fechar */
+ if(++musicTick%20===0){
+  var duck=!!document.querySelector('iframe[src*="youtube"]');
+  if(duck!==musicDuck){musicDuck=duck;musicApplyGain(.25)}}}
+function toggleMusic(){
+ if(!musicCtx&&!musicInit())return;
+ musicTried=true;musicOn=!musicOn;
+ if(musicOn){
+  if(musicCtx.resume)musicCtx.resume();
+  musicStep=0;musicNext=musicCtx.currentTime+.06;musicDuck=false;
+  clearInterval(musicTimer);musicTimer=setInterval(musicScheduler,25);
+  musicScheduler();musicApplyGain(.5);toast(T().musicToast)}
+ else{clearInterval(musicTimer);musicTimer=null;musicApplyGain(.18)}
+ refreshMusicLabel()}
+$('tabMusic').onclick=toggleMusic;
+document.addEventListener('visibilitychange',function(){
+ if(!musicCtx||!musicOn)return;
+ if(document.hidden){if(musicCtx.suspend)musicCtx.suspend()}
+ else if(musicCtx.resume)musicCtx.resume()});
+
 /* ===== INSTALAR NA TELA INICIAL =====
    Sem manifest de proposito (ver comentario no <head>): o atalho
    precisa salvar o endereco exato do link publico, com o codigo do
@@ -932,7 +1060,7 @@ function applyLang(){$('lang').value=lang;$('subtitle').textContent=T().sub;$('s
  $('dayNight').textContent=document.body.classList.contains('day')?T().night:T().day;
  $('hideFound').textContent=T().hide;$('hideFound').className=hideFound?'on':'';
  $('share').textContent=T().share;$('codeIn').placeholder=T().pasteCode;$('codeApply').textContent=T().apply;
- $('menuBtn').textContent=T().filters;refreshInstallLabels();$('tabMap').textContent=T().map;$('tabFeed').textContent=T().feed;$('tabProg').textContent=T().prog;$('tabCheat').textContent=T().cheat;
+ $('menuBtn').textContent=T().filters;refreshInstallLabels();refreshMusicLabel();$('tabMap').textContent=T().map;$('tabFeed').textContent=T().feed;$('tabProg').textContent=T().prog;$('tabCheat').textContent=T().cheat;
  buildFilters();draw();if(sel)openDetail(sel);
  if(D&&$('feedView').style.display==='flex'){buildFeedBar();resetFeed()}if(D&&$('progView').style.display==='block')renderProgress();if($('cheatView').style.display==='block')renderCheats()}
 $('lang').onchange=function(e){lang=e.target.value;applyLang()};
