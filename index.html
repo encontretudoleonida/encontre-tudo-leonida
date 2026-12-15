@@ -153,10 +153,62 @@ body.day #progView{background:radial-gradient(circle at 50% -10%,#ffe9f4,var(--b
 .seg button{border-radius:999px;padding:8px 14px;font-weight:700;min-height:38px}
 .pGo{width:100%;margin-top:18px;background:var(--pink);border-color:var(--pink);color:#fff;font-weight:900;font-size:16px;border-radius:999px;padding:15px;min-height:52px}
 @media(max-width:640px){.pHero{flex-direction:column;text-align:center;padding:20px 16px}.pRing{width:158px;height:158px}.pRingIn{width:124px;height:124px}.pRingIn b{font-size:32px}#progInner h2.ptitle{font-size:26px}}
+/* ===== PLATINA: PASSO A PASSO POR PROXIMIDADE (rota) ===== */
+.pTabs{display:flex;gap:6px;margin-top:18px}
+.pTabs button{flex:1;border-radius:999px;padding:13px 10px;font-weight:900;font-size:15px;min-height:50px}
+.rMission{background:linear-gradient(135deg,var(--panel2),var(--panel));border:2px solid var(--pink);border-radius:22px;padding:20px;box-shadow:0 18px 44px #0007;margin-top:12px}
+.rMission .rKick{color:var(--gold);font-weight:900;font-size:13px;letter-spacing:.4px;text-transform:uppercase}
+.rMission h3{margin:6px 0 4px;font-size:24px;line-height:1.2}
+.rMission .rMeta{color:var(--mut);font-size:13.5px;line-height:1.6}
+.rMission .rDesc{font-size:14.5px;line-height:1.55;margin:10px 0 0}
+.rBtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.rBtns button{flex:1;min-width:150px;border-radius:999px;padding:14px 16px;font-weight:900;font-size:15px;min-height:52px}
+.rBtns button.main{background:var(--pink);border-color:var(--pink);color:#fff}
+.rBtns button.doneBtn{background:#39d98a;border-color:#39d98a;color:#06281a}
+.rChaps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:10px}
+.rChap{text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;min-height:0;width:100%}
+.rChap.here{border:2px solid var(--pink);box-shadow:0 0 0 1px var(--pink) inset}
+.rChap.done{border-color:#39d98a}
+.rChap .rChapTop{display:flex;align-items:baseline;gap:8px}
+.rChap .rChapNo{flex:none;width:30px;height:30px;border-radius:50%;background:var(--panel2);border:1px solid var(--line);display:grid;place-items:center;font-weight:900;font-size:14px;align-self:center}
+.rChap.here .rChapNo{background:var(--pink);border-color:var(--pink);color:#fff}
+.rChap.done .rChapNo{background:#39d98a;border-color:#39d98a;color:#06281a}
+.rChap .nm{flex:1;min-width:0;font-weight:900;font-size:16px}
+.rChap .pc{font-weight:900;white-space:nowrap}
+.rChap .ct{color:var(--mut);font-size:12.5px;margin-top:7px;line-height:1.5}
+.rChap .rStatus{font-weight:800;color:var(--gold);font-size:12.5px}
+.rChap.done .rStatus{color:#39d98a}
+.rControls{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 2px}
+.rControls button{border-radius:999px;padding:10px 15px;font-weight:800;min-height:44px}
+.rShowing{color:var(--mut);font-size:12.5px;font-weight:700;margin:10px 2px 0}
+.rSteps{margin-top:8px}
+.rStep{display:flex;align-items:center;gap:11px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:8px}
+.rStep.current{border:2px solid var(--pink);background:linear-gradient(135deg,var(--panel2),var(--panel))}
+.rStep.done{opacity:.62}
+.rStep .rNo{flex:none;min-width:44px;text-align:center;font-weight:900;font-size:13px;color:var(--mut);line-height:1.25}
+.rStep.current .rNo{color:var(--pink)}
+.rStep.done .rNo{color:#39d98a}
+.rStep .rMain{flex:1;min-width:0;text-align:left;background:none;border:0;padding:4px 0;min-height:44px;border-radius:8px}
+.rStep .nm{font-weight:800;font-size:15px;line-height:1.3;overflow-wrap:anywhere}
+.rStep.done .nm{text-decoration:line-through}
+.rStep .ct{color:var(--mut);font-size:12.5px;line-height:1.5;margin-top:2px}
+.rStep .rProx{color:var(--cyan);font-weight:700}
+body.day .rStep .rProx{color:#0b6e8c}
+.rCheck{flex:none;width:48px;height:48px;min-height:48px;border-radius:50%;padding:0;font-size:19px;font-weight:900}
+.rCheck.on{background:#39d98a;border-color:#39d98a;color:#06281a}
+.rMore{width:100%;margin-top:14px;border-radius:999px;padding:14px;font-weight:900;font-size:15px;min-height:52px}
+.rChapHead{display:flex;align-items:center;gap:10px;margin:22px 0 2px}
+.rChapHead .rChapNo{flex:none;width:34px;height:34px;border-radius:50%;background:var(--pink);color:#fff;display:grid;place-items:center;font-weight:900}
+.rChapHead h4{margin:0;font-size:18px;flex:1;min-width:0}
+.rChapHead span{color:var(--mut);font-size:12.5px;font-weight:700;white-space:nowrap}
+@media(max-width:640px){.rMission{padding:17px 15px}.rMission h3{font-size:21px}.rBtns button{min-width:0;flex:1 1 100%}.rStep{gap:8px;padding:9px 10px}.rStep .rNo{min-width:38px;font-size:12px}.rCheck{width:44px;height:44px;min-height:44px}}
+/* no desktop a barra lateral (340px) fica por cima das abas em tela cheia:
+   empurra o conteúdo pra não cortar o começo das linhas */
+@media(min-width:761px){#progView,#cheatView,#feedView{padding-left:340px}}
 /* ===== TRAPAÇAS (códigos) ===== */
 #viewTabs{max-width:calc(100vw - 12px)}
-@media(max-width:560px){#viewTabs{width:calc(100vw - 12px)}#viewTabs button{flex:1;min-width:0;padding:10px 2px;font-size:13px}}
-@media(max-width:380px){#viewTabs button{font-size:12px}}
+@media(max-width:640px){#viewTabs{width:calc(100vw - 12px)}#viewTabs button{flex:1;min-width:0;padding:10px 2px;font-size:12.5px}}
+@media(max-width:400px){#viewTabs button{font-size:11px;padding:10px 0}}
 #cheatView{display:none;position:fixed;inset:0;z-index:20;overflow-y:auto;-webkit-overflow-scrolling:touch;background:radial-gradient(circle at 50% -10%,#3a1a6e,var(--bg) 55%)}
 body.day #cheatView{background:radial-gradient(circle at 50% -10%,#ffe9f4,var(--bg) 55%)}
 #cheatInner{max-width:900px;margin:0 auto;padding:20px 16px calc(112px + var(--safeB))}
@@ -197,6 +249,63 @@ body.day .cCode i{background:#14213d;color:#7df3ff}
 .cCopy:active{background:var(--pink);color:#fff;border-color:var(--pink)}
 .cEmpty{text-align:center;color:var(--mut);padding:36px 16px;font-size:15px}
 .cSrc{color:var(--mut);font-size:12.5px;line-height:1.65;margin-top:28px;border-top:1px solid var(--line);padding-top:14px}
+/* ===== CRIADORES (ponto próprio + vídeo sorteado) ===== */
+#creatorView{display:none;position:fixed;inset:0;z-index:20;overflow-y:auto;-webkit-overflow-scrolling:touch;background:radial-gradient(circle at 50% -10%,#3a1a6e,var(--bg) 55%)}
+body.day #creatorView{background:radial-gradient(circle at 50% -10%,#ffe9f4,var(--bg) 55%)}
+#creatorInner{max-width:900px;margin:0 auto;padding:20px 16px calc(112px + var(--safeB))}
+#creatorInner h2.crtitle{margin:14px 0 4px;font-size:30px;line-height:1.1}
+@media(max-width:640px){#creatorInner h2.crtitle{font-size:26px}}
+.crCard{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:20px;margin-top:14px}
+.crCard.hot{border:2px solid var(--pink);background:linear-gradient(135deg,var(--panel2),var(--panel));box-shadow:0 18px 44px #0007}
+.crCard h3{margin:0 0 6px;font-size:19px}
+.crCard .hint{color:var(--mut);font-size:13px;line-height:1.55;margin:0 0 12px}
+.crModes{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.crModes button{flex:1;min-width:150px;border-radius:999px;padding:13px 14px;font-weight:900;min-height:50px}
+.crGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.crGrid{grid-template-columns:1fr}}
+.crField label{display:block;font-size:12.5px;font-weight:800;color:var(--mut);margin:0 0 5px}
+.crField input,.crField select,.crField textarea{width:100%;cursor:text;padding:12px 14px;border-radius:12px;font-size:15px}
+.crField select{cursor:pointer}
+.crField textarea{resize:vertical;min-height:64px;font:inherit;background:var(--panel2);color:var(--txt);border:1px solid var(--line)}
+.crFull{grid-column:1/-1}
+.crPreview{margin-top:12px}
+.crPreview:empty{display:none}
+.crPickRow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:4px}
+.crPickRow .coords{font-weight:800;font-size:14px}
+.crPickRow .coords.none{color:var(--mut);font-weight:600}
+.crBtn{border-radius:999px;font-weight:900;padding:13px 18px;min-height:50px}
+.crBtn.main{background:var(--pink);border-color:var(--pink);color:#fff;width:100%;font-size:16px;margin-top:16px}
+.crBtn.gold{background:var(--gold);border-color:var(--gold);color:#3a2a00}
+.crErr{display:none;background:#e6211722;border:1px solid #e62117;color:var(--txt);border-radius:12px;padding:11px 14px;font-size:14px;line-height:1.5;margin-top:14px}
+.crErr.show{display:block}
+.crSel{display:flex;gap:8px;align-items:center;background:var(--panel2);border:2px solid var(--gold);border-radius:14px;padding:11px 14px;font-weight:800;font-size:14.5px}
+.crSel span{flex:1;min-width:0}
+.crResults{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.crResults button{text-align:left}
+.crReg{display:flex;gap:13px;background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:13px;margin-top:10px}
+.crReg img{width:112px;aspect-ratio:16/9;object-fit:cover;border-radius:10px;flex:none;background:#000}
+@media(max-width:480px){.crReg{flex-direction:column}.crReg img{width:100%}}
+.crReg .mid{flex:1;min-width:0}
+.crReg .nm{font-weight:900;font-size:15.5px;line-height:1.3}
+.crReg .mt{color:var(--mut);font-size:12.5px;line-height:1.55;margin-top:2px}
+.crBadge{display:inline-block;background:var(--pink);color:#fff;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:900;margin-right:6px;vertical-align:1px}
+.crBadge.alt{background:var(--cyan);color:#00323a}
+.crReg .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.crReg .acts button{border-radius:999px;font-weight:800;padding:9px 14px;min-height:42px;font-size:13.5px}
+.crCodeBox{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;word-break:break-all;background:#12082e;color:#7df3ff;border:1px solid var(--line);border-radius:12px;padding:11px 13px;line-height:1.5;margin-top:10px;max-height:96px;overflow-y:auto}
+body.day .crCodeBox{background:#14213d}
+.crEmpty{text-align:center;color:var(--mut);padding:22px 14px;font-size:14.5px;line-height:1.6}
+.crDrawMeta{font-size:14px;line-height:1.55;margin-top:10px}
+.crDrawMeta b{font-size:16px}
+#pickBanner{display:none;position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:30;width:min(520px,calc(100vw - 20px));background:var(--panel);border:2px solid var(--gold);border-radius:18px;padding:14px 16px;box-shadow:0 18px 50px #000a;text-align:center}
+#pickBanner.show{display:block}
+#pickBanner .pt{font-weight:900;font-size:16px;line-height:1.4}
+#pickBanner .ps{color:var(--mut);font-size:13px;line-height:1.5;margin:4px 0 10px}
+#pickBanner button{border-radius:999px;font-weight:800;padding:10px 18px}
+@media(max-width:760px){#pickBanner{top:122px}}
+.poolNote{color:var(--mut);font-size:12.5px;line-height:1.55;margin:8px 0 0}
+.shuffleBtn{width:100%;margin-top:10px;border-radius:999px;font-weight:900;background:var(--gold);border-color:var(--gold);color:#3a2a00;padding:12px;min-height:48px}
+.addVideoBtn{width:100%;margin-top:12px;border-radius:999px;font-weight:900;background:linear-gradient(90deg,var(--pink),#ff8a5f);color:#fff;border:0;padding:13px;min-height:50px;font-size:15px}
 .installBtn{background:linear-gradient(90deg,var(--pink),#ff8a5f);color:#fff;border:0;font-weight:900;border-radius:999px;padding:11px 16px;min-height:44px;box-shadow:0 8px 22px #ff5fa255;width:100%;font-size:14.5px}
 .installBtn:active{transform:scale(.97)}
 #creditMap .installBtn{pointer-events:auto;margin-top:9px}
@@ -265,6 +374,10 @@ body.installed [data-install]{display:none!important}
   <div id="count"></div>
   <div id="mapCredit"><a href="https://github.com/fbritoferreira/gta6" target="_blank" rel="noopener">Open GTA 6 Map · CC BY 4.0</a></div>
   <section id="detail"></section>
+  <div id="pickBanner" role="dialog" aria-label="Marcar ponto no mapa">
+   <div class="pt" id="pickTitle"></div><div class="ps" id="pickSub"></div>
+   <button id="pickCancel"></button>
+  </div>
  </div>
 </div>
 
@@ -286,9 +399,9 @@ body.installed [data-install]{display:none!important}
 
 <script>
 var I18N={
-pt:{sub:'Mapa interativo de fãs · 9.640 pontos',search:'Buscar ponto, distrito ou categoria…',night:'🌙 Noite',day:'☀️ Dia',hide:'Esconder encontrados',share:'🔗 Copiar código de progresso',pasteCode:'Colar código de progresso…',apply:'Aplicar',found:'Marcar como encontrado',unfound:'Desmarcar encontrado',info:'📍 Detalhes',video:'🎬 Vídeos',coords:'Coordenadas',district:'Distrito',area:'Área',real:'Na vida real',watch:'Ver vídeos deste ponto no YouTube',creators:'Criadores famosos de GTA',paste:'Colar link de vídeo do YouTube para este ponto',save:'Salvar vídeo',onScreen:'pontos na tela',copied:'Código copiado! Cola ele depois pra recuperar seu progresso.',pointCopied:'Ponto copiado!',codeOk:'Progresso aplicado!',codeBad:'Código inválido.',map:'🗺️ Mapa',feed:'🎬 Feed',all:'Todos',seeMap:'📍 Ver no mapa',shareBtn:'🔗 Compartilhar',watchYt:'▶ Assistir no YouTube',onlyNew:'Só não encontrados',catVideo:'Vídeo da categoria',by:'por',filters:'☰ Filtros',emptyFeed:'Nenhum ponto com esse filtro. 😎',prog:'🏆 Platina',cheat:'🎮 Trapaças',progTitle:'🏆 Progresso até platinar',progSub:'Baseado nos pontos que você marcou como encontrados neste mapa.',toPlat:'da platina',foundPts:'encontrados',leftPts:'faltam',catsDone:'categorias completas',distDone:'distritos completos',milesT:'Marcos até a platina',groupsT:'Por tipo',distT:'Por distrito',catsT:'Todas as categorias',almostT:'🔥 Quase lá — falta pouco',sortLeft:'Faltam menos',sortPct:'Maior %',sortAz:'A–Z',continueFeed:'🎬 Continuar no Feed — só o que falta',platDone:'🏆 PLATINADO! Leonida é sua, Bryan!',startMsg:'Marca os pontos que você encontrar no mapa ou no Feed e a barra sobe até a platina.',nextMile:'Faltam {n} pontos pro próximo marco: {p}% ({name}).',complete:'Completo ✓',tapHint:'Toca numa linha pra abrir no Feed só o que ainda falta dela.',leftOf:'faltam {n}',groups:{Collectibles:'Colecionáveis',Activities:'Atividades',Crime:'Crime',Places:'Lugares',Other:'Outros'}},
-en:{sub:'Fan interactive map · 9,640 points',search:'Search point, district or category…',night:'🌙 Night',day:'☀️ Day',hide:'Hide found',share:'🔗 Copy progress code',pasteCode:'Paste progress code…',apply:'Apply',found:'Mark as found',unfound:'Unmark found',info:'📍 Details',video:'🎬 Videos',coords:'Coordinates',district:'District',area:'Area',real:'Real life',watch:'Watch videos of this point on YouTube',creators:'Famous GTA creators',paste:'Paste a YouTube video link for this point',save:'Save video',onScreen:'points on screen',copied:'Code copied! Paste it later to restore your progress.',pointCopied:'Point copied!',codeOk:'Progress applied!',codeBad:'Invalid code.',map:'🗺️ Map',feed:'🎬 Feed',all:'All',seeMap:'📍 See on map',shareBtn:'🔗 Share',watchYt:'▶ Watch on YouTube',onlyNew:'Not found only',catVideo:'Category video',by:'by',filters:'☰ Filters',emptyFeed:'No points with this filter. 😎',prog:'🏆 Platinum',cheat:'🎮 Cheats',progTitle:'🏆 Progress to platinum',progSub:'Based on the points you marked as found on this map.',toPlat:'to platinum',foundPts:'found',leftPts:'left',catsDone:'categories complete',distDone:'districts complete',milesT:'Milestones to platinum',groupsT:'By type',distT:'By district',catsT:'All categories',almostT:'🔥 Almost there',sortLeft:'Fewest left',sortPct:'Highest %',sortAz:'A–Z',continueFeed:'🎬 Continue in the Feed — only what is left',platDone:'🏆 PLATINUM! Leonida is yours, Bryan!',startMsg:'Mark the points you find on the map or in the Feed and the bar climbs to platinum.',nextMile:'{n} points to the next milestone: {p}% ({name}).',complete:'Complete ✓',tapHint:'Tap a row to open in the Feed only what is still missing from it.',leftOf:'{n} left',groups:{Collectibles:'Collectibles',Activities:'Activities',Crime:'Crime',Places:'Places',Other:'Other'}},
-es:{sub:'Mapa interactivo de fans · 9.640 puntos',search:'Buscar punto, distrito o categoría…',night:'🌙 Noche',day:'☀️ Día',hide:'Ocultar encontrados',share:'🔗 Copiar código de progreso',pasteCode:'Pegar código de progreso…',apply:'Aplicar',found:'Marcar como encontrado',unfound:'Desmarcar encontrado',info:'📍 Detalles',video:'🎬 Videos',coords:'Coordenadas',district:'Distrito',area:'Área',real:'En la vida real',watch:'Ver videos de este punto en YouTube',creators:'Creadores famosos de GTA',paste:'Pegar enlace de video de YouTube para este punto',save:'Guardar video',onScreen:'puntos en pantalla',copied:'¡Código copiado! Pégalo después para recuperar tu progreso.',pointCopied:'¡Punto copiado!',codeOk:'¡Progreso aplicado!',codeBad:'Código inválido.',map:'🗺️ Mapa',feed:'🎬 Feed',all:'Todos',seeMap:'📍 Ver en el mapa',shareBtn:'🔗 Compartir',watchYt:'▶ Ver en YouTube',onlyNew:'Solo no encontrados',catVideo:'Video de la categoría',by:'por',filters:'☰ Filtros',emptyFeed:'Ningún punto con ese filtro. 😎',prog:'🏆 Platino',cheat:'🎮 Trucos',progTitle:'🏆 Progreso hasta el platino',progSub:'Basado en los puntos que marcaste como encontrados en este mapa.',toPlat:'del platino',foundPts:'encontrados',leftPts:'faltan',catsDone:'categorías completas',distDone:'distritos completos',milesT:'Hitos hasta el platino',groupsT:'Por tipo',distT:'Por distrito',catsT:'Todas las categorías',almostT:'🔥 Casi listo',sortLeft:'Faltan menos',sortPct:'Mayor %',sortAz:'A–Z',continueFeed:'🎬 Seguir en el Feed — solo lo que falta',platDone:'🏆 ¡PLATINO! Leonida es tuya, Bryan!',startMsg:'Marca los puntos que encuentres en el mapa o en el Feed y la barra sube hasta el platino.',nextMile:'Faltan {n} puntos para el próximo hito: {p}% ({name}).',complete:'Completo ✓',tapHint:'Toca una fila para abrir en el Feed solo lo que aún falta de ella.',leftOf:'faltan {n}',groups:{Collectibles:'Coleccionables',Activities:'Actividades',Crime:'Crimen',Places:'Lugares',Other:'Otros'}}};
+pt:{sub:'Mapa interativo de fãs · 9.640 pontos',search:'Buscar ponto, distrito ou categoria…',night:'🌙 Noite',day:'☀️ Dia',hide:'Esconder encontrados',share:'🔗 Copiar código de progresso',pasteCode:'Colar código de progresso…',apply:'Aplicar',found:'Marcar como encontrado',unfound:'Desmarcar encontrado',info:'📍 Detalhes',video:'🎬 Vídeos',coords:'Coordenadas',district:'Distrito',area:'Área',real:'Na vida real',watch:'Ver vídeos deste ponto no YouTube',creators:'Criadores famosos de GTA',paste:'Colar link de vídeo do YouTube para este ponto',save:'Salvar vídeo',onScreen:'pontos na tela',copied:'Código copiado! Cola ele depois pra recuperar seu progresso.',pointCopied:'Ponto copiado!',codeOk:'Progresso aplicado!',codeBad:'Código inválido.',map:'🗺️ Mapa',feed:'🎬 Feed',all:'Todos',seeMap:'📍 Ver no mapa',shareBtn:'🔗 Compartilhar',watchYt:'▶ Assistir no YouTube',onlyNew:'Só não encontrados',catVideo:'Vídeo da categoria',by:'por',filters:'☰ Filtros',emptyFeed:'Nenhum ponto com esse filtro. 😎',prog:'🏆 Platina',cheat:'🎮 Trapaças',creator:'🎥 Criadores',progTitle:'🏆 Progresso até platinar',progSub:'Baseado nos pontos que você marcou como encontrados neste mapa.',toPlat:'da platina',foundPts:'encontrados',leftPts:'faltam',catsDone:'categorias completas',distDone:'distritos completos',milesT:'Marcos até a platina',groupsT:'Por tipo',distT:'Por distrito',catsT:'Todas as categorias',almostT:'🔥 Quase lá — falta pouco',sortLeft:'Faltam menos',sortPct:'Maior %',sortAz:'A–Z',continueFeed:'🎬 Continuar no Feed — só o que falta',platDone:'🏆 PLATINADO! Leonida é sua, Bryan!',startMsg:'Marca os pontos que você encontrar no mapa ou no Feed e a barra sobe até a platina.',nextMile:'Faltam {n} pontos pro próximo marco: {p}% ({name}).',complete:'Completo ✓',tapHint:'Toca numa linha pra abrir no Feed só o que ainda falta dela.',leftOf:'faltam {n}',groups:{Collectibles:'Colecionáveis',Activities:'Atividades',Crime:'Crime',Places:'Lugares',Other:'Outros'}},
+en:{sub:'Fan interactive map · 9,640 points',search:'Search point, district or category…',night:'🌙 Night',day:'☀️ Day',hide:'Hide found',share:'🔗 Copy progress code',pasteCode:'Paste progress code…',apply:'Apply',found:'Mark as found',unfound:'Unmark found',info:'📍 Details',video:'🎬 Videos',coords:'Coordinates',district:'District',area:'Area',real:'Real life',watch:'Watch videos of this point on YouTube',creators:'Famous GTA creators',paste:'Paste a YouTube video link for this point',save:'Save video',onScreen:'points on screen',copied:'Code copied! Paste it later to restore your progress.',pointCopied:'Point copied!',codeOk:'Progress applied!',codeBad:'Invalid code.',map:'🗺️ Map',feed:'🎬 Feed',all:'All',seeMap:'📍 See on map',shareBtn:'🔗 Share',watchYt:'▶ Watch on YouTube',onlyNew:'Not found only',catVideo:'Category video',by:'by',filters:'☰ Filters',emptyFeed:'No points with this filter. 😎',prog:'🏆 Platinum',cheat:'🎮 Cheats',creator:'🎥 Creators',progTitle:'🏆 Progress to platinum',progSub:'Based on the points you marked as found on this map.',toPlat:'to platinum',foundPts:'found',leftPts:'left',catsDone:'categories complete',distDone:'districts complete',milesT:'Milestones to platinum',groupsT:'By type',distT:'By district',catsT:'All categories',almostT:'🔥 Almost there',sortLeft:'Fewest left',sortPct:'Highest %',sortAz:'A–Z',continueFeed:'🎬 Continue in the Feed — only what is left',platDone:'🏆 PLATINUM! Leonida is yours, Bryan!',startMsg:'Mark the points you find on the map or in the Feed and the bar climbs to platinum.',nextMile:'{n} points to the next milestone: {p}% ({name}).',complete:'Complete ✓',tapHint:'Tap a row to open in the Feed only what is still missing from it.',leftOf:'{n} left',groups:{Collectibles:'Collectibles',Activities:'Activities',Crime:'Crime',Places:'Places',Other:'Other'}},
+es:{sub:'Mapa interactivo de fans · 9.640 puntos',search:'Buscar punto, distrito o categoría…',night:'🌙 Noche',day:'☀️ Día',hide:'Ocultar encontrados',share:'🔗 Copiar código de progreso',pasteCode:'Pegar código de progreso…',apply:'Aplicar',found:'Marcar como encontrado',unfound:'Desmarcar encontrado',info:'📍 Detalles',video:'🎬 Videos',coords:'Coordenadas',district:'Distrito',area:'Área',real:'En la vida real',watch:'Ver videos de este punto en YouTube',creators:'Creadores famosos de GTA',paste:'Pegar enlace de video de YouTube para este punto',save:'Guardar video',onScreen:'puntos en pantalla',copied:'¡Código copiado! Pégalo después para recuperar tu progreso.',pointCopied:'¡Punto copiado!',codeOk:'¡Progreso aplicado!',codeBad:'Código inválido.',map:'🗺️ Mapa',feed:'🎬 Feed',all:'Todos',seeMap:'📍 Ver en el mapa',shareBtn:'🔗 Compartir',watchYt:'▶ Ver en YouTube',onlyNew:'Solo no encontrados',catVideo:'Video de la categoría',by:'por',filters:'☰ Filtros',emptyFeed:'Ningún punto con ese filtro. 😎',prog:'🏆 Platino',cheat:'🎮 Trucos',creator:'🎥 Creadores',progTitle:'🏆 Progreso hasta el platino',progSub:'Basado en los puntos que marcaste como encontrados en este mapa.',toPlat:'del platino',foundPts:'encontrados',leftPts:'faltan',catsDone:'categorías completas',distDone:'distritos completos',milesT:'Hitos hasta el platino',groupsT:'Por tipo',distT:'Por distrito',catsT:'Todas las categorías',almostT:'🔥 Casi listo',sortLeft:'Faltan menos',sortPct:'Mayor %',sortAz:'A–Z',continueFeed:'🎬 Seguir en el Feed — solo lo que falta',platDone:'🏆 ¡PLATINO! Leonida es tuya, Bryan!',startMsg:'Marca los puntos que encuentres en el mapa o en el Feed y la barra sube hasta el platino.',nextMile:'Faltan {n} puntos para el próximo hito: {p}% ({name}).',complete:'Completo ✓',tapHint:'Toca una fila para abrir en el Feed solo lo que aún falta de ella.',leftOf:'faltan {n}',groups:{Collectibles:'Coleccionables',Activities:'Actividades',Crime:'Crimen',Places:'Lugares',Other:'Otros'}}};
 var KIND_I18N={pt:{"flamingo": "Flamingos de cocaína", "card": "Cartas colecionáveis", "scoop": "Contêineres SCOOP", "waink": "Scans WAiNK", "magazine": "Revistas, livros e quadrinhos", "meditation": "Pontos de meditação", "underwater": "Descobertas subaquáticas", "kenton": "Sets Kenton", "playlist": "Playlists únicas", "hoop": "Cestas de basquete", "bret": "Decks de alvo do Bret", "stunt": "Saltos e acrobacias", "race": "Corridas", "drone": "Provas de drone contra o tempo", "range": "Estandes de tiro", "arcade": "Videogames, sinuca e minigolfe", "gang": "Operações de gangues", "bank": "Bancos e cofres", "smash": "Roubos Smash 'n' Grab", "store": "Lojas para assaltar", "fence": "Receptadores e Pay n Spray", "kittylab": "Laboratórios Kitty Litter", "loot": "Caixas de loot amarelas", "doubloon": "Dobrões", "watch": "Relógios de luxo", "clothing": "Roupas para pegar", "easteregg": "Segredos e easter eggs", "other": "Outros", "package": "Pacotes escondidos", "meteorite": "Meteoritos", "treasure": "Tesouros", "bottle": "Mensagens na garrafa", "bookswap": "Trocas de livros", "mural": "Murais 1010", "streetart": "Arte de rua Ahol", "vehicle": "Veículos raros", "bridge": "Passar por baixo da ponte", "knife": "Voos de faca", "basejump": "BASE jumps e paraquedismo", "fishing": "Pontos de pesca", "hunting": "Caça", "event": "Eventos aleatórios", "safe": "Cofres", "towatm": "Caixas eletrônicos rebocáveis", "payday": "Empréstimos payday", "weapon": "Armas para pegar", "safehouse": "Esconderijos", "shop": "Lojas e serviços", "food": "Comida, bares e clubes", "hotel": "Hotéis", "transport": "Transporte", "civic": "Polícia, hospitais e governo", "leisure": "Lazer e esporte", "nature": "Natureza", "building": "Prédios e pontos de referência"},es:{"flamingo": "Flamencos de cocaína", "card": "Cartas coleccionables", "scoop": "Contenedores SCOOP", "waink": "Escaneos WAiNK", "magazine": "Revistas, libros y cómics", "meditation": "Puntos de meditación", "underwater": "Descubrimientos submarinos", "kenton": "Sets Kenton", "playlist": "Playlists únicas", "hoop": "Canastas de baloncesto", "bret": "Decks de tiro de Bret", "stunt": "Saltos y acrobacias", "race": "Carreras", "drone": "Pruebas de dron contrarreloj", "range": "Campos de tiro", "arcade": "Videojuegos, billar y minigolf", "gang": "Operaciones de pandillas", "bank": "Bancos y bóvedas", "smash": "Robos Smash 'n' Grab", "store": "Tiendas para asaltar", "fence": "Peristas y Pay n Spray", "kittylab": "Laboratorios Kitty Litter", "loot": "Cajas de botín amarillas", "doubloon": "Doblones", "watch": "Relojes de lujo", "clothing": "Ropa para recoger", "easteregg": "Secretos y easter eggs", "other": "Otros", "package": "Paquetes escondidos", "meteorite": "Meteoritos", "treasure": "Tesoros", "bottle": "Mensajes en botella", "bookswap": "Intercambios de libros", "mural": "Murales 1010", "streetart": "Arte urbano Ahol", "vehicle": "Vehículos raros", "bridge": "Pasar bajo el puente", "knife": "Vuelos a cuchillo", "basejump": "Saltos BASE y paracaidismo", "fishing": "Puntos de pesca", "hunting": "Caza", "event": "Eventos aleatorios", "safe": "Cajas fuertes", "towatm": "Cajeros remolcables", "payday": "Préstamos payday", "weapon": "Armas para recoger", "safehouse": "Refugios", "shop": "Tiendas y servicios", "food": "Comida, bares y clubes", "hotel": "Hoteles", "transport": "Transporte", "civic": "Policía, hospitales y gobierno", "leisure": "Ocio y deporte", "nature": "Naturaleza", "building": "Edificios y lugares emblemáticos"}};
 function kindName(k){return (KIND_I18N[lang]&&KIND_I18N[lang][k.key])||k.name}
 /* Nome/descrição dos pontos: dados em inglês, exibição no idioma escolhido.
@@ -994,6 +1107,185 @@ function kindRow(x){var done=x.left===0;
  +'<span class="ct" style="display:block">'+pNum(x.got)+' / '+pNum(x.total)+' · '
  +(done?T().complete:T().leftOf.replace('{n}',pNum(x.left)))+'</span>'+pBar(x.got,x.total,x.k.colour)+'</span>'
  +'<span class="pc">'+(done?'✓ ':'' )+pFmt(x.got,x.total)+'%</span></button>'}
+/* ===== PLATINA: PASSO A PASSO POR PROXIMIDADE =====
+   Rota única com TODOS os pontos, missão por missão: varre um distrito
+   inteiro antes de ir pro próximo (capítulos, começando em Vice Beach e
+   sempre indo pro distrito vizinho mais perto), e dentro do distrito cada
+   passo é o ponto mais perto do passo anterior (vizinho mais próximo a
+   partir de onde você entrou). Seguir a ordem e marcar como encontrado
+   avança a "próxima missão" até fechar o mapa todo. A rota é calculada
+   uma vez e guardada em memória; o progresso é o mesmo "found" do mapa. */
+var ROUTE_I18N={
+pt:{tabRoute:'🧭 Passo a passo',tabSummary:'📊 Resumo',routeT:'🧭 Rota da platina — varrendo o mapa todo',
+ routeSub:'Missão por missão, sempre pelo ponto mais perto: você varre um distrito inteiro antes de ir pro próximo, até fechar os {total} passos do mapa. Começa em Vice Beach e cada capítulo é o distrito vizinho mais perto do anterior.',
+ mission:'▶ Sua próxima missão',stepOf:'Passo {n} de {total}',chapter:'Capítulo {n} de {total}: {name}',
+ inChapter:'passo {n} de {total} neste distrito',seeMap:'📍 Ver no mapa',markDone:'✓ Fiz! Marcar e ir pra próxima',
+ routeDoneT:'🏆 Rota completa — mapa todo varrido!',routeDone:'Você fechou todos os {total} passos, distrito por distrito. Leonida é sua!',
+ chaptersT:'Capítulos da varredura',chaptersHint:'Toca num capítulo pra ver os passos dele. Só sai de um distrito quando ele estiver 100%.',
+ here:'▶ Você está aqui',doneChap:'✓ Distrito varrido!',stepsRange:'passos {a}–{b}',
+ stepsT:'Os próximos passos',stepsHint:'Na ordem pra fazer: cada passo é o ponto mais perto do anterior. Toca no nome pra abrir no mapa, ou no ✓ quando fizer.',
+ goMission:'▶ Ir pra minha missão',fromStart:'⏮ Do começo',hideDone:'Esconder já feitos',
+ showing:'Mostrando os passos {a}–{b} de {total}',showingLeft:'Mostrando {n} próximos passos que faltam, a partir do passo {a}',
+ more:'Mostrar mais passos ↓',startRoute:'🏁 Começo da rota',newChapter:'🚗 Novo capítulo: sai de {from} e entra em {to}',
+ fromPrev:'do passo anterior',dirs:['leste','sudeste','sul','sudoeste','oeste','noroeste','norte','nordeste'],
+ tiers:['bem pertinho','perto','um pulinho','mais afastado','viagem longa','viagem bem longa'],
+ checkLabel:'Marcar como encontrado',uncheckLabel:'Desmarcar encontrado'},
+en:{tabRoute:'🧭 Step by step',tabSummary:'📊 Summary',routeT:'🧭 Platinum route — sweeping the whole map',
+ routeSub:'Mission by mission, always to the nearest point: you sweep a whole district before moving to the next, until all {total} steps are done. It starts in Vice Beach and each chapter is the nearest neighbouring district.',
+ mission:'▶ Your next mission',stepOf:'Step {n} of {total}',chapter:'Chapter {n} of {total}: {name}',
+ inChapter:'step {n} of {total} in this district',seeMap:'📍 See on map',markDone:'✓ Done! Mark it and go to the next',
+ routeDoneT:'🏆 Route complete — whole map swept!',routeDone:'You finished all {total} steps, district by district. Leonida is yours!',
+ chaptersT:'Sweep chapters',chaptersHint:'Tap a chapter to see its steps. You only leave a district when it is 100%.',
+ here:'▶ You are here',doneChap:'✓ District swept!',stepsRange:'steps {a}–{b}',
+ stepsT:'The next steps',stepsHint:'In the order to do them: each step is the nearest point to the previous one. Tap the name to open it on the map, or the ✓ when you do it.',
+ goMission:'▶ Go to my mission',fromStart:'⏮ From the start',hideDone:'Hide done ones',
+ showing:'Showing steps {a}–{b} of {total}',showingLeft:'Showing the next {n} steps still missing, from step {a}',
+ more:'Show more steps ↓',startRoute:'🏁 Start of the route',newChapter:'🚗 New chapter: leave {from} and enter {to}',
+ fromPrev:'from the previous step',dirs:['east','southeast','south','southwest','west','northwest','north','northeast'],
+ tiers:['right next to it','nearby','a short hop','a bit farther','a long trip','a very long trip'],
+ checkLabel:'Mark as found',uncheckLabel:'Unmark found'},
+es:{tabRoute:'🧭 Paso a paso',tabSummary:'📊 Resumen',routeT:'🧭 Ruta del platino — barriendo todo el mapa',
+ routeSub:'Misión por misión, siempre al punto más cercano: barres un distrito entero antes de pasar al siguiente, hasta completar los {total} pasos del mapa. Empieza en Vice Beach y cada capítulo es el distrito vecino más cercano.',
+ mission:'▶ Tu próxima misión',stepOf:'Paso {n} de {total}',chapter:'Capítulo {n} de {total}: {name}',
+ inChapter:'paso {n} de {total} en este distrito',seeMap:'📍 Ver en el mapa',markDone:'✓ ¡Hecho! Marcar e ir a la siguiente',
+ routeDoneT:'🏆 Ruta completa: ¡todo el mapa barrido!',routeDone:'Completaste los {total} pasos, distrito por distrito. ¡Leonida es tuya!',
+ chaptersT:'Capítulos del barrido',chaptersHint:'Toca un capítulo para ver sus pasos. Solo sales de un distrito cuando esté al 100%.',
+ here:'▶ Estás aquí',doneChap:'✓ ¡Distrito barrido!',stepsRange:'pasos {a}–{b}',
+ stepsT:'Los próximos pasos',stepsHint:'En el orden para hacerlos: cada paso es el punto más cercano al anterior. Toca el nombre para abrirlo en el mapa, o el ✓ cuando lo hagas.',
+ goMission:'▶ Ir a mi misión',fromStart:'⏮ Desde el principio',hideDone:'Ocultar los hechos',
+ showing:'Mostrando los pasos {a}–{b} de {total}',showingLeft:'Mostrando los próximos {n} pasos que faltan, desde el paso {a}',
+ more:'Mostrar más pasos ↓',startRoute:'🏁 Inicio de la ruta',newChapter:'🚗 Nuevo capítulo: sales de {from} y entras en {to}',
+ fromPrev:'desde el paso anterior',dirs:['este','sureste','sur','suroeste','oeste','noroeste','norte','noreste'],
+ tiers:['muy cerquita','cerca','un saltito','un poco más lejos','viaje largo','viaje muy largo'],
+ checkLabel:'Marcar como encontrado',uncheckLabel:'Desmarcar encontrado'}};
+function RT(){return ROUTE_I18N[lang]||ROUTE_I18N.pt}
+var progTab='route',routeCache=null,routeFrom=null,routeCount=40,routeHideDone=false;
+var DIR_ARROWS=['→','↘','↓','↙','←','↖','↑','↗'];
+function buildRoute(){
+ if(routeCache)return routeCache;
+ var byDist={};
+ D.points.forEach(function(p){(byDist[p.d]=byDist[p.d]||[]).push(p)});
+ /* capítulos: começa em Vice Beach, depois sempre o distrito mais perto */
+ var remaining=D.districts.slice(),order=[],cur=null;
+ remaining.forEach(function(d){if(d.name==='Vice Beach')cur=d});
+ if(!cur)cur=remaining[0];
+ while(remaining.length){
+  order.push(cur);remaining.splice(remaining.indexOf(cur),1);
+  var best=null,bd=Infinity;
+  remaining.forEach(function(d){var dx=d.x-cur.x,dy=d.y-cur.y,dd=dx*dx+dy*dy;
+   if(dd<bd){bd=dd;best=d}});
+  cur=best}
+ var steps=[],chapters=[],prev=null;
+ order.forEach(function(dist,ci){
+  var pool=byDist[dist.name]||[],n=pool.length;
+  var xs=new Float64Array(n),ys=new Float64Array(n),alive=new Int32Array(n);
+  for(var i=0;i<n;i++){xs[i]=pool[i].x;ys[i]=pool[i].y;alive[i]=i}
+  var start=steps.length,left=n;
+  var cx=prev?prev.x:dist.x,cy=prev?prev.y:dist.y;
+  for(var s2=0;s2<n;s2++){
+   var bi=-1,bpos=-1,bdd=Infinity;
+   for(var j=0;j<left;j++){var idx=alive[j];
+    var dx=xs[idx]-cx,dy=ys[idx]-cy,dd=dx*dx+dy*dy;
+    if(dd<bdd){bdd=dd;bi=idx;bpos=j}}
+   left--;alive[bpos]=alive[left];
+   var p=pool[bi],distPrev=prev?Math.sqrt((p.x-prev.x)*(p.x-prev.x)+(p.y-prev.y)*(p.y-prev.y)):0;
+   var dir=0;
+   if(prev){var ang=Math.atan2(p.y-prev.y,p.x-prev.x)*180/Math.PI;
+    dir=((Math.round(ang/45)%8)+8)%8}
+   steps.push({p:p,chap:ci,inChap:s2,dist:distPrev,dir:dir});
+   prev=p;cx=p.x;cy=p.y}
+  chapters.push({name:dist.name,start:start,end:steps.length,total:n})});
+ routeCache={steps:steps,chapters:chapters};
+ return routeCache}
+function routeCurrent(r){
+ for(var i=0;i<r.steps.length;i++)if(!found.has(r.steps[i].p.id))return i;
+ return -1}
+function proxText(r,i){
+ var rt=RT(),st=r.steps[i];
+ if(i===0)return rt.startRoute+' · '+esc(st.p.d);
+ var tier=st.dist<0.8?0:st.dist<2.5?1:st.dist<6?2:st.dist<15?3:st.dist<40?4:5;
+ var prox=DIR_ARROWS[st.dir]+' '+rt.dirs[st.dir]+' · '+rt.tiers[tier]+' '+rt.fromPrev;
+ if(st.inChap===0)return rt.newChapter.replace('{from}',esc(r.steps[i-1].p.d))
+  .replace('{to}',esc(st.p.d))+' · '+prox;
+ return prox}
+function routeHtml(s){
+ var rt=RT(),r=buildRoute(),total=r.steps.length,cur=routeCurrent(r);
+ var html='<div class="pSec"><h3>'+rt.routeT+'</h3><p class="hint" style="font-size:13px;line-height:1.55">'
+  +rt.routeSub.replace('{total}',pNum(total))+'</p>';
+ if(cur<0){
+  html+='<div class="rMission"><div class="rKick">'+rt.routeDoneT+'</div>'
+   +'<p class="rDesc">'+rt.routeDone.replace('{total}',pNum(total))+'</p></div>';
+ }else{
+  var st=r.steps[cur],p=st.p,k=D.kmap[p.k],chap=r.chapters[st.chap];
+  html+='<div class="rMission"><div class="rKick">'+rt.mission+' · '
+   +rt.stepOf.replace('{n}',pNum(cur+1)).replace('{total}',pNum(total))+'</div>'
+   +'<h3>'+k.icon+' '+esc(pName(p))+'</h3>'
+   +'<div class="rMeta">'+esc(kindName(k))+' · 📍 '+esc(p.d)+(p.a?' · '+esc(trText(p.a)):'')
+   +'<br>'+rt.chapter.replace('{n}',st.chap+1).replace('{total}',r.chapters.length).replace('{name}',esc(chap.name))
+   +' ('+rt.inChapter.replace('{n}',pNum(st.inChap+1)).replace('{total}',pNum(chap.total))+')'
+   +'<br><span class="rProx" style="color:var(--cyan);font-weight:700">'+proxText(r,cur)+'</span></div>'
+   +(p.desc?'<p class="rDesc">'+esc(pDesc(p))+'</p>':'')
+   +'<div class="rBtns"><button class="main" data-rgo="'+p.id+'">'+rt.seeMap+'</button>'
+   +'<button class="doneBtn" data-rfound="'+p.id+'">'+rt.markDone+'</button></div></div>'}
+ /* capítulos */
+ html+='<div class="pSec"><h3>'+rt.chaptersT+'</h3><p class="hint">'+rt.chaptersHint+'</p><div class="rChaps">';
+ r.chapters.forEach(function(c,ci){
+  var got=0;
+  for(var i=c.start;i<c.end;i++)if(found.has(r.steps[i].p.id))got++;
+  var done=c.total>0&&got===c.total,here=cur>=0&&r.steps[cur].chap===ci;
+  html+='<button class="rChap'+(here?' here':'')+(done?' done':'')+'" data-rchap="'+ci+'">'
+   +'<span class="rChapTop"><span class="rChapNo">'+(done?'✓':ci+1)+'</span>'
+   +'<span class="nm">'+esc(c.name)+'</span><span class="pc">'+pFmt(got,c.total)+'%</span></span>'
+   +pBar(got,c.total)
+   +'<span class="ct" style="display:block">'+pNum(got)+' / '+pNum(c.total)+' · '
+   +rt.stepsRange.replace('{a}',pNum(c.start+1)).replace('{b}',pNum(c.end))
+   +(done?'<br><span class="rStatus">'+rt.doneChap+'</span>'
+     :here?'<br><span class="rStatus">'+rt.here+' · '+T().leftOf.replace('{n}',pNum(c.total-got))+'</span>'
+     :'<br>'+T().leftOf.replace('{n}',pNum(c.total-got)))
+   +'</span></button>'});
+ html+='</div></div>';
+ /* lista de passos (janela a partir da missão atual ou do capítulo tocado) */
+ var from=routeFrom==null?(cur<0?Math.max(0,total-routeCount):cur):Math.min(routeFrom,total-1);
+ var idxs=[];
+ for(var i2=from;i2<total&&idxs.length<routeCount;i2++){
+  if(routeHideDone&&found.has(r.steps[i2].p.id))continue;
+  idxs.push(i2)}
+ var hasMore=false;
+ for(var i3=idxs.length?idxs[idxs.length-1]+1:from;i3<total;i3++){
+  if(routeHideDone&&found.has(r.steps[i3].p.id))continue;
+  hasMore=true;break}
+ html+='<div class="pSec" id="routeSteps"><h3>'+rt.stepsT+'</h3><p class="hint">'+rt.stepsHint+'</p>'
+  +'<div class="rControls">'
+  +'<button id="rGoMission" class="'+(routeFrom==null?'on':'')+'">'+rt.goMission+'</button>'
+  +'<button id="rFromStart" class="'+(routeFrom===0?'on':'')+'">'+rt.fromStart+'</button>'
+  +'<button id="rHideDone" class="'+(routeHideDone?'on':'')+'">✓ '+rt.hideDone+'</button></div>'
+  +'<p class="rShowing">'+(routeHideDone
+    ?rt.showingLeft.replace('{n}',pNum(idxs.length)).replace('{a}',pNum(from+1))
+    :rt.showing.replace('{a}',pNum(idxs.length?idxs[0]+1:from+1))
+      .replace('{b}',pNum(idxs.length?idxs[idxs.length-1]+1:from+1)).replace('{total}',pNum(total)))
+  +'</p><div class="rSteps">';
+ var lastChap=-1;
+ idxs.forEach(function(i){
+  var st=r.steps[i],p=st.p,k=D.kmap[p.k],isDone=found.has(p.id),isCur=i===cur;
+  if(st.chap!==lastChap){lastChap=st.chap;var c=r.chapters[st.chap];
+   html+='<div class="rChapHead"><span class="rChapNo">'+(st.chap+1)+'</span><h4>'+esc(c.name)+'</h4>'
+    +'<span>'+rt.stepsRange.replace('{a}',pNum(c.start+1)).replace('{b}',pNum(c.end))+'</span></div>'}
+  html+='<div class="rStep'+(isCur?' current':'')+(isDone?' done':'')+'">'
+   +'<span class="rNo">'+(isDone?'✓<br>':'')+pNum(i+1)+'</span>'
+   +'<span class="dot" style="background:'+k.colour+'">'+k.icon+'</span>'
+   +'<button class="rMain" data-rgo="'+p.id+'"><span class="nm">'+esc(pName(p))+'</span>'
+   +'<span class="ct" style="display:block">'+esc(kindName(k))+' · 📍 '+esc(p.d)+(p.a?' · '+esc(trText(p.a)):'')
+   +'<br><span class="rProx">'+proxText(r,i)+'</span></span></button>'
+   +'<button class="rCheck'+(isDone?' on':'')+'" data-rfound="'+p.id+'" aria-label="'
+   +esc(isDone?rt.uncheckLabel:rt.checkLabel)+'">✓</button></div>'});
+ html+='</div>';
+ if(hasMore)html+='<button class="rMore" id="rMore">'+rt.more+'</button>';
+ html+='</div></div>';
+ return html}
+function scrollToRouteSteps(){
+ var el=$('routeSteps');if(!el)return;
+ var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})}
 function renderProgress(){if(!D)return;var s=progData(),t=T(),pct=pPct(s.got,s.total);
  var miles=MILES[lang]||MILES.pt,next=null;
  miles.forEach(function(m){if(!next&&pct<m[0])next=m});
@@ -1013,6 +1305,10 @@ function renderProgress(){if(!D)return;var s=progData(),t=T(),pct=pPct(s.got,s.t
  +'<div class="pStat"><b>'+pNum(s.left)+'</b><span>📍 '+t.leftPts+'</span></div>'
  +'<div class="pStat"><b>'+s.catsDone+' / '+s.kinds.length+'</b><span>🏅 '+t.catsDone+'</span></div>'
  +'<div class="pStat"><b>'+s.distDone+' / '+s.dists.length+'</b><span>🗺️ '+t.distDone+'</span></div></div>';
+ html+='<div class="pTabs"><button data-ptab="route" class="'+(progTab==='route'?'on':'')+'">'+RT().tabRoute+'</button>'
+  +'<button data-ptab="summary" class="'+(progTab==='summary'?'on':'')+'">'+RT().tabSummary+'</button></div>';
+ if(progTab==='route')html+=routeHtml(s);
+ else{
  if(s.left>0)html+='<button class="pGo" id="pContinue">'+t.continueFeed+'</button>';
  html+='<div class="pSec"><h3>'+t.milesT+'</h3><div class="miles">'
   +miles.map(function(m){var cls=pct>=m[0]?' done':(next&&m[0]===next[0]?' next':'');
@@ -1044,7 +1340,29 @@ function renderProgress(){if(!D)return;var s=progData(),t=T(),pct=pPct(s.got,s.t
     +'<span class="ct" style="display:block">'+pNum(d.got)+' / '+pNum(d.total)+' · '
     +(done?t.complete:t.leftOf.replace('{n}',pNum(d.left)))+'</span>'+pBar(d.got,d.total)+'</span>'
     +'<span class="pc">'+(done?'✓ ':'')+pFmt(d.got,d.total)+'%</span></button>'}).join('')+'</div>';
+ }
+ var progScroll=$('progView').scrollTop;
  $('progInner').innerHTML=html;
+ $('progView').scrollTop=progScroll;
+ refreshInstallLabels();
+ $('progInner').querySelectorAll('[data-ptab]').forEach(function(b){
+  b.onclick=function(){progTab=b.dataset.ptab;renderProgress()}});
+ $('progInner').querySelectorAll('[data-rgo]').forEach(function(b){
+  b.onclick=function(){var p=D.byId[b.dataset.rgo];if(p)goToPoint(p)}});
+ $('progInner').querySelectorAll('[data-rfound]').forEach(function(b){
+  b.onclick=function(){var p=D.byId[b.dataset.rfound];if(p)toggleFound(p)}});
+ $('progInner').querySelectorAll('[data-rchap]').forEach(function(b){
+  b.onclick=function(){var r=buildRoute();
+   routeFrom=r.chapters[+b.dataset.rchap].start;routeCount=40;
+   renderProgress();scrollToRouteSteps()}});
+ var rGo=$('rGoMission');if(rGo)rGo.onclick=function(){
+  routeFrom=null;routeCount=40;renderProgress();scrollToRouteSteps()};
+ var rStart=$('rFromStart');if(rStart)rStart.onclick=function(){
+  routeFrom=0;routeCount=40;renderProgress();scrollToRouteSteps()};
+ var rHide=$('rHideDone');if(rHide)rHide.onclick=function(){
+  routeHideDone=!routeHideDone;renderProgress()};
+ var rMore=$('rMore');if(rMore)rMore.onclick=function(){
+  routeCount+=60;renderProgress()};
  var go=$('pContinue');if(go)go.onclick=function(){
   feedGroup='all';feedKind='all';feedDistrict='all';feedOnlyNew=true;
   showView('feed');buildFeedBar();resetFeed()};
