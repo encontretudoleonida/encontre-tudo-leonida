@@ -77,9 +77,6 @@ iframe.yt{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#0
 #viewTabs button{border-radius:999px;border:0;padding:11px 20px;font-weight:800;min-height:44px;white-space:nowrap}
 @media(max-width:420px){#viewTabs button{padding:10px 13px;font-size:14px}}
 #viewTabs #tabMusic{flex:none;padding:11px 15px}
-#tabMusic.invite{animation:musicPulse 2.2s ease-in-out infinite}
-@keyframes musicPulse{0%,100%{box-shadow:0 0 0 0 #ff5fa200}50%{box-shadow:0 0 0 5px #ff5fa255}}
-@media(prefers-reduced-motion:reduce){#tabMusic.invite{animation:none}}
 #feedView{display:none;position:fixed;inset:0;background:#000;z-index:20;flex-direction:column}
 #feedBar{padding:10px 10px 8px;background:linear-gradient(180deg,#170b33,#170b33f2);display:flex;gap:6px;flex-wrap:wrap;align-items:center;z-index:3}
 .chip{border-radius:999px;padding:8px 14px;font-weight:700;min-height:38px}
@@ -369,7 +366,7 @@ body.installed [data-install]{display:none!important}
    <button id="share" style="width:100%"></button>
    <div class="row"><input id="codeIn"><button id="codeApply"></button></div>
   </div>
-  <footer>Base e dados: <a href="https://github.com/fbritoferreira/gta6" target="_blank" rel="noopener">Open GTA 6 Map</a>, <a href="https://github.com/fbritoferreira/gta6/blob/main/LICENSE" target="_blank" rel="noopener">CC BY 4.0</a> — ruas e construções adaptadas e simplificadas por nível de zoom. Mapa feito por fãs, sem afiliação com Rockstar/Take-Two. Música de fundo (botão 🎵 Som): tema original gerado no navegador, livre de direitos.</footer>
+  <footer>Base e dados: <a href="https://github.com/fbritoferreira/gta6" target="_blank" rel="noopener">Open GTA 6 Map</a>, <a href="https://github.com/fbritoferreira/gta6/blob/main/LICENSE" target="_blank" rel="noopener">CC BY 4.0</a> — ruas e construções adaptadas e simplificadas por nível de zoom. Mapa feito por fãs, sem afiliação com Rockstar/Take-Two. Música de fundo ligada por padrão (botão Som silencia): tema original gerado no navegador, livre de direitos.</footer>
  </aside>
  <div id="scrim"></div>
  <div id="mapwrap"><canvas id="map"></canvas>
@@ -385,7 +382,7 @@ body.installed [data-install]{display:none!important}
  </div>
 </div>
 
-<nav id="viewTabs"><button id="tabMap" class="on"></button><button id="tabFeed"></button><button id="tabProg"></button><button id="tabCheat"></button><button id="tabMusic" class="invite" aria-pressed="false">🔇 Som</button></nav>
+<nav id="viewTabs"><button id="tabMap" class="on"></button><button id="tabFeed"></button><button id="tabProg"></button><button id="tabCheat"></button><button id="tabMusic" class="on" aria-pressed="true">🎵 Som</button></nav>
 <section id="feedView">
  <div id="feedBar"></div>
  <div id="feedScroll"></div>
@@ -522,12 +519,14 @@ function copyText(txt,okMsg){
    pôr do sol / neon, no clima de Vice City, sem usar nenhuma música
    oficial do GTA nem arquivo de terceiros — livre de direitos, sem
    download e funciona igual no link público e no GitHub Pages.
-   Navegador nenhum deixa tocar som sozinho ao abrir a página, por
-   isso começa no toque no botão 🎵 Som. Quando um vídeo do YouTube
-   está tocando (Feed ou detalhe do ponto), a música abaixa sozinha
-   e volta quando o vídeo fecha. */
-var musicOn=false,musicTried=false,musicCtx=null,musicGain=null,musicTimer=null,musicStep=0,musicNext=0,musicDuck=false,musicTick=0,musicNoise=null,musicDelay=null;
-var MUSIC_BPM=102,MUSIC_VOL=.55;
+   A música vem LIGADA por padrão: o botão 🎵 Som só serve pra
+   silenciar (e religar). Nenhum navegador deixa tocar som sozinho
+   ao abrir a página, então ela entra no primeiro toque em qualquer
+   lugar da tela — e na hora, se o navegador permitir autoplay.
+   Quando um vídeo do YouTube está tocando (Feed ou detalhe do
+   ponto), a música abaixa sozinha e volta quando o vídeo fecha. */
+var musicOn=true,musicCtx=null,musicGain=null,musicTimer=null,musicStep=0,musicNext=0,musicDuck=false,musicTick=0,musicNoise=null,musicDelay=null;
+var MUSIC_BPM=102,MUSIC_VOL=.9;
 /* 8 compassos: Am F C G | Am F Dm E — root = baixo, tones = acorde */
 var MUSIC_CHORDS=[
  {root:45,tones:[57,60,64]},{root:41,tones:[53,57,60]},
@@ -540,7 +539,7 @@ var MUSIC_LEAD={4:[[0,76,6],[8,74,4],[12,72,4]],5:[[0,69,6],[8,72,4],[12,74,4]],
 function mf(m){return 440*Math.pow(2,(m-69)/12)}
 function refreshMusicLabel(){var b=$('tabMusic');if(!b)return;
  b.textContent=(musicOn?'🎵 ':'🔇 ')+T().music;
- b.className=musicOn?'on':(musicTried?'':'invite');b.setAttribute('aria-pressed',musicOn?'true':'false');
+ b.className=musicOn?'on':'';b.setAttribute('aria-pressed',musicOn?'true':'false');
  b.title=T().musicToast}
 function musicApplyGain(tc){if(!musicCtx||!musicGain)return;
  var target=(musicOn&&!musicDuck)?MUSIC_VOL:0;
@@ -625,21 +624,49 @@ function musicScheduler(){
  if(++musicTick%20===0){
   var duck=!!document.querySelector('iframe[src*="youtube"]');
   if(duck!==musicDuck){musicDuck=duck;musicApplyGain(.25)}}}
-function toggleMusic(){
+function musicStart(){
+ /* Liga a música de verdade. Chamado no carregamento (quando o
+    navegador permite autoplay), no primeiro toque em qualquer
+    lugar da tela e ao religar pelo botão. */
+ if(!musicOn)return;
+ /* iPhone: sem isso o WebAudio respeita a chavinha de silêncio
+    lateral e a música "não toca" mesmo ligada. */
+ try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
  if(!musicCtx&&!musicInit())return;
- musicTried=true;musicOn=!musicOn;
- if(musicOn){
-  if(musicCtx.resume)musicCtx.resume();
+ if(musicCtx.state!=='running'){
+  /* blip silencioso clássico pra destravar o áudio no iOS */
+  try{var s=musicCtx.createBufferSource();
+   s.buffer=musicCtx.createBuffer(1,1,musicCtx.sampleRate);
+   s.connect(musicCtx.destination);s.start(0)}catch(e){}
+  if(musicCtx.resume){var p=musicCtx.resume();
+   if(p&&p.then)p.then(function(){musicApplyGain(.15)},function(){})}}
+ if(!musicTimer){
   musicStep=0;musicNext=musicCtx.currentTime+.06;musicDuck=false;
-  clearInterval(musicTimer);musicTimer=setInterval(musicScheduler,25);
-  musicScheduler();musicApplyGain(.5);toast(T().musicToast)}
- else{clearInterval(musicTimer);musicTimer=null;musicApplyGain(.18)}
+  musicTimer=setInterval(musicScheduler,25);musicScheduler()}
+ musicApplyGain(.15)}
+function toggleMusic(){
+ /* O botão só silencia / religa — por padrão a música já vem ligada. */
+ musicOn=!musicOn;
+ if(musicOn){musicStart();toast(T().musicToast)}
+ else{clearInterval(musicTimer);musicTimer=null;musicApplyGain(.12)}
  refreshMusicLabel()}
 $('tabMusic').onclick=toggleMusic;
+/* Primeiro toque em qualquer lugar entra a música (o navegador só
+   libera som depois de um gesto). Continua ouvindo: se o iOS
+   interromper o áudio (ligação, troca de app), o próximo toque
+   retoma. Tocar direto no botão Som silencia sem ligar antes. */
+['pointerdown','touchend','click','keydown'].forEach(function(ev){
+ document.addEventListener(ev,function(e){
+  if(!musicOn)return;
+  if(e.target&&e.target.closest&&e.target.closest('#tabMusic'))return;
+  if(!musicCtx||musicCtx.state!=='running'||!musicTimer)musicStart()
+ },true)});
+/* Se o navegador já permite autoplay, toca desde a abertura. */
+try{if(navigator.getAutoplayPolicy&&navigator.getAutoplayPolicy('audiocontext')==='allowed')musicStart()}catch(e){}
 document.addEventListener('visibilitychange',function(){
  if(!musicCtx||!musicOn)return;
  if(document.hidden){if(musicCtx.suspend)musicCtx.suspend()}
- else if(musicCtx.resume)musicCtx.resume()});
+ else musicStart()});
 
 /* ===== INSTALAR NA TELA INICIAL =====
    Sem manifest de proposito (ver comentario no <head>): o atalho
