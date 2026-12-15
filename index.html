@@ -63,8 +63,8 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor
 #creditLoad{margin-top:18px}
 #creditLoad b{font-size:34px}
 @media(max-width:760px){#creditMap{top:10px;left:10px;padding:8px 11px}#creditMap .credit b{font-size:20px}#creditMap .credit small{font-size:9px;letter-spacing:2px}#hud{top:122px}}
-#detail{position:absolute;right:10px;bottom:calc(76px + var(--safeB));width:360px;max-width:calc(100vw - 20px);max-height:72dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;z-index:25;display:none;box-shadow:0 18px 50px #0009}
-#detail h2{margin:0 40px 4px 0;font-size:19px}
+#detail{position:absolute;right:10px;bottom:calc(76px + var(--safeB));width:360px;max-width:calc(100vw - 20px);max-height:72dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:0;z-index:25;display:none;box-shadow:0 18px 50px #0009}
+#detail h2{margin:0 0 4px;font-size:19px}
 .meta{color:var(--mut);font-size:13px;line-height:1.6}
 #detail p{font-size:14px;line-height:1.55}
 .focusHint{margin-top:8px;font-size:12px;line-height:1.45;color:var(--mut);background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:7px 10px}
@@ -79,6 +79,25 @@ body.day .safeCodeNum{color:#8a5a00;background:#fff3d6}
 .howTo{margin-top:4px}
 .howTo h3{margin:10px 0 4px;font-size:16px}
 .howTo p{margin:0}
+
+/* painel minimizavel estilo bottom sheet: alca de arrastar no topo +
+   botao ▼/▲. Minimizado vira barrinha com o nome e libera o mapa. */
+.minBar{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:8px;min-height:54px;padding:10px 10px 8px;background:var(--panel);border-bottom:1px solid var(--line);border-radius:16px 16px 0 0;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.minBar:active{cursor:grabbing}
+.minBar .grip{position:absolute;left:50%;top:6px;transform:translateX(-50%);width:46px;height:5px;border-radius:99px;background:var(--mut);opacity:.65;pointer-events:none}
+.minBarName{display:none;flex:1;min-width:0;font-weight:800;font-size:15.5px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-top:7px}
+.minBar .spacer{flex:1}
+.min .minBarName{display:block}
+.min .minBar .spacer{display:none}
+.minBar button{flex:none;width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;font-size:15px}
+.minBar .x{position:static}
+.minBtn{background:var(--pink);border-color:var(--pink);color:#fff;font-weight:900}
+.minBody{padding:4px 16px 16px}
+.min .minBody{display:none}
+#detail.min,#nearPanel.min{overflow:visible;max-height:none}
+.min .minBar{border-radius:16px;border-bottom:0}
+#nearPanel .minBar{border-radius:18px 18px 0 0}
+#nearPanel.min .minBar{border-radius:18px}
 .x{position:absolute;top:8px;right:8px;border-radius:50%;width:40px;height:40px;min-height:40px;padding:0}
 .tabs{display:flex;gap:6px;margin:12px 0}.tabs button{flex:1}
 iframe.yt{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000}
@@ -468,8 +487,8 @@ body.day .pageView{background:radial-gradient(circle at 50% -10%,#ffe9f4,var(--b
 .newsCard p b{color:var(--txt)}
 .newsSrc{margin-top:11px;font-size:13px;font-weight:800}
 /* perto de mim */
-#nearPanel{position:absolute;right:10px;bottom:calc(76px + var(--safeB));width:380px;max-width:calc(100vw - 20px);max-height:74dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--panel);border:2px solid var(--gold);border-radius:18px;padding:16px;z-index:24;display:none;box-shadow:0 18px 50px #0009}
-#nearPanel h2{margin:0 40px 4px 0;font-size:19px}
+#nearPanel{position:absolute;right:10px;bottom:calc(76px + var(--safeB));width:380px;max-width:calc(100vw - 20px);max-height:74dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--panel);border:2px solid var(--gold);border-radius:18px;padding:0;z-index:24;display:none;box-shadow:0 18px 50px #0009}
+#nearPanel h2{margin:0 0 4px;font-size:19px}
 #nearPanel .meta{line-height:1.55}
 .nearChips{display:flex;gap:6px;flex-wrap:wrap;margin:11px 0 2px}
 .nearChips button{border-radius:999px;padding:9px 13px;font-weight:800;min-height:42px;font-size:13.5px}
@@ -1076,6 +1095,7 @@ function wx(px){return (px-W()/2)/view.scale+view.cx} function wy(py){return (py
    selecionado fica visivel, grande e pulsante, na parte da tela que
    o painel nao cobre. Fechar restaura a visao de antes do detalhe. */
 var detailFocusId=null,detailPrevView=null,pendingPrevView=null,viewAnim=null,pulseRaf=null;
+var detailMin=false,nearMin=false;
 function reducedMotion(){return !!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)}
 function cancelViewAnim(){if(viewAnim){cancelAnimationFrame(viewAnim);viewAnim=null}}
 function animateViewTo(cx,cy,scale,dur){
@@ -1121,8 +1141,8 @@ function exitDetailFocus(restore){
  var prev=detailPrevView;
  detailFocusId=null;detailPrevView=null;pendingPrevView=null;
  if(restore&&prev)animateViewTo(prev.cx,prev.cy,prev.scale,380);else draw()}
-function closeDetail(){var el=$('detail');if(el)el.style.display='none';
- sel=null;exitDetailFocus(true)}
+function closeDetail(){var el=$('detail');if(el){el.style.display='none';resetSheet(el)}
+ detailMin=false;sel=null;exitDetailFocus(true)}
 /* Base fiel de Leonida: costa, praias, parques, área urbana, construções,
    ruas, avenidas, rodovias e ferrovias em três níveis de detalhe.
    Os tiles vetoriais são renderizados uma vez e ficam em cache. */
@@ -1407,7 +1427,7 @@ function pointerEnd(e){
     if(!active.has(p.k)||(hideFound&&found.has(p.id)))continue;
     var dd=Math.hypot(sx(p.x)-px,sy(p.y)-py);if(dd<bd){bd=dd;best=p}}
    if(nearMode){setNearCenter(wx(px),wy(py),null)}
-   else if(best)openDetail(best)}}}
+   else if(best)openDetail(best,true)}}}
 cv.addEventListener('pointerup',pointerEnd);
 cv.addEventListener('pointercancel',pointerEnd);
 cv.addEventListener('wheel',function(e){e.preventDefault();
@@ -1473,8 +1493,8 @@ pt:{how:'🧭 Como fazer',
  codeUnknownNoDesc:'Os dados deste ponto não trazem o número do código nem uma explicação de como abrir.',
  codeInGame:'🔢 Código dentro do jogo',
  codeInGameTxt:'O número não está registrado aqui: ele está definido no jogo, por perto — num bilhete, num computador ou com uma pessoa, como diz a explicação abaixo.',
- isolated:'🎯 Só este ponto no mapa, bem ampliado. Feche para ver todos.',
- close:'Fechar detalhes'},
+ isolated:'🎯 Só este ponto no mapa, bem ampliado. Arraste a barrinha para baixo (ou toque em ▼) para minimizar e ver o mapa; feche para ver todos.',
+ close:'Fechar detalhes',min:'Minimizar informações',expand:'Expandir informações'},
 en:{how:'🧭 How to do it',
  noDesc:'There is no explanation recorded for this point in the map data yet. Use the district, area and coordinates above to find it.',
  code:'🔢 Safe code',codes:'🔢 Safe codes',
@@ -1490,8 +1510,8 @@ en:{how:'🧭 How to do it',
  codeUnknownNoDesc:'The data for this point includes neither the code number nor an explanation of how to open it.',
  codeInGame:'🔢 Code inside the game',
  codeInGameTxt:'The number is not recorded here: it is set in the game, nearby — on a note, a computer or a person, as the explanation below says.',
- isolated:'🎯 Only this point on the map, zoomed right in. Close to see them all.',
- close:'Close details'},
+ isolated:'🎯 Only this point on the map, zoomed right in. Drag the bar down (or tap ▼) to minimize and see the map; close to see them all.',
+ close:'Close details',min:'Minimize details',expand:'Expand details'},
 es:{how:'🧭 Cómo hacerlo',
  noDesc:'Todavía no hay una explicación registrada para este punto en los datos del mapa. Usa el distrito, el área y las coordenadas de arriba para ubicarlo.',
  code:'🔢 Código de la caja fuerte',codes:'🔢 Códigos de la caja fuerte',
@@ -1507,8 +1527,8 @@ es:{how:'🧭 Cómo hacerlo',
  codeUnknownNoDesc:'Los datos de este punto no traen el número del código ni una explicación de cómo abrirla.',
  codeInGame:'🔢 Código dentro del juego',
  codeInGameTxt:'El número no está registrado aquí: está definido en el juego, cerca — en una nota, una computadora o con una persona, como dice la explicación de abajo.',
- isolated:'🎯 Solo este punto en el mapa, bien ampliado. Cierra para verlos todos.',
- close:'Cerrar detalles'}};
+ isolated:'🎯 Solo este punto en el mapa, bien ampliado. Arrastra la barra hacia abajo (o toca ▼) para minimizar y ver el mapa; cierra para verlos todos.',
+ close:'Cerrar detalles',min:'Minimizar información',expand:'Expandir información'}};
 function DT(){return DETAIL_I18N[lang]||DETAIL_I18N.pt}
 function safeCodeInfo(p){
  if(!p||p.k!=='safe')return null;
@@ -1572,11 +1592,92 @@ function howToHtml(p){
  else txt=pDesc(p).replace(/\s*\.;\s*/g,'. ').trim();
  if(txt&&!/[.!?…]$/.test(txt))txt+='.';
  return '<div class="howTo"><h3>'+esc(t.how)+'</h3><p>'+esc(txt)+'</p></div>'}
-function openDetail(p){sel=p;enterDetailFocus(p);var k=D.kmap[p.k],el=$('detail');el.style.display='block';el.scrollTop=0;
+/* ===== PAINEL MINIMIZAVEL (bottom sheet) =====
+   Arrastar a alca para baixo minimiza para uma barrinha com o nome;
+   arrastar/tocar para cima ou o botao ▲ restaura sem perder aba nem
+   scroll. Minimizado, o mapa fica livre (zoom/pan) e o ponto segue
+   isolado/destacado. Vale para o detalhe e para o painel Perto. */
+function updateSheetBtn(panel){var b=panel.querySelector('.minBtn');if(!b)return;
+ var min=!!panel._minTarget;b.textContent=min?'▲':'▼';
+ b.setAttribute('aria-expanded',min?'false':'true');
+ b.setAttribute('aria-label',min?DT().expand:DT().min);
+ b.title=min?DT().expand:DT().min}
+function resetSheet(panel){if(!panel)return;
+ if(panel._minTimer){clearTimeout(panel._minTimer);panel._minTimer=null}
+ panel.classList.remove('min');panel.style.transition='';panel.style.transform='';
+ panel._minTarget=false}
+function sheetSetMin(panel,min,animate,startDy){
+ panel._minTarget=min;if(panel._onMin)panel._onMin(min);updateSheetBtn(panel);
+ if(panel._minTimer){clearTimeout(panel._minTimer);panel._minTimer=null}
+ var bar=panel.querySelector('.minBar');
+ if(min)panel._savedScroll=panel.scrollTop;
+ function done(){panel._minTimer=null;panel.style.transition='';panel.style.transform='';
+  panel.classList.toggle('min',min);
+  if(!min&&panel._savedScroll)panel.scrollTop=panel._savedScroll}
+ if(!animate||!bar||reducedMotion()){done();return}
+ if(min){
+  var dy=Math.max(0,panel.offsetHeight-bar.offsetHeight);
+  panel.style.transition='transform .3s ease';
+  panel.style.transform='translateY('+dy+'px)';
+  panel._minTimer=setTimeout(done,320);
+ }else{
+  panel.classList.remove('min');
+  if(panel._savedScroll)panel.scrollTop=panel._savedScroll;
+  var dy2=Math.max(0,panel.offsetHeight-bar.offsetHeight+(startDy||0));
+  panel.style.transition='none';panel.style.transform='translateY('+dy2+'px)';
+  void panel.offsetHeight;
+  panel.style.transition='transform .3s ease';panel.style.transform='translateY(0)';
+  panel._minTimer=setTimeout(done,320);
+ }}
+function initSheet(panel,min,onMin){
+ panel._onMin=onMin;panel._minTarget=!!min;
+ panel.classList.toggle('min',!!min);updateSheetBtn(panel);
+ var bar=panel.querySelector('.minBar');if(!bar)return;
+ var btn=bar.querySelector('.minBtn');
+ if(btn)btn.onclick=function(e){e.stopPropagation();
+  sheetSetMin(panel,!panel._minTarget,true,0)};
+ var startY=0,dy=0,dragging=false,moved=false,pid=null;
+ bar.addEventListener('pointerdown',function(e){
+  if(e.target.closest&&e.target.closest('button'))return;
+  e.preventDefault();
+  if(panel._minTimer){clearTimeout(panel._minTimer);panel._minTimer=null;
+   panel.classList.toggle('min',!!panel._minTarget);
+   panel.style.transition='';panel.style.transform=''}
+  dragging=true;moved=false;pid=e.pointerId;startY=e.clientY;dy=0;
+  try{bar.setPointerCapture(pid)}catch(err){}
+  panel.style.transition='none'});
+ bar.addEventListener('pointermove',function(e){
+  if(!dragging||e.pointerId!==pid)return;
+  var raw=e.clientY-startY;
+  dy=panel._minTarget?Math.min(0,Math.max(-240,raw)):Math.max(0,Math.min(280,raw));
+  if(Math.abs(raw)>6)moved=true;
+  panel.style.transform='translateY('+dy+'px)'});
+ function end(e){
+  if(!dragging||(e.pointerId!==undefined&&e.pointerId!==pid))return;
+  dragging=false;var min=!!panel._minTarget,curDy=dy;dy=0;
+  if(!min&&curDy>56)sheetSetMin(panel,true,true,0);
+  else if(min&&curDy<-40)sheetSetMin(panel,false,true,curDy);
+  else if(min&&!moved)sheetSetMin(panel,false,true,0);
+  else{panel.style.transition='transform .25s ease';
+   panel.style.transform='translateY(0)';
+   panel._minTimer=setTimeout(function(){panel._minTimer=null;
+    panel.style.transition='';panel.style.transform=''},270)}}
+ bar.addEventListener('pointerup',end);
+ bar.addEventListener('pointercancel',end)}
+function sheetBarHtml(name,closeId,closeLabel){
+ return '<div class="minBar"><span class="grip"></span>'
+ +'<span class="minBarName">'+name+'</span><span class="spacer"></span>'
+ +'<button class="minBtn" aria-expanded="true"></button>'
+ +'<button class="x" id="'+closeId+'" aria-label="'+esc(closeLabel)+'">✕</button></div>'}
+function openDetail(p,expand){
+ var keepMin=!!(sel&&sel.id===p.id&&detailMin&&!expand);
+ if(!keepMin)detailMin=false;
+ sel=p;if(!keepMin)enterDetailFocus(p);
+ var k=D.kmap[p.k],el=$('detail');el.style.display='block';el.scrollTop=0;resetSheet(el);
  var vid=videos[p.id]||p.videoUrl||'',id=ytId(vid),catV=catVideoFor(p,p._i);
  if(catV&&id&&catV.id===id)catV=null;
- el.innerHTML='<button class="x" id="detailX" aria-label="'+esc(DT().close)+'">✕</button>'
- +'<h2>'+k.icon+' '+esc(pName(p))+'</h2><div class="meta">'+esc(kindName(k))+' · '+T().district+': <b>'+esc(p.d)+'</b>'
+ el.innerHTML=sheetBarHtml(k.icon+' '+esc(pName(p)),'detailX',DT().close)
+ +'<div class="minBody"><h2>'+k.icon+' '+esc(pName(p))+'</h2><div class="meta">'+esc(kindName(k))+' · '+T().district+': <b>'+esc(p.d)+'</b>'
  +(p.a&&p.a!==p.d?'<br>'+T().area+': '+esc(trText(p.a)):'')
  +'<br>'+T().coords+': '+p.x.toFixed(1)+', '+p.y.toFixed(1)
  +(p.rl?'<br>'+T().real+': '+esc(p.rl):'')+'</div>'
@@ -1586,8 +1687,9 @@ function openDetail(p){sel=p;enterDetailFocus(p);var k=D.kmap[p.k],el=$('detail'
  +'<button class="'+(tab==='video'?'on':'')+'" id="tabVideo">'+T().video+'</button></div>'
  +'<div id="tabBody"></div>'
  +'<button id="foundBtn" style="width:100%;margin-top:10px" class="'+(found.has(p.id)?'on':'')+'">'+(found.has(p.id)?'✓ '+T().unfound:T().found)+'</button>'
- +'<button id="nearHereBtn" style="width:100%;margin-top:8px;border-radius:999px;font-weight:800;background:var(--gold);border-color:var(--gold);color:#3a2a00">📍 '+NT().nearHere+'</button>';
+ +'<button id="nearHereBtn" style="width:100%;margin-top:8px;border-radius:999px;font-weight:800;background:var(--gold);border-color:var(--gold);color:#3a2a00">📍 '+NT().nearHere+'</button></div>';
  $('detailX').onclick=closeDetail;
+ initSheet(el,detailMin,function(v){detailMin=v});
  var body=$('tabBody');
  if(tab==='info')body.innerHTML=howToHtml(p);
  else{
@@ -1875,7 +1977,7 @@ function observeFeedCards(){if(feedObs)feedObs.disconnect();
  document.querySelectorAll('.fcard').forEach(function(c){feedObs.observe(c)})}
 function goToPoint(p){showView('map');closeSide();active.add(p.k);
  if(!detailFocusId)pendingPrevView={cx:view.cx,cy:view.cy,scale:view.scale};
- buildFilters();tab='info';openDetail(p)}
+ buildFilters();tab='info';openDetail(p,true)}
 var curView='map';
 function showView(v){curView=v;
  var feed=v==='feed',prog=v==='progress',cheat=v==='cheats',story=v==='story',garage=v==='garage',news=v==='news';
@@ -2922,9 +3024,9 @@ $('pickCancel').onclick=function(){setNearMode(false)};
 function setNearCenter(x,y,fromPoint){
  nearCenter={x:x,y:y};
  nearFromName=fromPoint?pName(fromPoint):null;
- nearCount=30;
+ nearCount=30;nearMin=false;
  setNearMode(false);
- if(fromPoint){$('detail').style.display='none';sel=null;
+ if(fromPoint){$('detail').style.display='none';resetSheet($('detail'));detailMin=false;sel=null;
   detailFocusId=null;detailPrevView=null;pendingPrevView=null;
   animateViewTo(fromPoint.x,fromPoint.y,Math.min(view.scale,11),380)}
  renderNearPanel();draw()}
@@ -2945,8 +3047,8 @@ function renderNearPanel(){
  var kindCount={};
  all.forEach(function(x){kindCount[x.p.k]=(kindCount[x.p.k]||0)+1});
  var topKinds=Object.keys(kindCount).sort(function(a,b){return kindCount[b]-kindCount[a]}).slice(0,6);
- el.innerHTML='<button class="x" id="nearX" aria-label="Fechar">✕</button>'
- +'<h2>'+t.nearTitle+'</h2><div class="meta">'
+ el.innerHTML=sheetBarHtml(esc(t.nearTitle)+(nearFromName?' · '+esc(nearFromName):''),'nearX',DT().close)
+ +'<div class="minBody"><h2>'+t.nearTitle+'</h2><div class="meta">'
  +t.nearFrom.replace('{name}','<b>'+esc(nearFromName||t.nearFree)+'</b>')
  +'<br>'+t.nearCount.replace('{n}',pNum(all.length)).replace('{left}',pNum(left))+'</div>'
  +'<div class="nearChips">'
@@ -2966,18 +3068,19 @@ function renderNearPanel(){
       +'<span class="ct" style="display:block">'+esc(kindName(k))+' · 📍 '+esc(p.d)+(p.a&&p.a!==p.d?' · '+esc(trText(p.a)):'')+'</span></span>'
       +'<span class="dir">'+(x.d<0.05?'📍 '+(lang==='en'?'here':lang==='es'?'aquí':'aqui'):DIR_ARROWS[x.dir]+' '+rt.dirs[x.dir]+'<br>'+rt.tiers[tier])+'</span></button>'}).join('')
    +(list.length>shown.length?'<button class="rMore" id="nearMoreBtn">'+t.nearMore+' ('+pNum(shown.length)+' / '+pNum(list.length)+')</button>':'')
-  :'<div class="cEmpty">'+t.nearEmpty+'</div>');
- el.style.display='block';
- $('nearX').onclick=function(){el.style.display='none'};
+  :'<div class="cEmpty">'+t.nearEmpty+'</div>')+'</div>';
+ el.style.display='block';resetSheet(el);
+ initSheet(el,nearMin,function(v){nearMin=v});
+ $('nearX').onclick=function(){el.style.display='none';nearMin=false;resetSheet(el)};
  el.querySelectorAll('[data-nearradius]').forEach(function(b){
   b.onclick=function(){nearRadius=+b.dataset.nearradius;nearCount=30;renderNearPanel();draw()}});
  $('nearNewBtn').onclick=function(){nearOnlyNew=!nearOnlyNew;nearCount=30;renderNearPanel()};
  $('nearAgainBtn').onclick=function(){setNearMode(true)};
- $('nearClearBtn').onclick=function(){nearCenter=null;nearFromName=null;el.style.display='none';draw()};
+ $('nearClearBtn').onclick=function(){nearCenter=null;nearFromName=null;nearMin=false;el.style.display='none';resetSheet(el);draw()};
  var nm=$('nearMoreBtn');if(nm)nm.onclick=function(){nearCount+=40;renderNearPanel()};
  el.querySelectorAll('[data-nearpoint]').forEach(function(b){
   b.onclick=function(){var p=D.byId[b.dataset.nearpoint];if(!p)return;
-   active.add(p.k);buildFilters();tab='info';openDetail(p)}})}
+   active.add(p.k);buildFilters();tab='info';openDetail(p,true)}})}
 /* load data — visible loading + retry, never a blank screen */
 function loadData(){
  $('loadSpin').style.display='block';$('retryBtn').style.display='none';
