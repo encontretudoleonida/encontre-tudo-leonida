@@ -67,6 +67,18 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor
 #detail h2{margin:0 40px 4px 0;font-size:19px}
 .meta{color:var(--mut);font-size:13px;line-height:1.6}
 #detail p{font-size:14px;line-height:1.55}
+.focusHint{margin-top:8px;font-size:12px;line-height:1.45;color:var(--mut);background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:7px 10px}
+.safeCodeBox{margin-top:12px;background:linear-gradient(135deg,var(--panel2),var(--panel));border:2px solid var(--gold);border-radius:14px;padding:12px 14px;text-align:center}
+.safeCodeBox .scTitle{font-weight:900;font-size:14px;letter-spacing:.3px}
+.safeCodeNums{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:8px}
+.safeCodeNum{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:900;font-size:34px;letter-spacing:5px;line-height:1.1;color:var(--gold);background:#0006;border:1px solid var(--line);border-radius:12px;padding:6px 12px 6px 17px}
+body.day .safeCodeNum{color:#8a5a00;background:#fff3d6}
+.safeCodeBox .scNote{margin-top:8px;font-size:12.5px;line-height:1.5;color:var(--mut)}
+.safeCodeBox.noCode{border-color:var(--line);text-align:left}
+.safeCodeBox.noCode .scNote{margin-top:4px}
+.howTo{margin-top:4px}
+.howTo h3{margin:10px 0 4px;font-size:16px}
+.howTo p{margin:0}
 .x{position:absolute;top:8px;right:8px;border-radius:50%;width:40px;height:40px;min-height:40px;padding:0}
 .tabs{display:flex;gap:6px;margin:12px 0}.tabs button{flex:1}
 iframe.yt{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000}
@@ -426,7 +438,7 @@ body.day .nRow .dir{color:#0b6e8c}
  #side.open{display:flex;box-shadow:0 0 60px #000c}
  #scrim.open{display:block}
  #menuBtn{display:block}
- #detail{left:10px;right:10px;width:auto}
+ #detail{left:10px;right:10px;width:auto;max-height:60dvh}
  #count{bottom:calc(128px + var(--safeB))}
 }
 </style></head><body>
@@ -534,10 +546,10 @@ var CONTRACTIONS={
 "they're":['eles estão','están'],"he'll":['ele vai','él va a'],"she'll":['ela vai','ella va a'],
 "it'll":['vai','va a'],"ain't":['não é','no es'],"gotta":['tem que','tiene que'],
 "wanna":['quer','quiere'],"gonna":['vai','va a']};
-var FEM_PT='pessoa nave superfície edição demonstração construção instalação operação missão coleção exposição competição corrida prova batalha luta guerra aventura jornada viagem visita entrega encomenda compra venda troca oferta promoção abertura entrada saída chegada partida parada espera fila multidão equipe gangue quadrilha família comunidade sociedade empresa companhia organização instituição fundação associação indústria gráfica editora gravadora produtora emissora agência delegacia prefeitura câmara assembleia justiça polícia guarda patrulha frota esquadra marinha infantaria cavalaria artilharia porta caixa casa garagem caverna loja mesa ponte torre rua praia ilha parede escada cozinha sala janela chave carta revista arma bolsa roda passarela persiana seção reunião conversa cabana boia cadeia lanchonete estação oficina piscina cerca esquina estrada mata floresta montanha pedra árvore planta flor residência habitação marina academia farmácia padaria mercearia joalheria barbearia lavanderia academia prisão delegacia escola igreja capela fazenda plantação colina encosta margem costa baía enseada lagoa cachoeira caverna gruta mina pedreira fábrica usina refinaria plataforma doca marina ponteira entrada saída varanda sacada laje cobertura parede divisória prateleira gaveta cômoda cadeira cama geladeira televisão máquina ferramenta caixa-forte fechadura tranca grade janela cortina persiana escadaria rampa subida descida curva esquina quadra praça avenida alameda travessa viela calçada faixa pista trilha picada clareira mata selva savana planície várzea ribanceira falésia duna areia lama terra grama relva palmeira bananeira laranjeira mangueira figueira oliveira videira plantação horta roça lavoura pastagem cerca porteira cancela ponteira represa comporta eclusa comporta'.split(' ');
-var MASC_PT='exemplar operador produtor desmanche terreno lote rádio tema demo carro cofre telhado quintal barco trem parque clube hotel posto centro fundo topo lado canto quarto banheiro escritório galpão depósito estacionamento heliponto aeroporto porto rio lago campo jardim muro portão andar piso teto chão banco prédio edifício apartamento cômodo corredor hall saguão porão sótão terraço deque píer cais molhe quebra-mar farol mirante observatório planetário aquário museu teatro cinema estádio ginásio autódromo hipódromo cassino bar restaurante café mercado supermercado armazém celeiro estábulo curral galinheiro chiqueiro pomar vinhedo cafezal canavial milharal arrozal trigal olival laranjal bananal coqueiral palmeiral manguezal pantanal brejo charco lago açude reservatório poço chafariz bebedouro tanque barril tonel caixote engradado pallet contêiner trailer caminhão ônibus micro-ônibus furgão utilitário conversível cupê sedã hatch picape jipe quadriciclo triciclo monociclo patinete skate patins esqui trenó caiaque veleiro iate lancha rebocador cargueiro petroleiro graneleiro porta-aviões submarino helicóptero avião jato planador balão dirigível foguete satélite telescópio microscópio computador notebook celular tablet telefone rádio televisão aparelho equipamento instrumento dispositivo mecanismo motor gerador transformador compressor elevador guindaste trator escavadeira retroescavadeira empilhadeira betoneira andaime escoramento tapume canteiro entulho escombro destroço naufrágio casco convés mastro leme âncora remo timão'.split(' ');
-var FEM_ES='persona nave superficie edición demostración construcción instalación operación misión colección exposición competición carrera prueba batalla lucha guerra aventura jornada viaje visita entrega compra venta oferta promoción abertura entrada salida llegada parada espera fila equipo pandilla familia comunidad sociedad empresa organización institución fundación asociación industria editorial agencia comisaría alcaldía asamblea justicia policía guardia patrulla flota casa puerta caja tienda mesa torre calle playa isla pared escalera cocina sala ventana llave carta revista arma bolsa rueda pasarela persiana sección reunión conversación cabaña boya cadena estación oficina piscina cerca esquina carretera montaña piedra residencia habitación marina academia farmacia prisión escuela iglesia granja colina costa bahía laguna cascada cueva mina fábrica refinería entrada salida terraza azotea estante silla cama nevera máquina herramienta cerradura cortina rampa curva plaza avenida acera pista sendero selva llanura duna arena tierra hierba palmera plantación huerta cerca puerta presa'.split(' ');
-var MASC_ES='coche auto techo patio barco tren parque club hotel centro fondo lado cuarto baño garaje puente río lago campo jardín muro piso suelo banco edificio cajero estacionamiento helipuerto aeropuerto puerto mercado almacén depósito hangar granero dormitorio sofá letrero acantilado embalse sendero restaurante café teatro cine estadio gimnasio casino apartamento pasillo sótano ático muelle faro mirador museo acuario planetario observatorio camión autobús furgón helicóptero avión yate velero submarino motor generador elevador tractor andamio escombro naufragio casco mástil timón ancla remo'.split(' ');
+var FEM_PT='pessoa nave superfície edição demonstração construção instalação operação missão coleção exposição competição corrida prova batalha luta guerra aventura jornada viagem visita entrega encomenda compra venda troca oferta promoção abertura entrada saída chegada partida parada espera fila multidão equipe gangue quadrilha família comunidade sociedade empresa companhia organização instituição fundação associação indústria gráfica editora gravadora produtora emissora agência delegacia prefeitura câmara assembleia justiça polícia guarda patrulha frota esquadra marinha infantaria cavalaria artilharia porta caixa casa garagem caverna loja mesa ponte torre rua praia ilha parede escada cozinha sala janela chave carta revista arma bolsa roda passarela persiana seção reunião conversa cabana boia cadeia lanchonete estação oficina piscina cerca esquina estrada mata floresta montanha pedra árvore planta flor residência habitação marina academia farmácia padaria mercearia joalheria barbearia lavanderia academia prisão delegacia escola igreja capela fazenda plantação colina encosta margem costa baía enseada lagoa cachoeira caverna gruta mina pedreira fábrica usina refinaria plataforma doca marina ponteira entrada saída varanda sacada laje cobertura parede divisória prateleira gaveta cômoda cadeira cama geladeira televisão máquina ferramenta caixa-forte fechadura tranca grade janela cortina persiana escadaria rampa subida descida curva esquina quadra praça avenida alameda travessa viela calçada faixa pista trilha picada clareira mata selva savana planície várzea ribanceira falésia duna areia lama terra grama relva palmeira bananeira laranjeira mangueira figueira oliveira videira plantação horta roça lavoura pastagem cerca porteira cancela ponteira represa comporta eclusa comporta escotilha senha placa bandeira doca segurança locadora estante quantidade gravação'.split(' ');
+var MASC_PT='exemplar operador produtor desmanche terreno lote rádio tema demo carro cofre telhado quintal barco trem parque clube hotel posto centro fundo topo lado canto quarto banheiro escritório galpão depósito estacionamento heliponto aeroporto porto rio lago campo jardim muro portão andar piso teto chão banco prédio edifício apartamento cômodo corredor hall saguão porão sótão terraço deque píer cais molhe quebra-mar farol mirante observatório planetário aquário museu teatro cinema estádio ginásio autódromo hipódromo cassino bar restaurante café mercado supermercado armazém celeiro estábulo curral galinheiro chiqueiro pomar vinhedo cafezal canavial milharal arrozal trigal olival laranjal bananal coqueiral palmeiral manguezal pantanal brejo charco lago açude reservatório poço chafariz bebedouro tanque barril tonel caixote engradado pallet contêiner trailer caminhão ônibus micro-ônibus furgão utilitário conversível cupê sedã hatch picape jipe quadriciclo triciclo monociclo patinete skate patins esqui trenó caiaque veleiro iate lancha rebocador cargueiro petroleiro graneleiro porta-aviões submarino helicóptero avião jato planador balão dirigível foguete satélite telescópio microscópio computador notebook celular tablet telefone rádio televisão aparelho equipamento instrumento dispositivo mecanismo motor gerador transformador compressor elevador guindaste trator escavadeira retroescavadeira empilhadeira betoneira andaime escoramento tapume canteiro entulho escombro destroço naufrágio casco convés mastro leme âncora remo timão bilhete código alarme atendente bloco valor arquivo monitor'.split(' ');
+var FEM_ES='persona nave superficie edición demostración construcción instalación operación misión colección exposición competición carrera prueba batalla lucha guerra aventura jornada viaje visita entrega compra venta oferta promoción abertura entrada salida llegada parada espera fila equipo pandilla familia comunidad sociedad empresa organización institución fundación asociación industria editorial agencia comisaría alcaldía asamblea justicia policía guardia patrulla flota casa puerta caja tienda mesa torre calle playa isla pared escalera cocina sala ventana llave carta revista arma bolsa rueda pasarela persiana sección reunión conversación cabaña boya cadena estación oficina piscina cerca esquina carretera montaña piedra residencia habitación marina academia farmacia prisión escuela iglesia granja colina costa bahía laguna cascada cueva mina fábrica refinería entrada salida terraza azotea estante silla cama nevera máquina herramienta cerradura cortina rampa curva plaza avenida acera pista sendero selva llanura duna arena tierra hierba palmera plantación huerta cerca puerta presa escotilla contraseña placa bandera seguridad estantería cantidad grabación nota computadora planta licorería gasolinera'.split(' ');
+var MASC_ES='coche auto techo patio barco tren parque club hotel centro fondo lado cuarto baño garaje puente río lago campo jardín muro piso suelo banco edificio cajero estacionamiento helipuerto aeropuerto puerto mercado almacén depósito hangar granero dormitorio sofá letrero acantilado embalse sendero restaurante café teatro cine estadio gimnasio casino apartamento pasillo sótano ático muelle faro mirador museo acuario planetario observatorio camión autobús furgón helicóptero avión yate velero submarino motor generador elevador tractor andamio escombro naufragio casco mástil timón ancla remo código empleado valor archivador monitor billete bloque equipo sistema'.split(' ');
 function agree(out){
  var fem=lang==='es'?FEM_ES:FEM_PT,masc=lang==='es'?MASC_ES:MASC_PT;
  function cap(w){return w.charAt(0).toUpperCase()+w.slice(1)}
@@ -545,6 +557,24 @@ function agree(out){
   var re=new RegExp('\\b('+Object.keys(artMap).join('|')+')\\s+('+nouns.join('|')+')(s)?\\b','gi');
   out=out.replace(re,function(m,a,n,s){var r=artMap[a.toLowerCase()];if(!r)return m;
    if(a.charAt(0)>='A'&&a.charAt(0)<='Z')r=cap(r);return r+' '+n+(s||'')})}
+  /* artigo + adjetivo + substantivo: "no segunda mesa" -> "na segunda mesa" */
+  /* o dicionário entrega "no segundo mesa": corrige artigo E adjetivo */
+  function swapAdj(artMap,adjMap,nouns){
+   var re=new RegExp('\\b('+Object.keys(artMap).join('|')+')\\s+('+Object.keys(adjMap).join('|')+')\\s+('+nouns.join('|')+')(s)?\\b','gi');
+   out=out.replace(re,function(m,a,adj,n,pl){var r=artMap[a.toLowerCase()],aj=adjMap[adj.toLowerCase()];
+    if(!r||!aj)return m;
+    if(a.charAt(0)>='A'&&a.charAt(0)<='Z')r=cap(r);return r+' '+aj+' '+n+(pl||'')})}
+  if(lang==='es'){
+   swapAdj({el:'la',un:'una',del:'de la',al:'a la',la:'la',una:'una'},
+    {primero:'primera',primera:'primera',segundo:'segunda',segunda:'segunda',tercero:'tercera',tercera:'tercera','último':'última','última':'última',pequeño:'pequeña',pequeña:'pequeña',nuevo:'nueva',nueva:'nueva',antiguo:'antigua',antigua:'antigua','único':'única','única':'única'},fem);
+   swapAdj({la:'el',una:'un',el:'el',un:'un'},
+    {primera:'primero',primero:'primero',segunda:'segundo',segundo:'segundo',tercera:'tercero',tercero:'tercero','última':'último','último':'último',pequeña:'pequeño',pequeño:'pequeño',nueva:'nuevo',nuevo:'nuevo',antigua:'antiguo',antiguo:'antiguo','única':'único','único':'único'},masc);
+  }else{
+   swapAdj({o:'a',um:'uma',no:'na',num:'numa',do:'da',ao:'à',pelo:'pela',os:'as',uns:'umas',nos:'nas',dos:'das',aos:'às',pelos:'pelas',a:'a',uma:'uma',na:'na',numa:'numa',da:'da','à':'à',pela:'pela',as:'as',umas:'umas',nas:'nas',das:'das','às':'às',pelas:'pelas'},
+    {primeiro:'primeira',primeira:'primeira',segundo:'segunda',segunda:'segunda',terceiro:'terceira',terceira:'terceira','último':'última','última':'última',pequeno:'pequena',pequena:'pequena',novo:'nova',nova:'nova',antigo:'antiga',antiga:'antiga','único':'única','única':'única'},fem);
+   swapAdj({a:'o',uma:'um',na:'no',numa:'num',da:'do','à':'ao',pela:'pelo',as:'os',umas:'uns',nas:'nos',das:'dos','às':'aos',pelas:'pelos',o:'o',um:'um',no:'no',num:'num',do:'do',ao:'ao',pelo:'pelo',os:'os',uns:'uns',nos:'nos',dos:'dos',aos:'aos',pelos:'pelos'},
+    {primeira:'primeiro',primeiro:'primeiro',segunda:'segundo',segundo:'segundo',terceira:'terceiro',terceiro:'terceiro','última':'último','último':'último',pequena:'pequeno',pequeno:'pequeno',nova:'novo',novo:'novo',antiga:'antigo',antigo:'antigo','única':'único','único':'único'},masc);
+  }
  if(lang==='es'){
   swap({el:'la',un:'una',este:'esta',ese:'esa',aquel:'aquella',del:'de la',al:'a la',otro:'otra',todo:'toda',primero:'primera',segundo:'segunda'},fem);
   swap({la:'el',una:'un',esta:'este',esa:'ese',aquella:'aquel',otra:'otro',toda:'todo',primera:'primero',segunda:'segundo'},masc);
@@ -570,6 +600,123 @@ function trText(s){
  if(!s||lang==='en')return s||'';
  var map=TR_MAP[lang]||TR_MAP.pt,held=[];
  var out=String(s).replace(/[’‘]/g,"'");
+ /* Frases inteiras primeiro: o dicionário palavra por palavra quebrava
+    a ordem ("bebidas loja", "atrás escritório", "cofre caixa"). Cada
+    frase entra já traduzida como placeholder e o resto segue normal. */
+ var PH=[
+  [/\bbreak into the back of the liquor (?:shop|store)\b/gi,'arrombe os fundos da loja de bebidas','fuerza la parte trasera de la licorería'],
+  [/\bbreak into the back of\b/gi,'arrombe os fundos de','fuerza la parte trasera de'],
+  [/\bbreak open the door to get in\b/gi,'arrombe a porta para entrar','rompe la puerta para entrar'],
+  [/\bin the office is a safe(?: box)?\b/gi,'no escritório há um cofre','en la oficina hay una caja fuerte'],
+  [/\bin the office is\b/gi,'no escritório há','en la oficina hay'],
+  [/\bthere'?s a safe hidden in\b/gi,'há um cofre escondido em','hay una caja fuerte escondida en'],
+  [/\bthere is a safe hidden in\b/gi,'há um cofre escondido em','hay una caja fuerte escondida en'],
+  [/\bmembers report the codes\b/gi,'membros relatam os códigos','miembros informan los códigos'],
+  [/\banother member reports the code\b/gi,'outro membro relata o código','otro miembro informa el código'],
+  [/\ba member reports the code\b/gi,'um membro relata o código','un miembro informa el código'],
+  [/\bmember reports the code\b/gi,'membro relata o código','miembro informa el código'],
+  [/\ba member found\b/gi,'um membro encontrou','un miembro encontró'],
+  [/\bmember found\b/gi,'membro encontrou','miembro encontró'],
+  [/\bcodes can differ\b/gi,'os códigos podem variar','los códigos pueden variar'],
+  [/\bthe code is one of\b/gi,'o código é um destes','el código es uno de estos'],
+  [/\bthe code is also on\b/gi,'o código também está em','el código también está en'],
+  [/\bthe code is circled in red on\b/gi,'o código está circulado em vermelho em','el código está marcado con un círculo rojo en'],
+  [/\bthe code is marked on the wall of\b/gi,'o código está marcado na parede de','el código está marcado en la pared de'],
+  [/\bthe code is next to\b/gi,'o código fica ao lado de','el código está junto a'],
+  [/\bthe code is on\b/gi,'o código está em','el código está en'],
+  [/\bthe code is in\b/gi,'o código está em','el código está en'],
+  [/\bcode is on\b/gi,'o código está em','el código está en'],
+  [/\bno key or code was required to open it\b/gi,'nenhuma chave nem código era necessário para abri-lo','no se necesitaba llave ni código para abrirla'],
+  [/\balthough the amount may be randomized\b/gi,'embora o valor possa variar','aunque la cantidad puede variar'],
+  [/\bso the clerk does not see you\b/gi,'para o atendente não te ver','para que el empleado no te vea'],
+  [/\band the alarm stays off\b/gi,'e o alarme continua desligado','y la alarma sigue desactivada'],
+  [/\bcan disable (?:the )?alarm and security as well\b/gi,'também dá para desativar o alarme e a segurança','también se puede desactivar la alarma y la seguridad'],
+  [/\bdisable (?:the )?alarm and security\b/gi,'desativar o alarme e a segurança','desactivar la alarma y la seguridad'],
+  [/\brecording and alarm room\b/gi,'sala de gravação e alarme','cuarto de grabación y alarma'],
+  [/\bsecurity system and cctv recording equipment are also located inside the office\b/gi,'sistema de segurança e equipamento de gravação das câmeras também ficam dentro do escritório','sistema de seguridad y equipo de grabación de cámaras también están dentro de la oficina'],
+  [/\bas you walk in\b/gi,'ao entrar','al entrar'],
+  [/\bwhen you walk in\b/gi,'ao entrar','al entrar'],
+  [/\bget in through\b/gi,'entre por','entra por'],
+  [/\benter through\b/gi,'entre por','entra por'],
+  [/\bentrance through\b/gi,'entrada por','entrada por'],
+  [/\bto get in\b/gi,'para entrar','para entrar'],
+  [/\bnext door to\b/gi,'ao lado de','al lado de'],
+  [/\bnext door\b/gi,'ao lado','de al lado'],
+  [/\bduring free roam\b/gi,'no modo livre','en modo libre'],
+  [/\bfree roam\b/gi,'modo livre','modo libre'],
+  [/\bfound (?=\$)/gi,'valor encontrado: ','cantidad encontrada: '],
+  [/\blocated in\b/gi,'fica em','está en'],
+  [/\bis located\b/gi,'fica','está'],
+  [/\baccessible through\b/gi,'acessível por','accesible por'],
+  [/\bmarked ["“]staff only["”]/gi,'com a placa "Somente funcionários"','con el letrero "Solo personal"'],
+  [/\bstaff only\b/gi,'somente funcionários','solo personal'],
+  [/\bmexican flag\b/gi,'bandeira do México','bandera de México'],
+  [/\bdouble doors\b/gi,'portas duplas','puertas dobles'],
+  [/\bblack filing cabinet\b/gi,'arquivo preto','archivador negro'],
+  [/\bfiling cabinet\b/gi,'arquivo','archivador'],
+  [/\bcomputer monitor\b/gi,'monitor do computador','monitor de la computadora'],
+  [/\bcomputer desk\b/gi,'mesa do computador','escritorio de la computadora'],
+  [/\bcomputer password\b/gi,'senha do computador','contraseña de la computadora'],
+  [/\bliquor (?:shop|store)\b/gi,'loja de bebidas','licorería'],
+  [/\bconvenience store\b/gi,'loja de conveniência','tienda de conveniencia'],
+  [/\bgas station\b/gi,'posto de gasolina','gasolinera'],
+  [/\bpawn shop\b/gi,'loja de penhores','casa de empeño'],
+  [/\binside the fleeca bank\b/gi,'dentro do banco Fleeca','dentro del banco Fleeca'],
+  [/\bfleeca bank\b/gi,'banco Fleeca','banco Fleeca'],
+  [/\bback office\b/gi,'escritório dos fundos','oficina trasera'],
+  [/\bback room\b/gi,'sala dos fundos','cuarto trasero'],
+  [/\bdock warehouse safe\b/gi,'cofre do galpão da doca','caja fuerte del almacén del muelle'],
+  [/\bmarina warehouse safe\b/gi,'cofre do galpão da marina','caja fuerte del almacén de la marina'],
+  [/\bwarehouse safe\b/gi,'cofre do galpão','caja fuerte del almacén'],
+  [/\bgarage safe\b/gi,'cofre da garagem','caja fuerte del garaje'],
+  [/\bbedroom safe\b/gi,'cofre do quarto','caja fuerte del dormitorio'],
+  [/\barmory safe\b/gi,'cofre do arsenal','caja fuerte de la armería'],
+  [/\blieutenant room safe\b/gi,'cofre do quarto do tenente','caja fuerte del cuarto del teniente'],
+  [/\blocked safe\b/gi,'cofre trancado','caja fuerte cerrada'],
+  [/\breinforced safe\b/gi,'cofre reforçado','caja fuerte reforzada'],
+  [/\bsafe box\b/gi,'cofre','caja fuerte'],
+  [/\bsafe room\b/gi,'sala do cofre','cuarto de la caja fuerte'],
+  [/\bsmall safe\b/gi,'cofre pequeno','caja fuerte pequeña'],
+  [/\broof hatch\b/gi,'escotilha do telhado','escotilla del techo'],
+  [/\bsticky note\b/gi,'bilhete adesivo','nota adhesiva'],
+  [/\bside room\b/gi,'sala lateral','cuarto lateral'],
+  [/\bloading bay\b/gi,'doca de carga','muelle de carga'],
+  [/\bof the guarded house\b/gi,'da casa vigiada','de la casa vigilada'],
+  [/\bguarded house\b/gi,'casa vigiada','casa vigilada'],
+  [/\bupstairs office\b/gi,'escritório do andar de cima','oficina del piso de arriba'],
+  [/\boffice upstairs\b/gi,'escritório do andar de cima','oficina del piso de arriba'],
+  [/\bholds about\b/gi,'guarda cerca de','guarda unos'],
+  [/\bcontains\b/gi,'contém','contiene'],
+  [/\bclerk\b/gi,'atendente','empleado'],
+  [/\balarm\b/gi,'alarme','alarma'],
+  [/\bpassword\b/gi,'senha','contraseña'],
+  [/\bnotepad\b/gi,'bloco de notas','bloc de notas'],
+  [/\bbookshelf\b/gi,'estante de livros','estantería de libros'],
+  [/\bat the back of\b/gi,'nos fundos de','al fondo de'],
+  [/\bis on top of\b/gi,'fica em cima de','está encima de'],
+  [/\bbeneath\b/gi,'embaixo de','debajo de'],
+  [/\bunderneath\b/gi,'embaixo de','debajo de'],
+  [/\babout (?=\$)/gi,'cerca de ','unos '],
+  [/\bblack lockbox\b/gi,'caixa trancada preta','caja cerrada negra'],
+  [/\blockbox\b/gi,'caixa trancada','caja cerrada'],
+  [/\ba plant and a shelf\b/gi,'uma planta e uma prateleira','una planta y una estantería'],
+  [/\bnorth-east corner\b/gi,'canto nordeste','esquina noreste'],
+  [/\bsouth-east corner\b/gi,'canto sudeste','esquina sureste'],
+  [/\bnorth-west corner\b/gi,'canto noroeste','esquina noroeste'],
+  [/\bsouth-west corner\b/gi,'canto sudoeste','esquina suroeste'],
+  [/\bfood mart\b/gi,'Food Mart','Food Mart'],
+  [/\bbreak into\b/gi,'arrombe e entre em','fuerza la entrada a'],
+  [/\bget in\b/gi,'entre','entra']
+ ];
+ PH.forEach(function(ph){
+  out=out.replace(ph[0],function(m){
+   var rep=lang==='es'?ph[2]:ph[1];
+   var off=arguments[arguments.length-2],whole=arguments[arguments.length-1];
+   if((off===0||/[.!?]\s*$/.test(whole.slice(0,off)))&&rep.charAt(0)>='a'&&rep.charAt(0)<='z')
+    rep=rep.charAt(0).toUpperCase()+rep.slice(1);
+   held.push(rep);return '\uE100'+(held.length-1)+'\uE101'})});
+ /* "Code: 4567 Upstairs..." sem ponto: separa as frases */
+ out=out.replace(/(\bcode:?\s*\d{3,6})\s+(?=[A-Z])/gi,'$1. ');
  /* contrações viram placeholder: o dicionário não pode traduzir "you" dentro de "you'll" */
  /* frases com contração primeiro, senão o placeholder as quebra */
  out=out.replace(/\bin it you'll find\b/gi,function(){held.push(lang==='es'?'ahí dentro encuentras':'lá dentro você encontra');return '\uE100'+(held.length-1)+'\uE101'})
@@ -598,6 +745,33 @@ function trText(s){
  out=out.replace(/([A-Z][A-Za-zÀ-ÿ]+) (Dirigir|Manejar)\b/g,'$1 Drive');
  out=out.replace(/\b([A-Z][A-Za-zÀ-ÿ]+ [A-Z][A-Za-zÀ-ÿ]+) carta\b/g,'carta de $1');
  out=agree(out);
+ /* dinheiro no formato pt/es: $1000 e $9,000 viram $1.000 e $9.000 */
+ out=out.replace(/\$(\d{1,3}(?:,\d{3})+|\d{4,})/g,function(m,n){
+   return '$'+n.replace(/,/g,'').replace(/\B(?=(\d{3})+(?!\d))/g,'.')})
+  .replace(/\b(\d{4,})\$/g,function(m,n){
+   return '$'+n.replace(/\B(?=(\d{3})+(?!\d))/g,'.')});
+ /* ordens quebradas que escaparam das frases acima */
+ if(lang==='es'){
+  out=out.replace(/\blicores tienda\b/gi,'licorería')
+   .replace(/\bde licores\b/gi,'de la licorería')
+   .replace(/\bcaja fuerte caja\b/gi,'caja fuerte')
+   .replace(/\btecho escotilla\b/gi,'escotilla del techo')
+   .replace(/\bcomputadora monitor\b/gi,'monitor de la computadora')
+   .replace(/\bpor la (puertas|ventanas|escaleras|calles|tiendas|casas)\b/gi,'por las $1')
+   .replace(/\b([A-Z][A-Za-z]+(?: [A-Z][A-Za-z]+)+) licorería\b/g,'licorería de $1')
+   .replace(/- licorería\b/g,'- Licorería');
+ }else{
+  out=out.replace(/\bbebidas loja\b/gi,'loja de bebidas')
+   .replace(/\bcofre caixa\b/gi,'cofre')
+   .replace(/\btelhado escotilha\b/gi,'escotilha do telhado')
+   .replace(/\bcomputador monitor\b/gi,'monitor do computador')
+   .replace(/\bduplo portas\b/gi,'portas duplas')
+   .replace(/\bpela (portas|janelas|escadas|ruas|lojas|casas)\b/gi,'pelas $1')
+   .replace(/\b([A-Z][A-Za-z]+(?: [A-Z][A-Za-z]+)+) loja de bebidas\b/g,'loja de bebidas de $1')
+   .replace(/- loja de bebidas\b/g,'- Loja de bebidas')
+   .replace(/\bsticky bilhete\b/gi,'bilhete adesivo');
+ }
+ out=out.replace(/\s*\.;\s*/g,'. ').replace(/\s+;/g,';');
  out=out.replace(/\s+([.,;:!?])/g,'$1').replace(/\(\s+/g,'(').replace(/\s+\)/g,')')
   .replace(/\s{2,}/g,' ');
  out=out.replace(/(^|[.!?]\s+)([a-zà-ÿ])/g,function(m,p,c){return p+c.toUpperCase()});
@@ -846,6 +1020,59 @@ function resize(){var r=cv.parentElement.getBoundingClientRect(),d=Math.min(devi
 function W(){return cv.clientWidth} function H(){return cv.clientHeight}
 function sx(x){return (x-view.cx)*view.scale+W()/2} function sy(y){return (y-view.cy)*view.scale+H()/2}
 function wx(px){return (px-W()/2)/view.scale+view.cx} function wy(py){return (py-H()/2)/view.scale+view.cy}
+/* ===== DETALHE ISOLADO =====
+   Abrir os detalhes de um ponto aproxima MUITO o mapa nele e esconde
+   todos os outros pontos enquanto o detalhe estiver aberto: so o
+   selecionado fica visivel, grande e pulsante, na parte da tela que
+   o painel nao cobre. Fechar restaura a visao de antes do detalhe. */
+var detailFocusId=null,detailPrevView=null,pendingPrevView=null,viewAnim=null,pulseRaf=null;
+function reducedMotion(){return !!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)}
+function cancelViewAnim(){if(viewAnim){cancelAnimationFrame(viewAnim);viewAnim=null}}
+function animateViewTo(cx,cy,scale,dur){
+ cancelViewAnim();
+ var targetScale=Math.min(MAX_SCALE,Math.max(MIN_SCALE,scale));
+ if(reducedMotion()||!dur){view.cx=cx;view.cy=cy;view.scale=targetScale;clampView();draw();return}
+ var start={cx:view.cx,cy:view.cy,scale:view.scale},t0=performance.now();
+ function step(now){var t=Math.max(0,Math.min(1,(now-t0)/dur));
+  var e=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+  view.cx=start.cx+(cx-start.cx)*e;view.cy=start.cy+(cy-start.cy)*e;
+  view.scale=Math.exp(Math.log(start.scale)+(Math.log(targetScale)-Math.log(start.scale))*e);
+  clampView();draw();
+  if(t<1)viewAnim=requestAnimationFrame(step);else viewAnim=null}
+ viewAnim=requestAnimationFrame(step)}
+function focusScale(){return Math.max(28,Math.min(42,W()/12))}
+function focusCenterFor(p,scale){
+ /* ponto no centro da area livre: acima do painel no celular,
+    a esquerda do painel no computador */
+ var tx=W()>900?(W()-390)/2:W()/2,ty=H()*.27;
+ return{cx:p.x-(tx-W()/2)/scale,cy:p.y-(ty-H()/2)/scale}}
+function startPulse(){if(pulseRaf||reducedMotion())return;
+ function loop(){pulseRaf=null;
+  if(!detailFocusId||curView!=='map')return;
+  drawNow();pulseRaf=requestAnimationFrame(loop)}
+ pulseRaf=requestAnimationFrame(loop)}
+function enterDetailFocus(p){
+ var scale=focusScale(),c=focusCenterFor(p,scale);
+ if(detailFocusId===p.id){
+  /* reabrir o mesmo ponto (aba, idioma, encontrado) nao recaptura a
+     visao anterior nem reanima; so recentraliza se arrastou pra longe */
+  if(Math.hypot(view.cx-c.cx,view.cy-c.cy)>3||view.scale<scale/1.6)
+   animateViewTo(c.cx,c.cy,scale,420);
+  startPulse();return}
+ if(!detailFocusId)
+  detailPrevView=pendingPrevView||{cx:view.cx,cy:view.cy,scale:view.scale};
+ pendingPrevView=null;detailFocusId=p.id;
+ if(baseData){var cur={cx:view.cx,cy:view.cy,scale:view.scale};
+  view.cx=c.cx;view.cy=c.cy;view.scale=scale;clampView();
+  primeBaseTiles(document.body.classList.contains('day'));
+  view.cx=cur.cx;view.cy=cur.cy;view.scale=cur.scale}
+ animateViewTo(c.cx,c.cy,scale,460);startPulse()}
+function exitDetailFocus(restore){
+ var prev=detailPrevView;
+ detailFocusId=null;detailPrevView=null;pendingPrevView=null;
+ if(restore&&prev)animateViewTo(prev.cx,prev.cy,prev.scale,380);else draw()}
+function closeDetail(){var el=$('detail');if(el)el.style.display='none';
+ sel=null;exitDetailFocus(true)}
 /* Base fiel de Leonida: costa, praias, parques, área urbana, construções,
    ruas, avenidas, rodovias e ferrovias em três níveis de detalhe.
    Os tiles vetoriais são renderizados uma vez e ficam em cache. */
@@ -1023,7 +1250,8 @@ function drawNow(){
   ctx.restore()}
  drawRoutes();
  var x0=wx(-30),x1=wx(W()+30),y0=wy(-30),y1=wy(H()+30),vis=[];
- for(var i=0;i<D.points.length;i++){var p=D.points[i];
+ if(detailFocusId){if(sel&&sel.id===detailFocusId)vis.push(sel)}
+ else for(var i=0;i<D.points.length;i++){var p=D.points[i];
   if(!active.has(p.k))continue;if(hideFound&&found.has(p.id))continue;
   if(p.x<x0||p.x>x1||p.y<y0||p.y>y1)continue;vis.push(p)}
  if(view.scale<2.7||vis.length>1400){
@@ -1036,11 +1264,16 @@ function drawNow(){
     ctx.fillStyle='#fff';ctx.font='bold 10px system-ui';ctx.textAlign='center';ctx.fillText(arr.length,X,Y+3.5)}
    else pin(p,X,Y)})}
  else for(var k2=0;k2<vis.length;k2++)pin(vis[k2],sx(vis[k2].x),sy(vis[k2].y));
- if(sel&&active.has(sel.k)){
+ if(sel&&(detailFocusId===sel.id||active.has(sel.k))){
   var selX=sx(sel.x),selY=sy(sel.y);
-  ctx.beginPath();ctx.arc(selX,selY,18,0,7);
-  ctx.lineWidth=5;ctx.strokeStyle='rgba(255,255,255,.9)';ctx.stroke();
-  ctx.beginPath();ctx.arc(selX,selY,18,0,7);
+  var focused=detailFocusId===sel.id;
+  var pulse=focused&&!reducedMotion()?Math.sin(performance.now()/300):0;
+  var ringR=focused?25+5*pulse:18;
+  if(focused){ctx.beginPath();ctx.arc(selX,selY,ringR+7,0,7);
+   ctx.fillStyle='rgba(255,95,162,'+(.16+.07*pulse)+')';ctx.fill()}
+  ctx.beginPath();ctx.arc(selX,selY,ringR,0,7);
+  ctx.lineWidth=5;ctx.strokeStyle='rgba(255,255,255,.92)';ctx.stroke();
+  ctx.beginPath();ctx.arc(selX,selY,ringR,0,7);
   ctx.lineWidth=2.5;ctx.strokeStyle='#ff5fa2';ctx.stroke()}
  if(view.scale<9.5){
   ctx.save();
@@ -1065,12 +1298,13 @@ function drawNow(){
   ctx.font='13px system-ui';ctx.textAlign='center';ctx.fillText('📍',nx,ny+4.5);
   ctx.restore()}
  var zoomPct=Math.round(view.scale/homeScale*100);
- $('count').textContent=vis.length.toLocaleString()+' '+T().onScreen+' · '
+ var countTxt=vis.length.toLocaleString()+' '+T().onScreen+' · '
   +found.size.toLocaleString()+'/9.640 ✓ · zoom '+zoomPct.toLocaleString()+'%'
   +(visitsCount?' · 👀 '+visitsCount.toLocaleString(lang==='pt'?'pt-BR':lang==='es'?'es-ES':'en-US')+' '+NT().visitsWord:'');
+ if(countTxt!==drawNow._ct){drawNow._ct=countTxt;$('count').textContent=countTxt}
 }
 function pin(p,X,Y){var k=D.kmap[p.k];
- var r=sel&&sel.id===p.id?12:view.scale<4?9:view.scale<10?8:9;
+ var r=sel&&sel.id===p.id?(detailFocusId===p.id?16:12):view.scale<4?9:view.scale<10?8:9;
  ctx.beginPath();ctx.arc(X,Y,r,0,7);
  ctx.fillStyle=found.has(p.id)?'#39d98a':k.colour;ctx.fill();
  ctx.lineWidth=1.8;ctx.strokeStyle='#fff';ctx.stroke();
@@ -1078,6 +1312,7 @@ function pin(p,X,Y){var k=D.kmap[p.k];
 /* pan / pinch / tap — zoom profundo ancorado nos dedos ou no cursor */
 var pointers=new Map(),dragLast=null,moved=false,pinchPrev=null;
 function zoomAt(px,py,factor){
+ cancelViewAnim();
  var beforeX=wx(px),beforeY=wy(py);
  view.scale=Math.min(MAX_SCALE,Math.max(MIN_SCALE,view.scale*factor));
  view.cx=beforeX-(px-W()/2)/view.scale;
@@ -1107,7 +1342,7 @@ cv.addEventListener('pointermove',function(e){
   pinchPrev={d:d,x:mid.x,y:mid.y};moved=true;return}
  if(!dragLast)return;
  var dx=e.clientX-dragLast.x,dy=e.clientY-dragLast.y;
- if(Math.abs(dx)+Math.abs(dy)>4)moved=true;
+ if(Math.abs(dx)+Math.abs(dy)>4){moved=true;cancelViewAnim()}
  view.cx-=dx/view.scale;view.cy-=dy/view.scale;clampView();
  dragLast={x:e.clientX,y:e.clientY};draw()});
 function pointerEnd(e){
@@ -1118,6 +1353,7 @@ function pointerEnd(e){
  if(pointers.size===0){dragLast=null;
   if(wasTap&&D){var r=cv.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top,best=null,bd=32;
    for(var i=0;i<D.points.length;i++){var p=D.points[i];
+    if(detailFocusId&&p.id!==detailFocusId)continue;
     if(!active.has(p.k)||(hideFound&&found.has(p.id)))continue;
     var dd=Math.hypot(sx(p.x)-px,sy(p.y)-py);if(dd<bd){bd=dd;best=p}}
    if(nearMode){setNearCenter(wx(px),wy(py),null)}
@@ -1133,7 +1369,7 @@ cv.addEventListener('dblclick',function(e){e.preventDefault();
  zoomAt(e.clientX-r.left,e.clientY-r.top,e.shiftKey?.45:2.2)});
 $('zin').onclick=function(){zoom(1.7)};
 $('zout').onclick=function(){zoom(.59)};
-$('reset').onclick=function(){fitView();draw()};
+$('reset').onclick=function(){cancelViewAnim();fitView();draw()};
 function closeSide(){$('side').classList.remove('open');$('scrim').classList.remove('open')}
 $('menuBtn').onclick=function(){$('side').classList.toggle('open');$('scrim').classList.toggle('open')};
 $('scrim').onclick=closeSide;
@@ -1159,22 +1395,144 @@ var YT_THUMBS={'-A12dTUbhf8':1,'0Ch6SCp4DHU':1,'18gx744CViU':1,'2YzOtxIoc0g':1,'
 function thumbSrc(id){return YT_THUMBS[id]?'assets/thumbs/'+id+'.jpg':'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg'}
 function ytIframe(id,title){return '<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&playsinline=1&rel=0" title="'+esc(title||'YouTube')+'" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-presentation" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>'}
 function ytPoster(id,title){return '<img class="fthumb" src="'+thumbSrc(id)+'" alt="'+esc(title||'')+'" loading="lazy" onerror="this.onerror=null;this.src=\'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg\'"><div class="fshade"></div><button class="fplay" data-yt="'+id+'" aria-label="'+esc(T().watchYt)+'">▶</button>'}
-function openDetail(p){sel=p;var k=D.kmap[p.k],el=$('detail');el.style.display='block';
+/* ===== DETALHE: COMO FAZER + CODIGO DO COFRE =====
+   A explicacao vem da descricao real do ponto nos dados, reescrita
+   pelo tradutor corrigido. Sem descricao, diz que nao ha explicacao
+   registrada - nada inventado. Codigo de cofre so aparece quando o
+   numero esta na descricao (ou no nome); valor em dolar nao e codigo. */
+var DETAIL_I18N={
+pt:{how:'🧭 Como fazer',
+ noDesc:'Ainda não há explicação registrada para este ponto nos dados do mapa. Use o distrito, a área e as coordenadas acima para se localizar.',
+ code:'🔢 Código do cofre',codes:'🔢 Códigos do cofre',
+ codeOneOf:'Um destes códigos abre o cofre — tente cada um deles.',
+ codeMember:'Relato de membro da comunidade: o código pode variar no seu jogo.',
+ codeVary:'Foram registrados estes códigos — tente cada um; pode variar no seu jogo.',
+ codeUse:'Use o código acima para abrir o cofre.',
+ codesUse:'Use um dos códigos acima para abrir o cofre.',
+ noCode:'🔓 Não precisa de código',
+ noCodeTxt:'Este cofre abre sem código, conforme a descrição registrada.',
+ codeUnknown:'🔢 Código não registrado',
+ codeUnknownTxt:'Os dados não trazem o número do código. Siga a explicação abaixo.',
+ codeUnknownNoDesc:'Os dados deste ponto não trazem o número do código nem uma explicação de como abrir.',
+ codeInGame:'🔢 Código dentro do jogo',
+ codeInGameTxt:'O número não está registrado aqui: ele está definido no jogo, por perto — num bilhete, num computador ou com uma pessoa, como diz a explicação abaixo.',
+ isolated:'🎯 Só este ponto no mapa, bem ampliado. Feche para ver todos.',
+ close:'Fechar detalhes'},
+en:{how:'🧭 How to do it',
+ noDesc:'There is no explanation recorded for this point in the map data yet. Use the district, area and coordinates above to find it.',
+ code:'🔢 Safe code',codes:'🔢 Safe codes',
+ codeOneOf:'One of these codes opens the safe — try each one.',
+ codeMember:'Reported by a community member: the code may differ in your game.',
+ codeVary:'These codes were recorded — try each one; it may differ in your game.',
+ codeUse:'Use the code above to open the safe.',
+ codesUse:'Use one of the codes above to open the safe.',
+ noCode:'🔓 No code needed',
+ noCodeTxt:'This safe opens without a code, according to the recorded description.',
+ codeUnknown:'🔢 Code not recorded',
+ codeUnknownTxt:'The data does not include the code number. Follow the explanation below.',
+ codeUnknownNoDesc:'The data for this point includes neither the code number nor an explanation of how to open it.',
+ codeInGame:'🔢 Code inside the game',
+ codeInGameTxt:'The number is not recorded here: it is set in the game, nearby — on a note, a computer or a person, as the explanation below says.',
+ isolated:'🎯 Only this point on the map, zoomed right in. Close to see them all.',
+ close:'Close details'},
+es:{how:'🧭 Cómo hacerlo',
+ noDesc:'Todavía no hay una explicación registrada para este punto en los datos del mapa. Usa el distrito, el área y las coordenadas de arriba para ubicarlo.',
+ code:'🔢 Código de la caja fuerte',codes:'🔢 Códigos de la caja fuerte',
+ codeOneOf:'Uno de estos códigos abre la caja fuerte: prueba cada uno.',
+ codeMember:'Informe de un miembro de la comunidad: el código puede variar en tu juego.',
+ codeVary:'Se registraron estos códigos: prueba cada uno; puede variar en tu juego.',
+ codeUse:'Usa el código de arriba para abrir la caja fuerte.',
+ codesUse:'Usa uno de los códigos de arriba para abrir la caja fuerte.',
+ noCode:'🔓 No necesita código',
+ noCodeTxt:'Esta caja fuerte se abre sin código, según la descripción registrada.',
+ codeUnknown:'🔢 Código no registrado',
+ codeUnknownTxt:'Los datos no traen el número del código. Sigue la explicación de abajo.',
+ codeUnknownNoDesc:'Los datos de este punto no traen el número del código ni una explicación de cómo abrirla.',
+ codeInGame:'🔢 Código dentro del juego',
+ codeInGameTxt:'El número no está registrado aquí: está definido en el juego, cerca — en una nota, una computadora o con una persona, como dice la explicación de abajo.',
+ isolated:'🎯 Solo este punto en el mapa, bien ampliado. Cierra para verlos todos.',
+ close:'Cerrar detalles'}};
+function DT(){return DETAIL_I18N[lang]||DETAIL_I18N.pt}
+function safeCodeInfo(p){
+ if(!p||p.k!=='safe')return null;
+ var text=String(p.desc||''),events=[],memberSpans=[],oneOf=false,m;
+ var reOne=/code is one of:\s*([\d,\s]+)/gi;
+ while((m=reOne.exec(text))){oneOf=true;
+  var list=m[1],base=m.index+m[0].indexOf(list),mm,reNum=/\d{3,6}/g;
+  while((mm=reNum.exec(list)))
+   events.push({idx:base+mm.index,code:mm[0],member:false,official:true})}
+ var reMember=/members?\s+reports?\s+the\s+codes?\s+(\d{3,6})(?:\s+and\s+(\d{3,6}))?/gi;
+ while((m=reMember.exec(text))){
+  memberSpans.push([m.index,m.index+m[0].length]);
+  events.push({idx:m.index,code:m[1],member:true,official:false});
+  if(m[2])events.push({idx:m.index+m[0].lastIndexOf(m[2]),code:m[2],member:true,official:false})}
+ function inMemberSpan(idx){return memberSpans.some(function(sp){return idx>=sp[0]&&idx<sp[1]})}
+ var pats=[/(?:safe\s+)?code\s*:\s*(\d{3,6})/gi,/code\s*\((\d{3,6})\)/gi,/\bcode\s+(\d{3,6})\b/gi];
+ pats.forEach(function(re){var mm;
+  while((mm=re.exec(text))){
+   if(inMemberSpan(mm.index))continue;
+   events.push({idx:mm.index,code:mm[1],member:false,official:true})}});
+ if(!events.length){
+  var nm=String(p.n||'').match(/\(code\s+(\d{3,6})\)/i);
+  if(nm)events.push({idx:0,code:nm[1],member:false,official:true})}
+ events.sort(function(a,b){return a.idx-b.idx});
+ var codes=[],byCode={};
+ events.forEach(function(e){
+  if(!byCode[e.code]){byCode[e.code]={code:e.code,member:false,official:false};codes.push(byCode[e.code])}
+  if(e.member)byCode[e.code].member=true;
+  if(e.official)byCode[e.code].official=true});
+ return{codes:codes,oneOf:oneOf,
+  inGame:/code that is set in the game/i.test(text),
+  noCode:/no code (needed|required)|needs no code|no key or code was required/i.test(text)}}
+function safeCodeHtml(p){
+ var info=safeCodeInfo(p);if(!info)return '';
+ var t=DT();
+ if(info.codes.length){
+  var note='';
+  if(info.oneOf)note=t.codeOneOf;
+  else if(info.codes.some(function(c){return c.member&&!c.official}))note=t.codeMember;
+  else if(info.codes.length>1)note=t.codeVary;
+  return '<div class="safeCodeBox"><div class="scTitle">'
+   +(info.codes.length>1?t.codes:t.code)+'</div>'
+   +'<div class="safeCodeNums">'+info.codes.map(function(c){
+     return '<span class="safeCodeNum">'+esc(c.code)+'</span>'}).join('')+'</div>'
+   +(note?'<div class="scNote">'+esc(note)+'</div>':'')+'</div>'}
+ var title,txt;
+ if(info.inGame){title=t.codeInGame;txt=t.codeInGameTxt}
+ else if(info.noCode){title=t.noCode;txt=t.noCodeTxt}
+ else{title=t.codeUnknown;txt=String(p.desc||'').trim()?t.codeUnknownTxt:t.codeUnknownNoDesc}
+ return '<div class="safeCodeBox noCode"><div class="scTitle">'+esc(title)+'</div>'
+  +'<div class="scNote">'+esc(txt)+'</div></div>'}
+function howToHtml(p){
+ var t=DT(),desc=String(p.desc||'').trim(),info=safeCodeInfo(p),txt;
+ if(!desc)txt=t.noDesc;
+ else if(info&&info.codes.length&&
+   (/^(safe\s+)?code\s*:?\s*\d{3,6}\.?$/i.test(desc)||
+    /^(a|another)\s+member\s+reports\s+the\s+code\s+\d{3,6}\s*(\([^)]*\))?\.?$/i.test(desc)||
+    /^(safe\s+)?code\s*:?\s*(\d{3,6})\.?\s+(a|another)\s+member\s+reports\s+the\s+code\s+\2\.?$/i.test(desc)||
+    /^the\s+code\s+is\s+one\s+of:[\d,\s]+\.?$/i.test(desc)))
+  txt=info.codes.length>1?t.codesUse:t.codeUse;
+ else txt=pDesc(p).replace(/\s*\.;\s*/g,'. ').trim();
+ if(txt&&!/[.!?…]$/.test(txt))txt+='.';
+ return '<div class="howTo"><h3>'+esc(t.how)+'</h3><p>'+esc(txt)+'</p></div>'}
+function openDetail(p){sel=p;enterDetailFocus(p);var k=D.kmap[p.k],el=$('detail');el.style.display='block';el.scrollTop=0;
  var vid=videos[p.id]||p.videoUrl||'',id=ytId(vid),catV=id?null:videoFor(p,p._i);
  var q=encodeURIComponent(p.n+' GTA 6 Leonida');
- el.innerHTML='<button class="x" id="detailX" aria-label="Fechar">✕</button>'
+ el.innerHTML='<button class="x" id="detailX" aria-label="'+esc(DT().close)+'">✕</button>'
  +'<h2>'+k.icon+' '+esc(pName(p))+'</h2><div class="meta">'+esc(kindName(k))+' · '+T().district+': <b>'+esc(p.d)+'</b>'
- +(p.a?'<br>'+T().area+': '+esc(trText(p.a)):'')
+ +(p.a&&p.a!==p.d?'<br>'+T().area+': '+esc(trText(p.a)):'')
  +'<br>'+T().coords+': '+p.x.toFixed(1)+', '+p.y.toFixed(1)
  +(p.rl?'<br>'+T().real+': '+esc(p.rl):'')+'</div>'
+ +'<div class="focusHint">'+esc(DT().isolated)+'</div>'
+ +safeCodeHtml(p)
  +'<div class="tabs"><button class="'+(tab==='info'?'on':'')+'" id="tabInfo">'+T().info+'</button>'
  +'<button class="'+(tab==='video'?'on':'')+'" id="tabVideo">'+T().video+'</button></div>'
  +'<div id="tabBody"></div>'
  +'<button id="foundBtn" style="width:100%;margin-top:10px" class="'+(found.has(p.id)?'on':'')+'">'+(found.has(p.id)?'✓ '+T().unfound:T().found)+'</button>'
  +'<button id="nearHereBtn" style="width:100%;margin-top:8px;border-radius:999px;font-weight:800;background:var(--gold);border-color:var(--gold);color:#3a2a00">📍 '+NT().nearHere+'</button>';
- $('detailX').onclick=function(){el.style.display='none';sel=null;draw()};
+ $('detailX').onclick=closeDetail;
  var body=$('tabBody');
- if(tab==='info')body.innerHTML=p.desc?'<p>'+esc(pDesc(p))+'</p>':'<p>—</p>';
+ if(tab==='info')body.innerHTML=howToHtml(p);
  else{
   var html='';
   var vidId=id||(catV?catV.id:null);
@@ -1330,12 +1688,14 @@ function observeFeedCards(){if(feedObs)feedObs.disconnect();
   {root:$('feedScroll'),threshold:[.6]});
  document.querySelectorAll('.fcard').forEach(function(c){feedObs.observe(c)})}
 function goToPoint(p){showView('map');closeSide();active.add(p.k);
- view.cx=p.x;view.cy=p.y;view.scale=Math.min(28,Math.max(view.scale,14));clampView();
- if(baseData)primeBaseTiles(document.body.classList.contains('day'));
- buildFilters();tab='info';openDetail(p);resize()}
+ if(!detailFocusId)pendingPrevView={cx:view.cx,cy:view.cy,scale:view.scale};
+ buildFilters();tab='info';openDetail(p)}
 var curView='map';
 function showView(v){curView=v;
  var feed=v==='feed',prog=v==='progress',cheat=v==='cheats',story=v==='story',garage=v==='garage',news=v==='news';
+ /* sair do mapa fecha o detalhe isolado (restaurando a visao) e
+    esconde o painel Perto: nenhum dos dois vaza por cima das abas */
+ if(v!=='map'){if(detailFocusId)closeDetail();$('nearPanel').style.display='none'}
  $('feedView').style.display=feed?'flex':'none';
  $('progView').style.display=prog?'block':'none';
  $('cheatView').style.display=cheat?'block':'none';
@@ -1351,7 +1711,7 @@ function showView(v){curView=v;
  if(story)renderStory();
  if(garage)renderGarage();
  if(news)renderNews();
- if(v==='map')resize()}
+ if(v==='map'){resize();startPulse();if(nearCenter)renderNearPanel()}}
 $('tabMap').onclick=function(){showView('map')};
 $('tabFeed').onclick=function(){showView('feed')};
 $('tabProg').onclick=function(){showView('progress')};
@@ -1360,7 +1720,9 @@ document.addEventListener('keydown',function(e){
  if($('feedView').style.display!=='flex')return;var sc=$('feedScroll');
  if(e.key==='ArrowDown')sc.scrollBy({top:sc.clientHeight,behavior:'smooth'});
  if(e.key==='ArrowUp')sc.scrollBy({top:-sc.clientHeight,behavior:'smooth'})});
-addEventListener('resize',resize);
+addEventListener('resize',function(){resize();
+ if(detailFocusId&&sel){var c=focusCenterFor(sel,view.scale);
+  view.cx=c.cx;view.cy=c.cy;clampView();draw()}});
 
 
 /* ===== PROGRESSO ATÉ PLATINAR =====
@@ -2369,14 +2731,16 @@ function setNearMode(on){
   $('pickCancel').textContent=t.nearCancel;
   $('pickBanner').classList.add('show')}
  else $('pickBanner').classList.remove('show')}
-$('nearBtn').onclick=function(){showView('map');setNearMode(!nearMode)};
+$('nearBtn').onclick=function(){showView('map');if(!nearMode&&detailFocusId)closeDetail();setNearMode(!nearMode)};
 $('pickCancel').onclick=function(){setNearMode(false)};
 function setNearCenter(x,y,fromPoint){
  nearCenter={x:x,y:y};
  nearFromName=fromPoint?pName(fromPoint):null;
  nearCount=30;
  setNearMode(false);
- if(fromPoint){$('detail').style.display='none';sel=null}
+ if(fromPoint){$('detail').style.display='none';sel=null;
+  detailFocusId=null;detailPrevView=null;pendingPrevView=null;
+  animateViewTo(fromPoint.x,fromPoint.y,Math.min(view.scale,11),380)}
  renderNearPanel();draw()}
 function nearList(){
  if(!D||!nearCenter)return[];
