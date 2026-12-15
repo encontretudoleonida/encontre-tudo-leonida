@@ -329,6 +329,98 @@ body.installed [data-install]{display:none!important}
 #installClose{width:100%;margin-top:16px;background:var(--pink);border-color:var(--pink);color:#fff;font-weight:900;border-radius:999px;padding:14px;min-height:50px;font-size:16px}
 #toast{position:fixed;left:50%;bottom:calc(84px + var(--safeB));transform:translateX(-50%) translateY(16px);background:#39d98a;color:#06281a;font-weight:800;padding:12px 20px;border-radius:999px;z-index:70;opacity:0;pointer-events:none;transition:.25s;max-width:92vw;text-align:center}
 #toast.show{opacity:1;transform:translateX(-50%)}
+/* ===== NOVIDADES: visitas, compartilhar, história, carros/armas, notícias, perto ===== */
+#visitPill{display:none;margin-top:10px;background:linear-gradient(90deg,#ff5fa233,#ffd16633,#2ee6ff33);border:1px solid var(--gold);border-radius:999px;padding:9px 13px;font-size:13px;font-weight:800;text-align:center}
+#visitPill.show{display:block}
+#visitPill b{color:var(--gold);font-size:15px}
+.shareImgBtn{width:100%;margin-top:8px;background:linear-gradient(90deg,var(--pink),#ff8a5f,var(--gold));color:#fff;border:0;font-weight:900;border-radius:999px;padding:13px 16px;min-height:50px;font-size:15px;box-shadow:0 10px 26px #ff5fa255}
+.shareImgBtn:active{transform:scale(.98)}
+#progInner .shareImgBtn{margin:14px 0 2px}
+#hud #nearBtn{width:auto;padding:0 14px;font-size:14px;font-weight:800;border-radius:12px}
+#hud #nearBtn.on{background:var(--gold);color:#3a2a00;border-color:var(--gold)}
+.pageView{display:none;position:fixed;inset:0;z-index:20;overflow-y:auto;-webkit-overflow-scrolling:touch;background:radial-gradient(circle at 50% -10%,#3a1a6e,var(--bg) 55%)}
+body.day .pageView{background:radial-gradient(circle at 50% -10%,#ffe9f4,var(--bg) 55%)}
+.pageInner{max-width:900px;margin:0 auto;padding:20px 16px calc(112px + var(--safeB))}
+.pageInner h2.ptitle2{margin:14px 0 4px;font-size:30px;line-height:1.1}
+@media(max-width:640px){.pageInner h2.ptitle2{font-size:26px}}
+@media(min-width:761px){.pageView{padding-left:340px}}
+.sheetWrap{display:none;position:fixed;inset:0;z-index:80;background:#000b;place-items:end center;padding:12px;padding-bottom:calc(12px + var(--safeB))}
+.sheetWrap.open{display:grid}
+@media(min-width:640px){.sheetWrap{place-items:center}}
+.sheet{position:relative;width:100%;max-width:460px;max-height:90dvh;overflow-y:auto;background:linear-gradient(180deg,var(--panel2),var(--panel));border:2px solid var(--pink);border-radius:24px;padding:22px 20px 18px;box-shadow:0 24px 60px #000c}
+.sheet h2{margin:0 40px 4px 0;font-size:23px}
+.sheet .ssub{color:var(--mut);font-size:13.5px;line-height:1.55;margin:0 0 14px}
+.moreOpt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:15px 16px;margin-top:10px;min-height:68px}
+.moreOpt .ic{font-size:30px;flex:none}
+.moreOpt .mid{flex:1;min-width:0}
+.moreOpt .nm{font-weight:900;font-size:17px}
+.moreOpt .ct{color:var(--mut);font-size:13px;line-height:1.45;margin-top:2px}
+.moreOpt .go{font-size:20px;color:var(--pink);font-weight:900}
+.proofRow{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.proofRow span{flex:1;min-width:96px;text-align:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:11px 6px;font-size:12px;color:var(--mut);font-weight:700;line-height:1.4}
+.proofRow b{display:block;font-size:19px;color:var(--txt)}
+#sharePreview{width:min(300px,78vw);aspect-ratio:9/16;object-fit:cover;border-radius:20px;display:block;margin:4px auto 14px;box-shadow:0 18px 44px #000a;border:2px solid var(--gold);background:#170b33}
+.sheetBtns{display:flex;flex-direction:column;gap:8px}
+.sheetBtns button{border-radius:999px;font-weight:900;padding:14px;min-height:52px;font-size:15.5px}
+.sheetBtns button.main{background:var(--pink);border-color:var(--pink);color:#fff}
+.sheetBtns button.gold{background:var(--gold);border-color:var(--gold);color:#3a2a00}
+/* história */
+.storyHero{background:linear-gradient(135deg,var(--panel2),var(--panel));border:2px solid var(--pink);border-radius:22px;padding:20px;box-shadow:0 18px 44px #0007;margin-top:14px}
+.storyHero .big{font-size:21px;font-weight:900;line-height:1.3}
+.storyHero .next{color:var(--mut);font-size:14px;line-height:1.55;margin-top:6px}
+.chapCard{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px;margin-top:14px}
+.chapCard h3{margin:0;font-size:20px}
+.chapCard .where{color:var(--gold);font-weight:800;font-size:13px;margin-top:3px}
+.chapCard .hint2{color:var(--mut);font-size:13px;line-height:1.55;margin:8px 0 4px}
+.mRow{display:flex;align-items:center;gap:11px;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:8px}
+.mRow.done{opacity:.62}.mRow.done .nm{text-decoration:line-through}
+.mRow.current{border:2px solid var(--pink)}
+.mRow .rNo{flex:none;min-width:40px;text-align:center;font-weight:900;font-size:13px;color:var(--mut);line-height:1.25}
+.mRow.current .rNo{color:var(--pink)}.mRow.done .rNo{color:#39d98a}
+.mRow .mid{flex:1;min-width:0}
+.mRow .nm{font-weight:800;font-size:15.5px;line-height:1.3;overflow-wrap:anywhere}
+.mRow .ct{color:var(--mut);font-size:12.5px;line-height:1.55;margin-top:2px}
+.mRow .warn{color:var(--gold);font-weight:800}
+.mReveal{flex:none;border-radius:999px;font-weight:800;padding:9px 13px;min-height:44px;font-size:13px}
+/* carros e armas + notícias */
+.gGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(262px,1fr));gap:10px;margin-top:10px}
+.gCard{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:7px}
+.gCard.done{border-color:#39d98a}
+.gCard .top{display:flex;gap:11px;align-items:flex-start}
+.gCard .ic{font-size:30px;flex:none}
+.gCard .nm{font-weight:900;font-size:16.5px;line-height:1.25;overflow-wrap:anywhere}
+.gCard .mt{color:var(--gold);font-weight:800;font-size:12.5px;margin-top:3px;line-height:1.45}
+.gCard .ds{color:var(--mut);font-size:13.5px;line-height:1.55;overflow-wrap:anywhere}
+.gCard .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.gCard .acts button{flex:1 1 42%;min-width:104px;border-radius:999px;font-weight:800;padding:11px 10px;min-height:46px;font-size:13.5px}
+.gCard .acts button.main{background:var(--pink);border-color:var(--pink);color:#fff}
+.gCard .acts button.doneBtn{background:#39d98a;border-color:#39d98a;color:#06281a}
+.newsCard{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px;margin-top:12px}
+.newsCard.hot{border:2px solid var(--gold);background:linear-gradient(135deg,var(--panel2),var(--panel))}
+.newsMeta{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.newsTag{background:var(--pink);color:#fff;border-radius:999px;padding:4px 11px;font-size:11.5px;font-weight:900}
+.newsTag.gold{background:var(--gold);color:#3a2a00}.newsTag.cyan{background:var(--cyan);color:#00323a}
+.newsDate{color:var(--mut);font-size:12.5px;font-weight:800}
+.newsCard h3{margin:10px 0 6px;font-size:19px;line-height:1.3}
+.newsCard p{color:var(--mut);font-size:14.5px;line-height:1.6;margin:0}
+.newsCard p b{color:var(--txt)}
+.newsSrc{margin-top:11px;font-size:13px;font-weight:800}
+/* perto de mim */
+#nearPanel{position:absolute;right:10px;bottom:calc(76px + var(--safeB));width:380px;max-width:calc(100vw - 20px);max-height:74dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--panel);border:2px solid var(--gold);border-radius:18px;padding:16px;z-index:24;display:none;box-shadow:0 18px 50px #0009}
+#nearPanel h2{margin:0 40px 4px 0;font-size:19px}
+#nearPanel .meta{line-height:1.55}
+.nearChips{display:flex;gap:6px;flex-wrap:wrap;margin:11px 0 2px}
+.nearChips button{border-radius:999px;padding:9px 13px;font-weight:800;min-height:42px;font-size:13.5px}
+.nearKinds{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.nearKinds span{background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:6px 11px;font-size:12px;font-weight:800}
+.nRow{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:8px;min-height:56px}
+.nRow.done{opacity:.6}
+.nRow .mid{flex:1;min-width:0}
+.nRow .nm{font-weight:800;font-size:14.5px;line-height:1.3;overflow-wrap:anywhere}
+.nRow .ct{color:var(--mut);font-size:12px;line-height:1.5;margin-top:1px}
+.nRow .dir{flex:none;text-align:center;color:var(--cyan);font-weight:900;font-size:13px;line-height:1.35;max-width:86px}
+body.day .nRow .dir{color:#0b6e8c}
+@media(max-width:760px){#nearPanel{left:10px;right:10px;width:auto;bottom:calc(128px + var(--safeB));max-height:62dvh}#hud #nearBtn{padding:0 11px}}
 @media(max-width:760px){
  #side{position:fixed;top:0;bottom:0;left:0;display:none;box-shadow:none}
  #side.open{display:flex;box-shadow:0 0 60px #000c}
@@ -350,6 +442,7 @@ body.installed [data-install]{display:none!important}
 <div id="app">
  <aside id="side">
   <header><h1>🌴 LEONIDA</h1><div class="sub" id="subtitle"></div>
+   <div id="visitPill" role="status"></div>
    <div class="credit" id="creditSide"><small>Criado por</small><b>Bryan Rodrigues</b></div>
    <button class="installBtn" data-install>📱 Instalar na tela inicial</button>
    <div class="row">
@@ -363,7 +456,8 @@ body.installed [data-install]{display:none!important}
   </header>
   <div id="filters"></div>
   <div id="progressBox">
-   <button id="share" style="width:100%"></button>
+   <button class="shareImgBtn" data-shareimg>📸 Compartilhar meu progresso</button>
+   <button id="share" style="width:100%;margin-top:8px"></button>
    <div class="row"><input id="codeIn"><button id="codeApply"></button></div>
   </div>
   <footer>Base e dados: <a href="https://github.com/fbritoferreira/gta6" target="_blank" rel="noopener">Open GTA 6 Map</a>, <a href="https://github.com/fbritoferreira/gta6/blob/main/LICENSE" target="_blank" rel="noopener">CC BY 4.0</a> — ruas e construções adaptadas e simplificadas por nível de zoom. Mapa feito por fãs, sem afiliação com Rockstar/Take-Two. Música de fundo ligada por padrão (botão Som silencia): tema original gerado no navegador, livre de direitos.</footer>
@@ -371,10 +465,11 @@ body.installed [data-install]{display:none!important}
  <div id="scrim"></div>
  <div id="mapwrap"><canvas id="map"></canvas>
   <div id="creditMap"><div class="credit"><small>Criado por</small><b>Bryan Rodrigues</b></div><button class="installBtn" data-install>📱 Instalar na tela inicial</button></div>
-  <div id="hud"><button id="menuBtn" aria-label="Menu" style="width:auto;padding:0 14px;font-size:15px;font-weight:700">☰ Filtros</button><button id="zin" aria-label="Zoom +">＋</button><button id="zout" aria-label="Zoom −">－</button><button id="reset" aria-label="Reset">⌂</button></div>
+  <div id="hud"><button id="menuBtn" aria-label="Menu" style="width:auto;padding:0 14px;font-size:15px;font-weight:700">☰ Filtros</button><button id="nearBtn">📍 Perto</button><button id="zin" aria-label="Zoom +">＋</button><button id="zout" aria-label="Zoom −">－</button><button id="reset" aria-label="Reset">⌂</button></div>
   <div id="count"></div>
   <div id="mapCredit"><a href="https://github.com/fbritoferreira/gta6" target="_blank" rel="noopener">Open GTA 6 Map · CC BY 4.0</a></div>
   <section id="detail"></section>
+  <section id="nearPanel"></section>
   <div id="pickBanner" role="dialog" aria-label="Marcar ponto no mapa">
    <div class="pt" id="pickTitle"></div><div class="ps" id="pickSub"></div>
    <button id="pickCancel"></button>
@@ -382,13 +477,24 @@ body.installed [data-install]{display:none!important}
  </div>
 </div>
 
-<nav id="viewTabs"><button id="tabMap" class="on"></button><button id="tabFeed"></button><button id="tabProg"></button><button id="tabCheat"></button><button id="tabMusic" class="on" aria-pressed="true">🎵 Som</button></nav>
+<nav id="viewTabs"><button id="tabMap" class="on"></button><button id="tabFeed"></button><button id="tabProg"></button><button id="tabMore"></button><button id="tabMusic" class="on" aria-pressed="true">🎵 Som</button></nav>
 <section id="feedView">
  <div id="feedBar"></div>
  <div id="feedScroll"></div>
 </section>
 <section id="progView"><div id="progInner"></div></section>
 <section id="cheatView"><div id="cheatInner"></div></section>
+<section id="storyView" class="pageView"><div id="storyInner" class="pageInner"></div></section>
+<section id="garageView" class="pageView"><div id="garageInner" class="pageInner"></div></section>
+<section id="newsView" class="pageView"><div id="newsInner" class="pageInner"></div></section>
+<div id="moreWrap" class="sheetWrap" role="dialog" aria-modal="true"><div class="sheet">
+ <button class="x" id="moreX" aria-label="Fechar">✕</button>
+ <div id="moreBody"></div>
+</div></div>
+<div id="shareWrap" class="sheetWrap" role="dialog" aria-modal="true"><div class="sheet" style="text-align:center">
+ <button class="x" id="shareX" aria-label="Fechar">✕</button>
+ <div id="shareBody"></div>
+</div></div>
 <div id="installWrap" role="dialog" aria-modal="true" aria-labelledby="installTitle"><div id="installSheet">
  <button class="x" id="installX" aria-label="Fechar">✕</button>
  <img src="data:image/png;base64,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" alt="Ícone do Mapa GTA 6 — Leonida">
@@ -947,9 +1053,21 @@ function drawNow(){
    ctx.lineWidth=3.5;ctx.strokeStyle=day?'rgba(255,248,220,.88)':'rgba(5,2,20,.88)';
    ctx.strokeText(ld.name.toUpperCase(),lx,ly);ctx.fillText(ld.name.toUpperCase(),lx,ly)}
   ctx.restore()}
+ if(nearCenter){
+  var nx=sx(nearCenter.x),ny=sy(nearCenter.y),nr=nearRadius*view.scale;
+  ctx.save();
+  ctx.beginPath();ctx.arc(nx,ny,nr,0,7);
+  ctx.fillStyle='rgba(255,209,102,.13)';ctx.fill();
+  ctx.lineWidth=2.5;ctx.setLineDash([9,7]);ctx.strokeStyle='#ffd166';ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.beginPath();ctx.arc(nx,ny,11,0,7);ctx.fillStyle='#ffd166';ctx.fill();
+  ctx.lineWidth=2.5;ctx.strokeStyle='#fff';ctx.stroke();
+  ctx.font='13px system-ui';ctx.textAlign='center';ctx.fillText('📍',nx,ny+4.5);
+  ctx.restore()}
  var zoomPct=Math.round(view.scale/homeScale*100);
  $('count').textContent=vis.length.toLocaleString()+' '+T().onScreen+' · '
-  +found.size.toLocaleString()+'/9.640 ✓ · zoom '+zoomPct.toLocaleString()+'%';
+  +found.size.toLocaleString()+'/9.640 ✓ · zoom '+zoomPct.toLocaleString()+'%'
+  +(visitsCount?' · 👀 '+visitsCount.toLocaleString(lang==='pt'?'pt-BR':lang==='es'?'es-ES':'en-US')+' '+NT().visitsWord:'');
 }
 function pin(p,X,Y){var k=D.kmap[p.k];
  var r=sel&&sel.id===p.id?12:view.scale<4?9:view.scale<10?8:9;
@@ -1002,7 +1120,8 @@ function pointerEnd(e){
    for(var i=0;i<D.points.length;i++){var p=D.points[i];
     if(!active.has(p.k)||(hideFound&&found.has(p.id)))continue;
     var dd=Math.hypot(sx(p.x)-px,sy(p.y)-py);if(dd<bd){bd=dd;best=p}}
-   if(best)openDetail(best)}}}
+   if(nearMode){setNearCenter(wx(px),wy(py),null)}
+   else if(best)openDetail(best)}}}
 cv.addEventListener('pointerup',pointerEnd);
 cv.addEventListener('pointercancel',pointerEnd);
 cv.addEventListener('wheel',function(e){e.preventDefault();
@@ -1051,7 +1170,8 @@ function openDetail(p){sel=p;var k=D.kmap[p.k],el=$('detail');el.style.display='
  +'<div class="tabs"><button class="'+(tab==='info'?'on':'')+'" id="tabInfo">'+T().info+'</button>'
  +'<button class="'+(tab==='video'?'on':'')+'" id="tabVideo">'+T().video+'</button></div>'
  +'<div id="tabBody"></div>'
- +'<button id="foundBtn" style="width:100%;margin-top:10px" class="'+(found.has(p.id)?'on':'')+'">'+(found.has(p.id)?'✓ '+T().unfound:T().found)+'</button>';
+ +'<button id="foundBtn" style="width:100%;margin-top:10px" class="'+(found.has(p.id)?'on':'')+'">'+(found.has(p.id)?'✓ '+T().unfound:T().found)+'</button>'
+ +'<button id="nearHereBtn" style="width:100%;margin-top:8px;border-radius:999px;font-weight:800;background:var(--gold);border-color:var(--gold);color:#3a2a00">📍 '+NT().nearHere+'</button>';
  $('detailX').onclick=function(){el.style.display='none';sel=null;draw()};
  var body=$('tabBody');
  if(tab==='info')body.innerHTML=p.desc?'<p>'+esc(pDesc(p))+'</p>':'<p>—</p>';
@@ -1072,9 +1192,11 @@ function openDetail(p){sel=p;var k=D.kmap[p.k],el=$('detail');el.style.display='
  $('tabInfo').onclick=function(){tab='info';openDetail(p)};
  $('tabVideo').onclick=function(){tab='video';openDetail(p)};
  $('foundBtn').onclick=function(){toggleFound(p);openDetail(p)};
+ var nh=$('nearHereBtn');if(nh)nh.onclick=function(){setNearCenter(p.x,p.y,p)};
  var vs=$('vidSave');if(vs)vs.onclick=function(){videos[p.id]=$('vidUrl').value.trim();openDetail(p)};
  draw()}
-function toggleFound(p){if(found.has(p.id))found.delete(p.id);else found.add(p.id);buildFilters();draw();if($('progView').style.display==='block')renderProgress()}
+function toggleFound(p){if(found.has(p.id))found.delete(p.id);else found.add(p.id);buildFilters();draw();if($('progView').style.display==='block')renderProgress();
+ if($('garageView').style.display==='block')renderGarage();if(nearCenter)renderNearPanel()}
 /* search */
 $('search').addEventListener('input',function(e){var q=e.target.value.trim().toLowerCase(),r=$('results');r.innerHTML='';
  if(q.length<2||!D)return;
@@ -1087,19 +1209,27 @@ function applyLang(){$('lang').value=lang;$('subtitle').textContent=T().sub;$('s
  $('dayNight').textContent=document.body.classList.contains('day')?T().night:T().day;
  $('hideFound').textContent=T().hide;$('hideFound').className=hideFound?'on':'';
  $('share').textContent=T().share;$('codeIn').placeholder=T().pasteCode;$('codeApply').textContent=T().apply;
- $('menuBtn').textContent=T().filters;refreshInstallLabels();refreshMusicLabel();$('tabMap').textContent=T().map;$('tabFeed').textContent=T().feed;$('tabProg').textContent=T().prog;$('tabCheat').textContent=T().cheat;
+ $('menuBtn').textContent=T().filters;refreshInstallLabels();refreshMusicLabel();$('tabMap').textContent=T().map;$('tabFeed').textContent=T().feed;$('tabProg').textContent=T().prog;
+ refreshNewLabels();
  buildFilters();draw();if(sel)openDetail(sel);
- if(D&&$('feedView').style.display==='flex'){buildFeedBar();resetFeed()}if(D&&$('progView').style.display==='block')renderProgress();if($('cheatView').style.display==='block')renderCheats()}
+ if(D&&$('feedView').style.display==='flex'){buildFeedBar();resetFeed()}if(D&&$('progView').style.display==='block')renderProgress();if($('cheatView').style.display==='block')renderCheats();
+ if($('storyView').style.display==='block')renderStory();if(D&&$('garageView').style.display==='block')renderGarage();if($('newsView').style.display==='block')renderNews();
+ if(nearCenter)renderNearPanel()}
 $('lang').onchange=function(e){lang=e.target.value;applyLang()};
 $('dayNight').onclick=function(){document.body.classList.toggle('day');applyLang()};
 $('hideFound').onclick=function(){hideFound=!hideFound;applyLang()};
 $('share').onclick=function(){
  var idx=[];found.forEach(function(id){var p=D.byId[id];if(p)idx.push(p._i)});
- copyText('LEONIDA1:'+btoa(idx.join(',')),T().copied)};
+ var midx=[];storyDone.forEach(function(i){midx.push(i)});
+ copyText('LEONIDA2:'+btoa(idx.join(','))+'.'+btoa(midx.join(',')),T().copied)};
 $('codeApply').onclick=function(){
- try{var raw=$('codeIn').value.trim().replace(/^LEONIDA1:/,'');
-  atob(raw).split(',').forEach(function(i){var p=D.points[+i];if(p&&i!=='')found.add(p.id)});
-  buildFilters();draw();if(sel)openDetail(sel);if($('progView').style.display==='block')renderProgress();toast(T().codeOk)}
+ try{var raw=$('codeIn').value.trim(),is2=/^LEONIDA2:/.test(raw);
+  raw=raw.replace(/^LEONIDA[12]:/,'');
+  var parts=raw.split('.');
+  atob(parts[0]).split(',').forEach(function(i){var p=D.points[+i];if(p&&i!=='')found.add(p.id)});
+  if(is2&&parts[1])atob(parts[1]).split(',').forEach(function(i){if(i!==''&&+i>=0&&+i<91)storyDone.add(+i)});
+  buildFilters();draw();if(sel)openDetail(sel);if($('progView').style.display==='block')renderProgress();
+  if($('storyView').style.display==='block')renderStory();toast(T().codeOk)}
  catch(e){toast(T().codeBad)}};
 
 /* ===== FEED (estilo Instagram) ===== */
@@ -1203,20 +1333,29 @@ function goToPoint(p){showView('map');closeSide();active.add(p.k);
  view.cx=p.x;view.cy=p.y;view.scale=Math.min(28,Math.max(view.scale,14));clampView();
  if(baseData)primeBaseTiles(document.body.classList.contains('day'));
  buildFilters();tab='info';openDetail(p);resize()}
-function showView(v){var feed=v==='feed',prog=v==='progress',cheat=v==='cheats';
+var curView='map';
+function showView(v){curView=v;
+ var feed=v==='feed',prog=v==='progress',cheat=v==='cheats',story=v==='story',garage=v==='garage',news=v==='news';
  $('feedView').style.display=feed?'flex':'none';
  $('progView').style.display=prog?'block':'none';
  $('cheatView').style.display=cheat?'block':'none';
- $('tabMap').className=v==='map'?'on':'';$('tabFeed').className=feed?'on':'';$('tabProg').className=prog?'on':'';$('tabCheat').className=cheat?'on':'';
+ $('storyView').style.display=story?'block':'none';
+ $('garageView').style.display=garage?'block':'none';
+ $('newsView').style.display=news?'block':'none';
+ $('tabMap').className=v==='map'?'on':'';$('tabFeed').className=feed?'on':'';$('tabProg').className=prog?'on':'';
+ $('tabMore').className=(cheat||story||garage||news)?'on':'';
  if(feed){buildFeedBar();if(!feedRendered)resetFeed()}
  else document.querySelectorAll('.fcard.playing').forEach(stopCard);
  if(prog)renderProgress();
  if(cheat)renderCheats();
+ if(story)renderStory();
+ if(garage)renderGarage();
+ if(news)renderNews();
  if(v==='map')resize()}
 $('tabMap').onclick=function(){showView('map')};
 $('tabFeed').onclick=function(){showView('feed')};
 $('tabProg').onclick=function(){showView('progress')};
-$('tabCheat').onclick=function(){showView('cheats')};
+$('tabMore').onclick=function(){openMore()};
 document.addEventListener('keydown',function(e){
  if($('feedView').style.display!=='flex')return;var sc=$('feedScroll');
  if(e.key==='ArrowDown')sc.scrollBy({top:sc.clientHeight,behavior:'smooth'});
@@ -1459,7 +1598,8 @@ function renderProgress(){if(!D)return;var s=progData(),t=T(),pct=pPct(s.got,s.t
  +'<div class="pStat"><b>'+pNum(s.got)+'</b><span>✓ '+t.foundPts+'</span></div>'
  +'<div class="pStat"><b>'+pNum(s.left)+'</b><span>📍 '+t.leftPts+'</span></div>'
  +'<div class="pStat"><b>'+s.catsDone+' / '+s.kinds.length+'</b><span>🏅 '+t.catsDone+'</span></div>'
- +'<div class="pStat"><b>'+s.distDone+' / '+s.dists.length+'</b><span>🗺️ '+t.distDone+'</span></div></div>';
+ +'<div class="pStat"><b>'+s.distDone+' / '+s.dists.length+'</b><span>🗺️ '+t.distDone+'</span></div></div>'
+ +'<button class="shareImgBtn" data-shareimg>📸 '+NT().shareImg+'</button>';
  html+='<div class="pTabs"><button data-ptab="route" class="'+(progTab==='route'?'on':'')+'">'+RT().tabRoute+'</button>'
   +'<button data-ptab="summary" class="'+(progTab==='summary'?'on':'')+'">'+RT().tabSummary+'</button></div>';
  if(progTab==='route')html+=routeHtml(s);
@@ -1711,6 +1851,583 @@ $('cheatInner').addEventListener('click',function(e){
  var words=c[1].split('').map(function(d){return t.dirs[d]}).join(', ');
  copyText(cLoc(c[2])+': '+cheatArrows(c[1])+' ('+words+')',t.copied)});
 
+/* ===== NOVIDADES =====
+   1) Contador de visitas real (serviço gratuito de contagem, sem
+      cadastro): cada abertura do site soma 1 e o total aparece na
+      tela. Se o serviço não responder, nada é inventado: o selo
+      simplesmente não aparece.
+   2) Compartilhar progresso: imagem 9:16 gerada no aparelho
+      (canvas), pronta pra stories — compartilhar ou baixar PNG.
+   3) Missões da história: as 91 missões principais em ordem, por
+      capítulo, sem spoiler (3 nomes que entregam a história ficam
+      ocultos até a pessoa tocar em revelar).
+   4) Carros e armas: os pontos de veículos e armas do próprio
+      mapa, com onde achar, busca, filtro e vídeo.
+   5) Notícias: resumo datado (verificado em 14/12/2026) com
+      fonte em cada item; entra notícia nova quando o site atualiza.
+   6) Perto de mim no mapa: toca num lugar (botão Perto) e vê o
+      que tem ao redor, do mais perto pro mais longe. */
+var NEW_I18N={
+pt:{more:'✨ Mais',moreTitle:'✨ Mais do mapa',moreSub:'História, carros, armas, notícias e trapaças — tudo num lugar só.',
+ visitsWord:'visitas',visitsPill:'👀 <b>{n}</b> visitas a este mapa',visitsNone:'👀 Contando as visitas…',
+ proofPts:'pontos no mapa',proofMissions:'missões da história',proofCars:'pontos de veículos',proofGuns:'pontos de armas',proofCheats:'códigos de trapaça',
+ shareImg:'Compartilhar meu progresso',shareTitle:'📸 Seu progresso em imagem',shareSub:'Imagem no formato dos stories (9:16), gerada agora com o seu progresso. Compartilha ou baixa e posta onde quiser!',
+ shareNow:'📤 Compartilhar imagem',download:'⬇️ Baixar imagem PNG',copyTxt:'📋 Copiar texto do progresso',shareDone:'Imagem pronta! 📸',shareTxt:'Estou a {pct}% da platina no GTA 6 — {got} de {total} pontos encontrados no Mapa de Leonida! 🌴🏆',
+ story:'🎬 História',storyCard:'As 91 missões em ordem, capítulo por capítulo, sem spoiler — marca as que já fez.',
+ garage:'🚗 Carros e armas',garageCard:'Onde achar cada veículo e arma do mapa, com busca, filtro e vídeo.',
+ news:'📰 Notícias',newsCard:'Atualizações, prêmios e novidades do jogo, com data e fonte.',
+ cheatCard:'Os 61 códigos, o que fazem e os cuidados antes de usar.',
+ near:'📍 Perto',nearHere:'O que tem perto daqui?',nearTitle:'📍 Perto deste lugar',nearTapTitle:'📍 Toca num lugar do mapa',
+ nearTapSub:'Toca em qualquer lugar do mapa pra ver o que tem ao redor, do mais perto pro mais longe. Toca de novo em outro lugar pra mudar.',
+ nearCancel:'Cancelar',nearClear:'✕ Limpar',nearCount:'{n} pontos neste raio · {left} ainda faltam pra você',
+ nearOnlyNew:'✓ Só o que falta',nearRadius:['Pertinho','Ao redor','Bem longe'],nearEmpty:'Nada neste raio. Aumenta o raio ou toca em outro lugar. 😎',
+ nearFrom:'a partir de {name}',nearFree:'lugar que você tocou no mapa',nearMore:'Mostrar mais ↓',nearShowing:'Mostrando os {n} mais perto',
+ storyTitle:'🎬 Missões da história',storySub:'As 91 missões principais do GTA 6, em ordem, capítulo por capítulo — sem spoiler: os 3 nomes que entregam a história ficam ocultos. Marca as que você já fez e segue a fila. Algumas missões do meio do capítulo podem ser feitas fora de ordem no jogo.',
+ storyNext:'▶ Sua próxima missão',storyDoneAll:'🏆 História zerada! Agora é platinar Leonida.',storyOf:'Missão {n} de 91',
+ storySearch:'Buscar missão…',storyAll:'Todos os capítulos',storyChapter:'Capítulo {n}',storyMissions:'{n} missões',
+ storyHidden:'🔒 Nome oculto (spoiler)',storyReveal:'Revelar',storyHide:'Ocultar de novo',
+ storyOptT:'⭐ Opcionais que valem a pena',storyOptSub:'Não contam nas 91 principais, mas abrem coisas importantes:',
+ storySrc:'Lista conferida em 14/12/2026: as 91 missões que Red Bull e PC Gamer listam na mesma ordem (guias contam diferente quando somam passos opcionais). Sem replay de missão no jogo: faz os objetivos opcionais na primeira vez. Fontes: <a href="https://gta6space.com/guides/gta-6-story-missions-list" target="_blank" rel="noopener">GTA6Space</a> · <a href="https://guidedistrict.com/pt-br/gta-6/missoes/ordem-das-missoes/" target="_blank" rel="noopener">GuideDistrict</a>.',
+ garageTitle:'🚗 Carros e armas',garageSub:'Todos os pontos de veículos e armas do mapa: onde achar, em que distrito, com vídeo e botão pra ver no mapa. Marca o que você já pegou.',
+ gAll:'🚗🔫 Todos',gCars:'🚗 Carros e veículos',gGuns:'🔫 Armas',gStar:'⭐ Só destaques',gOnlyNew:'✓ Só o que falta',
+ gSearch:'Buscar carro, arma ou distrito…',gCount:'{n} lugares',gEmpty:'Nada com esse filtro. 😎',gMore:'Mostrar mais ↓',
+ gStandout:'⭐ Veículo de destaque',gSpawn:'Veículo pra pegar',gWeapon:'Arma pra pegar',gVideo:'🎬 Vídeo',
+ newsTitle:'📰 Notícias do GTA 6',newsSub:'Atualizações do jogo, prêmios e novidades — resumo verificado em 14/12/2026, com a fonte de cada item. Notícia nova entra aqui quando o site é atualizado.',
+ newsAll:'Todas',newsSrc:'Fonte',newsTags:{patch:'🔧 Atualização',award:'🏆 Prêmio',music:'🎵 Música',rumor:'🕵️ Rumor',platform:'🎮 Plataforma',sales:'📈 Vendas'}},
+en:{more:'✨ More',moreTitle:'✨ More of the map',moreSub:'Story, cars, weapons, news and cheats — all in one place.',
+ visitsWord:'visits',visitsPill:'👀 <b>{n}</b> visits to this map',visitsNone:'👀 Counting visits…',
+ proofPts:'points on the map',proofMissions:'story missions',proofCars:'vehicle spots',proofGuns:'weapon spots',proofCheats:'cheat codes',
+ shareImg:'Share my progress',shareTitle:'📸 Your progress as an image',shareSub:'A stories-format image (9:16), generated now with your progress. Share it or download and post it anywhere!',
+ shareNow:'📤 Share image',download:'⬇️ Download PNG image',copyTxt:'📋 Copy progress text',shareDone:'Image ready! 📸',shareTxt:'I am {pct}% of the way to platinum in GTA 6 — {got} of {total} points found on the Leonida Map! 🌴🏆',
+ story:'🎬 Story',storyCard:'All 91 missions in order, chapter by chapter, spoiler-free — tick off the ones you did.',
+ garage:'🚗 Cars & weapons',garageCard:'Where to find every vehicle and weapon on the map, with search, filters and video.',
+ news:'📰 News',newsCard:'Game updates, awards and news, with dates and sources.',
+ cheatCard:'All 61 codes, what they do and the warnings before using them.',
+ near:'📍 Nearby',nearHere:'What is near here?',nearTitle:'📍 Near this place',nearTapTitle:'📍 Tap a place on the map',
+ nearTapSub:'Tap anywhere on the map to see what is around it, nearest first. Tap somewhere else to move the spot.',
+ nearCancel:'Cancel',nearClear:'✕ Clear',nearCount:'{n} points in this radius · {left} still missing for you',
+ nearOnlyNew:'✓ Missing only',nearRadius:['Very close','Around here','Farther out'],nearEmpty:'Nothing in this radius. Widen it or tap another place. 😎',
+ nearFrom:'from {name}',nearFree:'the place you tapped on the map',nearMore:'Show more ↓',nearShowing:'Showing the {n} nearest',
+ storyTitle:'🎬 Story missions',storySub:'All 91 main GTA 6 missions, in order, chapter by chapter — spoiler-free: the 3 names that give the story away stay hidden. Tick off the ones you did and follow the queue. Some mid-chapter missions can be done out of order in game.',
+ storyNext:'▶ Your next mission',storyDoneAll:'🏆 Story finished! Now go platinum Leonida.',storyOf:'Mission {n} of 91',
+ storySearch:'Search mission…',storyAll:'All chapters',storyChapter:'Chapter {n}',storyMissions:'{n} missions',
+ storyHidden:'🔒 Name hidden (spoiler)',storyReveal:'Reveal',storyHide:'Hide again',
+ storyOptT:'⭐ Optional ones worth doing',storyOptSub:'They are not part of the 91 main missions, but they unlock important things:',
+ storySrc:'List checked on Dec 14, 2026: the 91 missions Red Bull and PC Gamer list in the same order (guides count differently when they add optional steps). There is no mission replay: do optional objectives the first time. Sources: <a href="https://gta6space.com/guides/gta-6-story-missions-list" target="_blank" rel="noopener">GTA6Space</a> · <a href="https://guidedistrict.com/pt-br/gta-6/missoes/ordem-das-missoes/" target="_blank" rel="noopener">GuideDistrict</a>.',
+ garageTitle:'🚗 Cars & weapons',garageSub:'Every vehicle and weapon spot on the map: where to find it, which district, with video and a button to see it on the map. Tick off what you already grabbed.',
+ gAll:'🚗🔫 All',gCars:'🚗 Cars & vehicles',gGuns:'🔫 Weapons',gStar:'⭐ Standouts only',gOnlyNew:'✓ Missing only',
+ gSearch:'Search car, weapon or district…',gCount:'{n} places',gEmpty:'Nothing with that filter. 😎',gMore:'Show more ↓',
+ gStandout:'⭐ Standout vehicle',gSpawn:'Vehicle to grab',gWeapon:'Weapon to grab',gVideo:'🎬 Video',
+ newsTitle:'📰 GTA 6 news',newsSub:'Game updates, awards and news — summary checked on Dec 14, 2026, with a source for every item. New items land here when the site is updated.',
+ newsAll:'All',newsSrc:'Source',newsTags:{patch:'🔧 Update',award:'🏆 Award',music:'🎵 Music',rumor:'🕵️ Rumor',platform:'🎮 Platform',sales:'📈 Sales'}},
+es:{more:'✨ Más',moreTitle:'✨ Más del mapa',moreSub:'Historia, coches, armas, noticias y trucos: todo en un solo lugar.',
+ visitsWord:'visitas',visitsPill:'👀 <b>{n}</b> visitas a este mapa',visitsNone:'👀 Contando las visitas…',
+ proofPts:'puntos en el mapa',proofMissions:'misiones de la historia',proofCars:'puntos de vehículos',proofGuns:'puntos de armas',proofCheats:'códigos de trucos',
+ shareImg:'Compartir mi progreso',shareTitle:'📸 Tu progreso en imagen',shareSub:'Imagen en formato stories (9:16), generada ahora con tu progreso. ¡Compártela o descárgala y publícala donde quieras!',
+ shareNow:'📤 Compartir imagen',download:'⬇️ Descargar imagen PNG',copyTxt:'📋 Copiar texto del progreso',shareDone:'¡Imagen lista! 📸',shareTxt:'Estoy al {pct}% del platino en GTA 6: ¡{got} de {total} puntos encontrados en el Mapa de Leonida! 🌴🏆',
+ story:'🎬 Historia',storyCard:'Las 91 misiones en orden, capítulo por capítulo, sin spoiler: marca las que ya hiciste.',
+ garage:'🚗 Coches y armas',garageCard:'Dónde encontrar cada vehículo y arma del mapa, con búsqueda, filtros y video.',
+ news:'📰 Noticias',newsCard:'Actualizaciones, premios y novedades del juego, con fecha y fuente.',
+ cheatCard:'Los 61 códigos, qué hacen y los cuidados antes de usarlos.',
+ near:'📍 Cerca',nearHere:'¿Qué hay cerca de aquí?',nearTitle:'📍 Cerca de este lugar',nearTapTitle:'📍 Toca un lugar del mapa',
+ nearTapSub:'Toca cualquier lugar del mapa para ver qué hay alrededor, de lo más cercano a lo más lejos. Toca otro lugar para cambiar.',
+ nearCancel:'Cancelar',nearClear:'✕ Limpiar',nearCount:'{n} puntos en este radio · te faltan {left}',
+ nearOnlyNew:'✓ Solo lo que falta',nearRadius:['Muy cerca','Alrededor','Más lejos'],nearEmpty:'Nada en este radio. Amplíalo o toca otro lugar. 😎',
+ nearFrom:'desde {name}',nearFree:'el lugar que tocaste en el mapa',nearMore:'Mostrar más ↓',nearShowing:'Mostrando los {n} más cercanos',
+ storyTitle:'🎬 Misiones de la historia',storySub:'Las 91 misiones principales de GTA 6, en orden, capítulo por capítulo, sin spoiler: los 3 nombres que revelan la historia quedan ocultos. Marca las que ya hiciste y sigue la fila. Algunas misiones de mitad de capítulo pueden hacerse fuera de orden en el juego.',
+ storyNext:'▶ Tu próxima misión',storyDoneAll:'🏆 ¡Historia terminada! Ahora a platinar Leonida.',storyOf:'Misión {n} de 91',
+ storySearch:'Buscar misión…',storyAll:'Todos los capítulos',storyChapter:'Capítulo {n}',storyMissions:'{n} misiones',
+ storyHidden:'🔒 Nombre oculto (spoiler)',storyReveal:'Revelar',storyHide:'Ocultar de nuevo',
+ storyOptT:'⭐ Opcionales que valen la pena',storyOptSub:'No cuentan en las 91 principales, pero abren cosas importantes:',
+ storySrc:'Lista comprobada el 14/12/2026: las 91 misiones que Red Bull y PC Gamer listan en el mismo orden (las guías cuentan distinto cuando suman pasos opcionales). No hay repetición de misiones: haz los objetivos opcionales la primera vez. Fuentes: <a href="https://gta6space.com/guides/gta-6-story-missions-list" target="_blank" rel="noopener">GTA6Space</a> · <a href="https://guidedistrict.com/pt-br/gta-6/missoes/ordem-das-missoes/" target="_blank" rel="noopener">GuideDistrict</a>.',
+ garageTitle:'🚗 Coches y armas',garageSub:'Todos los puntos de vehículos y armas del mapa: dónde encontrarlos, en qué distrito, con video y botón para verlos en el mapa. Marca lo que ya recogiste.',
+ gAll:'🚗🔫 Todos',gCars:'🚗 Coches y vehículos',gGuns:'🔫 Armas',gStar:'⭐ Solo destacados',gOnlyNew:'✓ Solo lo que falta',
+ gSearch:'Buscar coche, arma o distrito…',gCount:'{n} lugares',gEmpty:'Nada con ese filtro. 😎',gMore:'Mostrar más ↓',
+ gStandout:'⭐ Vehículo destacado',gSpawn:'Vehículo para recoger',gWeapon:'Arma para recoger',gVideo:'🎬 Video',
+ newsTitle:'📰 Noticias de GTA 6',newsSub:'Actualizaciones del juego, premios y novedades: resumen comprobado el 14/12/2026, con la fuente de cada noticia. Las nuevas llegan aquí cuando el sitio se actualiza.',
+ newsAll:'Todas',newsSrc:'Fuente',newsTags:{patch:'🔧 Actualización',award:'🏆 Premio',music:'🎵 Música',rumor:'🕵️ Rumor',platform:'🎮 Plataforma',sales:'📈 Ventas'}}};
+function NT(){return NEW_I18N[lang]||NEW_I18N.pt}
+function refreshNewLabels(){
+ $('tabMore').textContent=NT().more;
+ $('nearBtn').textContent=NT().near;
+ document.querySelectorAll('[data-shareimg]').forEach(function(b){b.textContent='📸 '+NT().shareImg});
+ refreshVisitPill()}
+var visitsCount=null;
+function refreshVisitPill(){
+ var pill=$('visitPill');if(!pill)return;
+ if(visitsCount){pill.className='show';
+  pill.innerHTML=NT().visitsPill.replace('{n}',visitsCount.toLocaleString(lang==='pt'?'pt-BR':lang==='es'?'es-ES':'en-US'))}
+ else{pill.className='';pill.innerHTML=''}}
+/* contador real: +1 a cada abertura; sem resposta, sem número */
+fetch('https://countapi.mileshilliard.com/api/v1/hit/encontre-tudo-gta6-visitas')
+ .then(function(r){return r.json()})
+ .then(function(j){if(j&&typeof j.value==='number'&&j.value>0){visitsCount=j.value;refreshVisitPill();draw()}})
+ .catch(function(){});
+function openMore(){
+ var t=NT(),cars=D?(kindPts.vehicle||[]).length:754,guns=D?(kindPts.weapon||[]).length:346;
+ function opt(view,ic,nm,ct){return '<button class="moreOpt" data-moreview="'+view+'"><span class="ic">'+ic+'</span>'
+  +'<span class="mid"><span class="nm">'+nm.replace(/^\S+\s+/,'')+'</span><span class="ct" style="display:block">'+ct+'</span></span><span class="go">›</span></button>'}
+ $('moreBody').innerHTML='<h2>'+t.moreTitle+'</h2><p class="ssub">'+t.moreSub+'</p>'
+ +(visitsCount?'<div id="visitPill2" style="display:block;margin:0 0 6px;background:linear-gradient(90deg,#ff5fa233,#ffd16633,#2ee6ff33);border:1px solid var(--gold);border-radius:999px;padding:10px 14px;font-size:14px;font-weight:800;text-align:center">'
+   +t.visitsPill.replace('{n}',visitsCount.toLocaleString(lang==='pt'?'pt-BR':lang==='es'?'es-ES':'en-US'))+'</div>':'')
+ +opt('story','🎬',t.story,t.storyCard)
+ +opt('garage','🚗',t.garage,t.garageCard)
+ +opt('news','📰',t.news,t.newsCard)
+ +opt('cheats','🎮',T().cheat,t.cheatCard)
+ +'<button class="shareImgBtn" data-shareimg>📸 '+t.shareImg+'</button>'
+ +'<button class="installBtn" data-install style="margin-top:10px">'+IT().btn+'</button>'
+ +'<div class="proofRow">'
+ +'<span><b>9.640</b>'+t.proofPts+'</span>'
+ +'<span><b>91</b>'+t.proofMissions+'</span>'
+ +'<span><b>'+cars.toLocaleString()+'</b>'+t.proofCars+'</span>'
+ +'<span><b>'+guns.toLocaleString()+'</b>'+t.proofGuns+'</span>'
+ +'<span><b>61</b>'+t.proofCheats+'</span></div>';
+ $('moreWrap').classList.add('open');
+ $('moreBody').querySelectorAll('[data-moreview]').forEach(function(b){
+  b.onclick=function(){$('moreWrap').classList.remove('open');closeSide();showView(b.dataset.moreview)}})}
+$('moreX').onclick=function(){$('moreWrap').classList.remove('open')};
+$('moreWrap').addEventListener('click',function(e){if(e.target===this)this.classList.remove('open')});
+/* ===== COMPARTILHAR PROGRESSO (imagem pra stories) ===== */
+var shareBlob=null,shareUrl=null;
+function progressShareText(){
+ var s=D?progData():{got:0,total:9640};
+ return NT().shareTxt.replace('{pct}',pFmt(s.got,s.total))
+  .replace('{got}',pNum(s.got)).replace('{total}',pNum(s.total))}
+function drawShareImage(){
+ var s=D?progData():{got:0,total:9640,left:9640,catsDone:0,kinds:[],distDone:0,dists:[]};
+ var pct=pPct(s.got,s.total);
+ var c=document.createElement('canvas');c.width=1080;c.height=1920;
+ var x=c.getContext('2d');
+ if(!x.roundRect)x.roundRect=function(a,b,w,h){this.rect(a,b,w,h)};
+ var g=x.createLinearGradient(0,0,0,1920);
+ g.addColorStop(0,'#2a1458');g.addColorStop(.42,'#7b1e5e');g.addColorStop(.68,'#ff5f6d');g.addColorStop(.86,'#ff9a5f');g.addColorStop(1,'#170b33');
+ x.fillStyle=g;x.fillRect(0,0,1080,1920);
+ /* sol com faixas, clima Vice City */
+ var sunY=620,sunR=300;
+ var sg=x.createLinearGradient(0,sunY-sunR,0,sunY+sunR);
+ sg.addColorStop(0,'#ffe29a');sg.addColorStop(.55,'#ffb35f');sg.addColorStop(1,'#ff5fa2');
+ x.save();x.beginPath();x.arc(540,sunY,sunR,0,7);x.clip();
+ x.fillStyle=sg;x.fillRect(540-sunR,sunY-sunR,sunR*2,sunR*2);
+ x.fillStyle='rgba(23,11,51,.85)';
+ [0,26,58,96].forEach(function(off,i){x.fillRect(540-sunR,sunY+70+off,sunR*2,10+i*7)});
+ x.restore();
+ /* grade neon no chão */
+ x.save();x.strokeStyle='rgba(46,230,255,.5)';x.lineWidth=3;
+ for(var i=0;i<9;i++){var yy=1320+i*i*9+i*26;
+  x.beginPath();x.moveTo(0,yy);x.lineTo(1080,yy);x.stroke()}
+ for(var j=-6;j<=6;j++){x.beginPath();x.moveTo(540+j*70,1320);x.lineTo(540+j*230,1920);x.stroke()}
+ x.restore();
+ x.textAlign='center';
+ x.font='150px system-ui';x.fillText('🌴',150,330);x.fillText('🌴',930,330);
+ x.fillStyle='#f5efff';x.font='900 54px system-ui';
+ x.fillText('MAPA GTA 6',540,215);
+ var lg=x.createLinearGradient(240,0,840,0);
+ lg.addColorStop(0,'#ff5fa2');lg.addColorStop(.5,'#ffd166');lg.addColorStop(1,'#2ee6ff');
+ x.fillStyle=lg;x.font='900 138px system-ui';x.fillText('LEONIDA',540,355);
+ x.fillStyle='#fff';x.font='800 46px system-ui';
+ x.fillText(lang==='en'?'My road to platinum':lang==='es'?'Mi camino al platino':'Minha rota até a platina',540,1035);
+ x.fillStyle=lg;x.font='900 300px system-ui';
+ x.fillText(pFmt(s.got,s.total)+'%',540,1335);
+ /* barra de progresso */
+ var bx=140,bw=800,by=1400,bh=44;
+ x.fillStyle='rgba(23,11,51,.75)';
+ x.beginPath();x.roundRect(bx,by,bw,bh,22);x.fill();
+ if(pct>0){var bg=x.createLinearGradient(bx,0,bx+bw,0);
+  bg.addColorStop(0,'#ff5fa2');bg.addColorStop(1,'#ffd166');
+  x.fillStyle=bg;x.beginPath();x.roundRect(bx,by,Math.max(bh,bw*pct/100),bh,22);x.fill()}
+ x.fillStyle='#fff';x.font='900 58px system-ui';
+ x.fillText(pNum(s.got)+' / '+pNum(s.total)+' '+(lang==='en'?'points found':lang==='es'?'puntos encontrados':'pontos encontrados'),540,1565);
+ x.font='700 44px system-ui';x.fillStyle='#ffd9ec';
+ var sub=s.left===0?'🏆 PLATINA! 🏆':('📍 '+pNum(s.left)+' '+(lang==='en'?'to go':lang==='es'?'por encontrar':'faltando')
+  +' · 🏅 '+s.catsDone+'/'+s.kinds.length+' · 🗺️ '+s.distDone+'/'+s.dists.length);
+ x.fillText(sub,540,1645);
+ if(storyDone.size)x.fillText('🎬 '+storyDone.size+'/91 '+(lang==='en'?'story missions':lang==='es'?'misiones de la historia':'missões da história'),540,1725);
+ x.fillStyle='#fff';x.font='900 50px system-ui';
+ x.fillText(lang==='en'?'Find everything in GTA 6':lang==='es'?'Encuentra todo en GTA 6':'Encontre tudo no GTA 6',540,1815);
+ x.font='700 38px system-ui';x.fillStyle='#d8c9ff';
+ x.fillText((lang==='en'?'Created by':lang==='es'?'Creado por':'Criado por')+' Bryan Rodrigues',540,1878);
+ return c}
+function openShareImage(){
+ var t=NT();
+ var canvas=drawShareImage();
+ shareUrl=canvas.toDataURL('image/png');
+ canvas.toBlob(function(b){shareBlob=b},'image/png');
+ $('shareBody').innerHTML='<h2 style="margin-right:40px;text-align:left">'+t.shareTitle+'</h2>'
+  +'<p class="ssub" style="text-align:left">'+t.shareSub+'</p>'
+  +'<img id="sharePreview" src="'+shareUrl+'" alt="'+esc(t.shareTitle)+'">'
+  +'<div class="sheetBtns">'
+  +'<button class="main" id="shareNowBtn">'+t.shareNow+'</button>'
+  +'<button class="gold" id="shareDlBtn">'+t.download+'</button>'
+  +'<button id="shareTxtBtn">'+t.copyTxt+'</button></div>';
+ $('shareWrap').classList.add('open');
+ $('shareNowBtn').onclick=function(){
+  var txt=progressShareText();
+  function fallback(){downloadShareImage();copyText(txt,t.shareDone)}
+  if(shareBlob&&navigator.canShare){
+   var file=new File([shareBlob],'meu-progresso-leonida.png',{type:'image/png'});
+   if(navigator.canShare({files:[file]})){
+    navigator.share({files:[file],title:'Mapa GTA 6 — Leonida',text:txt}).catch(function(){});
+    return}}
+  if(navigator.share){navigator.share({title:'Mapa GTA 6 — Leonida',text:txt}).catch(function(){});return}
+  fallback()};
+ $('shareDlBtn').onclick=downloadShareImage;
+ $('shareTxtBtn').onclick=function(){copyText(progressShareText(),t.shareDone)}}
+function downloadShareImage(){
+ if(!shareUrl)return;
+ var a=document.createElement('a');a.href=shareUrl;a.download='meu-progresso-leonida.png';
+ document.body.appendChild(a);a.click();a.remove();toast(NT().shareDone)}
+$('shareX').onclick=function(){$('shareWrap').classList.remove('open')};
+$('shareWrap').addEventListener('click',function(e){if(e.target===this)this.classList.remove('open')});
+document.addEventListener('click',function(e){
+ if(e.target.closest&&e.target.closest('[data-shareimg]')){
+  $('moreWrap').classList.remove('open');openShareImage()}});
+/* ===== MISSÕES DA HISTÓRIA (91, sem spoiler) =====
+   Nomes em inglês como aparecem no jogo. null = nome oculto porque
+   entrega a história (revelar é escolha da pessoa). Notas só do que
+   a missão libera ou do cuidado prático — nada de enredo. */
+var STORY_CHAPTERS=[
+ {name:'Just Like Paradise',where:{pt:'Leonida Keys',en:'Leonida Keys',es:'Leonida Keys'},
+  hint:{pt:'Começa devagar, nas Keys. Antes de Tourist Trap, guarda seu dinheiro na Family Savings: o que estiver fora dela se perde na virada pro capítulo 2.',
+        en:'A slow start in the Keys. Before Tourist Trap, move your money into Family Savings: anything outside it is lost when Chapter 2 begins.',
+        es:'Empieza despacio, en las Keys. Antes de Tourist Trap, guarda tu dinero en Family Savings: lo que esté fuera se pierde al pasar al capítulo 2.'},
+  missions:['Prologue','Gone Fishing','Gear Up','Just a Scratch','Lab Fees','Unwanted Attention','Pipework','Hey Arnold!',
+   ['Island Dreams',{pt:'Libera os Sets Kenton (colecionável de mergulho do 100%).',en:'Unlocks Kenton Sets (the diving collection for 100%).',es:'Desbloquea los Sets Kenton (coleccionable de buceo del 100%).'}],
+   'Feng Shui','Coming Home',
+   ['Buck Me',{pt:'Abre sua conta no BuckMe (Checking e Family Savings).',en:'Opens your BuckMe account (Checking and Family Savings).',es:'Abre tu cuenta en BuckMe (Checking y Family Savings).'}],
+   'Clean Up After Donnie','Down to Earth','Clear Skies','Day Release','Swamped',null,'Recalibration',
+   ['Tourist Trap',{pt:'⚠️ Ponto sem volta: sem mundo aberto até o capítulo 2, e o dinheiro fora da Family Savings se perde. Salva manualmente antes!',en:'⚠️ Point of no return: no free roam until Chapter 2, and money outside Family Savings is lost. Save manually first!',es:'⚠️ Punto sin retorno: sin mundo abierto hasta el capítulo 2, y el dinero fuera de Family Savings se pierde. ¡Guarda manualmente antes!'}],
+   'Home Sweet Home','Discharge Time']},
+ {name:'Paradise Lost',where:{pt:'Port Gellhorn',en:'Port Gellhorn',es:'Port Gellhorn'},
+  hint:{pt:'A história muda pra Port Gellhorn. A missão Moses abre a venda de carros roubados — sua primeira fonte de grana com veículo.',
+        en:'The story moves to Port Gellhorn. The Moses mission opens stolen-car sales — your first vehicle money maker.',
+        es:'La historia se mueve a Port Gellhorn. La misión Moses abre la venta de coches robados: tu primera fuente de dinero con vehículos.'},
+  missions:["What's in the Bag?",'Ambulance Chaser','Just Moved In',"Girls' Trip",
+   ['Moses',{pt:'Libera vender carros roubados pro Moses.',en:'Unlocks selling stolen cars to Moses.',es:'Desbloquea vender coches robados a Moses.'}],
+   'Daily Driver','Slam Dunk','Breakfast Run','Coffee Break','Afternoon Delight',
+   ['Checking Out',{pt:'⚠️ Ponto sem volta: fecha o capítulo e leva a Vice City. Salva manualmente antes!',en:'⚠️ Point of no return: closes the chapter and leads to Vice City. Save manually first!',es:'⚠️ Punto sin retorno: cierra el capítulo y lleva a Vice City. ¡Guarda manualmente antes!'}]]},
+ {name:'TADM',where:{pt:'Vice City',en:'Vice City',es:'Vice City'},
+  hint:{pt:'O capítulo mais longo (26 missões), já em Vice City. Credit Check é a missão-chave do dinheiro: abre os trabalhos de banco e de empréstimo payday.',
+        en:'The longest chapter (26 missions), now in Vice City. Credit Check is the money key: it opens Bank Jobs and Payday Loan Jobs.',
+        es:'El capítulo más largo (26 misiones), ya en Vice City. Credit Check es la clave del dinero: abre los trabajos de banco y de préstamos payday.'},
+  missions:['Welcome to Vice City',"Dealer's Choice",'Meet the Heders','Dubious Provenance','Mami Knows Best',
+   'South Leonida Real Estate','Tyrone','Here, Kitty Kitty','Car Services','Top Billing','Boobie Time',
+   'First Impressions','Caught Slipping','Crosstown Traffic',
+   ['Credit Check',{pt:'Libera Bank Jobs e Payday Loan Jobs (contam pro 100%).',en:'Unlocks Bank Jobs and Payday Loan Jobs (they count for 100%).',es:'Desbloquea Bank Jobs y Payday Loan Jobs (cuentan para el 100%).'}],
+   'Steal the Zorruso for Randy','Sinfrontera National Bank','Security Expert','Ride or Die','Company Property',
+   'The Missing Link','Safe Word','Cooties','Bricked Up','Hidden Charges',
+   ['The Cartel Heist',{pt:'Fecha o capítulo. A atualização de 08/12 corrigiu as bolsas de explosivos que sumiam da van — atualiza o jogo antes.',en:'Closes the chapter. The Dec 8 update fixed the explosive bags vanishing from the van — update the game first.',es:'Cierra el capítulo. La actualización del 08/12 corrigió las bolsas de explosivos que desaparecían de la furgoneta: actualiza el juego antes.'}]]},
+ {name:'Vice City, Baby',where:{pt:'Ocean Beach, Vice City',en:'Ocean Beach, Vice City',es:'Ocean Beach, Vice City'},
+  hint:{pt:'25 missões montando a operação de vocês em Ocean Beach. Não pula a opcional que libera os cofres dos bancos grandes (na lista de opcionais abaixo).',
+        en:'25 missions building your own operation in Ocean Beach. Do not skip the optional one that unlocks the big bank vaults (in the optional list below).',
+        es:'25 misiones montando vuestra operación en Ocean Beach. No te saltes la opcional que desbloquea las bóvedas de los bancos grandes (en la lista de opcionales de abajo).'},
+  missions:['Ocean Beach','Another Life','Company Cars','Lawyer Up','Party Hard','Heavy Lifting','Photo/Shoot',
+   'Making Gainz','Watch It','Cash Injections','Amateur Hour','Dirty Work','Too Much Baggage',
+   'Adventures in Babysitting','Fresh Evidence',
+   ['Power Play',{pt:'A atualização de 08/12 corrigiu as fotos do objetivo e o quadro branco — atualiza o jogo antes.',en:'The Dec 8 update fixed the objective photos and the whiteboard — update the game first.',es:'La actualización del 08/12 corrigió las fotos del objetivo y la pizarra: actualiza el juego antes.'}],
+   "Child's Play",'Headliners','Close Surveillance','Delivery Method','Team Building',
+   ['Fully Catered',{pt:'A atualização de 08/12 corrigiu a missão duplicada que travava o jogo — atualiza antes.',en:'The Dec 8 update fixed the duplicated mission that crashed the game — update first.',es:'La actualización del 08/12 corrigió la misión duplicada que bloqueaba el juego: actualiza antes.'}],
+   'VCIA Takedown',
+   ['Sunset',{pt:'⚠️ Ponto sem volta pro capítulo final. Salva manualmente antes!',en:'⚠️ Point of no return into the final chapter. Save manually first!',es:'⚠️ Punto sin retorno hacia el capítulo final. ¡Guarda manualmente antes!'}],
+   null]},
+ {name:'Top of the World, Ma',where:{pt:'O final',en:'The finale',es:'El final'},
+  hint:{pt:'O capítulo final: só 7 missões, direto ao ponto. Antes de Protective Custody, faz um save manual — é o último ponto sem volta.',
+        en:'The final chapter: just 7 missions, straight to the point. Before Protective Custody, make a manual save — it is the last point of no return.',
+        es:'El capítulo final: solo 7 misiones, directo al grano. Antes de Protective Custody, haz un guardado manual: es el último punto sin retorno.'},
+  missions:['Bird in the Hand','Taking Liberties','VC Baby','Doggie Bag','Operation Savage Glory',
+   ['Protective Custody',{pt:'⚠️ Último ponto sem volta. Salva manualmente antes!',en:'⚠️ Last point of no return. Save manually first!',es:'⚠️ Último punto sin retorno. ¡Guarda manualmente antes!'}],
+   null]}];
+var STORY_OPTIONAL=[
+ ['Thrillbillies',{pt:'Opcional do capítulo 2 (alguns guias contam ela nas principais).',en:'Chapter 2 optional (some guides count it as a main mission).',es:'Opcional del capítulo 2 (algunas guías la cuentan como principal).'}],
+ ['Twist Wrist, Smash, Grab',{pt:'Opcional do capítulo 2 (alguns guias contam ela nas principais).',en:'Chapter 2 optional (some guides count it as a main mission).',es:'Opcional del capítulo 2 (algunas guías la cuentan como principal).'}],
+ ["That's Where The Money Is...",{pt:'Opcional do capítulo 4 que libera os cofres dos bancos grandes — o roubo mais rico do jogo. Não pula!',en:'Chapter 4 optional that unlocks the big bank vaults — the richest robbery in the game. Do not skip it!',es:'Opcional del capítulo 4 que desbloquea las bóvedas de los bancos grandes: el robo más rico del juego. ¡No te la saltes!'}]];
+var STORY_HIDDEN={17:'Don Gone',83:'Starting From Zero',90:'The End of the Road'};
+var storyDone=new Set(),storyRevealed=new Set(),storyChapter='all',storyQuery='';
+function storyFlat(){
+ var out=[],n=0;
+ STORY_CHAPTERS.forEach(function(c,ci){c.missions.forEach(function(m,mi){
+  var name=Array.isArray(m)?m[0]:m,note=Array.isArray(m)?m[1]:null;
+  out.push({i:n++,chap:ci,inChap:mi,name:name,note:note})})});
+ return out}
+function renderStory(){
+ var t=NT(),all=storyFlat(),total=all.length;
+ var done=0;all.forEach(function(m){if(storyDone.has(m.i))done++});
+ var next=null;all.forEach(function(m){if(!next&&!storyDone.has(m.i))next=m});
+ var pct=pPct(done,total);
+ var html='<div class="credit"><small>Criado por</small><b>Bryan Rodrigues</b></div>'
+ +'<h2 class="ptitle2">'+t.storyTitle+'</h2><p class="psub">'+t.storySub+'</p>'
+ +'<button class="installBtn" data-install>'+IT().btn+'</button>'
+ +'<div class="storyHero"><div class="big">'+pNum(done)+' / '+total+' · '+pFmt(done,total)+'%</div>'
+ +'<div class="next">'+(next?t.storyNext+': <b>'+esc(next.name||t.storyHidden)+'</b> · '
+   +t.storyChapter.replace('{n}',next.chap+1)+' — '+esc(STORY_CHAPTERS[next.chap].name)
+   +' · '+t.storyOf.replace('{n}',next.i+1):t.storyDoneAll)+'</div>'
+ +'<div class="pBar"><i style="width:'+pct+'%"></i></div>'
+ +'<button class="shareImgBtn" data-shareimg>📸 '+t.shareImg+'</button></div>'
+ +'<div class="cBar"><button class="chip'+(storyChapter==='all'?' on':'')+'" data-storychap="all">🌴 '+t.storyAll+'</button>'
+ +STORY_CHAPTERS.map(function(c,ci){return '<button class="chip'+(storyChapter===ci?' on':'')+'" data-storychap="'+ci+'">'
+   +(ci+1)+'. '+esc(c.name)+'</button>'}).join('')+'</div>'
+ +'<input id="storySearch" type="search" placeholder="'+esc(t.storySearch)+'" value="'+esc(storyQuery)+'">';
+ var q=storyQuery.trim().toLowerCase();
+ STORY_CHAPTERS.forEach(function(c,ci){
+  if(storyChapter!=='all'&&storyChapter!==ci)return;
+  var rows=all.filter(function(m){return m.chap===ci
+   &&(!q||(m.name&&m.name.toLowerCase().indexOf(q)>=0))});
+  if(q&&!rows.length)return;
+  var cdone=0,ctotal=c.missions.length;
+  all.forEach(function(m){if(m.chap===ci&&storyDone.has(m.i))cdone++});
+  html+='<section class="chapCard"><h3>'+t.storyChapter.replace('{n}',ci+1)+' · '+esc(c.name)+'</h3>'
+   +'<div class="where">📍 '+esc(c.where[lang]||c.where.pt)+' · '+cdone+' / '+ctotal+' · '+pFmt(cdone,ctotal)+'%</div>'
+   +pBar(cdone,ctotal)
+   +'<p class="hint2">'+esc(c.hint[lang]||c.hint.pt)+'</p>';
+  rows.forEach(function(m){
+   var isDone=storyDone.has(m.i),isNext=next&&next.i===m.i,hidden=!m.name;
+   var shown=hidden?(storyRevealed.has(m.i)?STORY_HIDDEN[m.i]:null):m.name;
+   html+='<div class="mRow'+(isDone?' done':'')+(isNext?' current':'')+'">'
+    +'<span class="rNo">'+(isDone?'✓<br>':'')+(m.i+1)+'</span>'
+    +'<span class="mid"><span class="nm">'+(shown?esc(shown):t.storyHidden)+'</span>'
+    +(m.note?'<span class="ct" style="display:block"><span class="warn">'+esc(m.note[lang]||m.note.pt)+'</span></span>':'')
+    +(isNext?'<span class="ct" style="display:block;color:var(--pink);font-weight:900">'+t.storyNext+'</span>':'')
+    +'</span>'
+    +(hidden?'<button class="mReveal" data-storyreveal="'+m.i+'">'+(storyRevealed.has(m.i)?t.storyHide:t.storyReveal)+'</button>':'')
+    +'<button class="rCheck'+(isDone?' on':'')+'" data-storydone="'+m.i+'" aria-label="'+esc(isDone?RT().uncheckLabel:RT().checkLabel)+'">✓</button></div>'});
+  html+='</section>'});
+ html+='<section class="chapCard"><h3>'+t.storyOptT+'</h3><p class="hint2">'+t.storyOptSub+'</p>'
+  +STORY_OPTIONAL.map(function(o){return '<div class="mRow"><span class="rNo">⭐</span>'
+   +'<span class="mid"><span class="nm">'+esc(o[0])+'</span>'
+   +'<span class="ct" style="display:block">'+esc(o[1][lang]||o[1].pt)+'</span></span></div>'}).join('')
+  +'</section>'
+  +'<p class="cSrc">'+t.storySrc+'</p>';
+ var sc=$('storyView').scrollTop;
+ $('storyInner').innerHTML=html;$('storyView').scrollTop=sc;
+ refreshInstallLabels();
+ $('storyInner').querySelectorAll('[data-storychap]').forEach(function(b){
+  b.onclick=function(){storyChapter=b.dataset.storychap==='all'?'all':+b.dataset.storychap;renderStory()}});
+ var ss=$('storySearch');if(ss)ss.oninput=function(e){storyQuery=e.target.value;
+  var pos=ss.selectionStart;renderStory();
+  var nss=$('storySearch');if(nss){nss.focus();try{nss.setSelectionRange(pos,pos)}catch(err){}}};
+ $('storyInner').querySelectorAll('[data-storydone]').forEach(function(b){
+  b.onclick=function(){var i=+b.dataset.storydone;
+   if(storyDone.has(i))storyDone.delete(i);else storyDone.add(i);renderStory()}});
+ $('storyInner').querySelectorAll('[data-storyreveal]').forEach(function(b){
+  b.onclick=function(){var i=+b.dataset.storyreveal;
+   if(storyRevealed.has(i))storyRevealed.delete(i);else storyRevealed.add(i);renderStory()}})}
+/* ===== CARROS E ARMAS (onde achar) ===== */
+var garageType='all',garageDistrict='all',garageStar=false,garageOnlyNew=false,garageQuery='',garageCount=40;
+function garageFiltered(){
+ if(!D)return[];
+ var q=garageQuery.trim().toLowerCase();
+ return D.points.filter(function(p){
+  if(p.k!=='vehicle'&&p.k!=='weapon')return false;
+  if(garageType!=='all'&&p.k!==garageType)return false;
+  if(garageDistrict!=='all'&&p.d!==garageDistrict)return false;
+  if(garageStar&&!(p.k==='vehicle'&&p.t==='Standout vehicle'))return false;
+  if(garageOnlyNew&&found.has(p.id))return false;
+  if(q&&(p.n+' '+pName(p)+' '+p.d+' '+(p.a||'')+' '+(p.desc||'')).toLowerCase().indexOf(q)<0)return false;
+  return true}).sort(function(a,b){
+   if(a.k!==b.k)return a.k==='vehicle'?-1:1;
+   var sa=a.t==='Standout vehicle'?0:1,sb=b.t==='Standout vehicle'?0:1;
+   if(sa!==sb)return sa-sb;
+   return pName(a).localeCompare(pName(b))})}
+function renderGarage(){
+ if(!D)return;var t=NT(),gsc=$('garageView').scrollTop;
+ var cars=(kindPts.vehicle||[]).length,guns=(kindPts.weapon||[]).length;
+ var carsGot=0,gunsGot=0;
+ (kindPts.vehicle||[]).forEach(function(p){if(found.has(p.id))carsGot++});
+ (kindPts.weapon||[]).forEach(function(p){if(found.has(p.id))gunsGot++});
+ function chip(label,val,cur,attr){return '<button class="chip'+(cur===val?' on':'')+'" '+attr+'="'+val+'">'+label+'</button>'}
+ $('garageInner').innerHTML='<div class="credit"><small>Criado por</small><b>Bryan Rodrigues</b></div>'
+ +'<h2 class="ptitle2">'+t.garageTitle+'</h2><p class="psub">'+t.garageSub+'</p>'
+ +'<button class="installBtn" data-install>'+IT().btn+'</button>'
+ +'<div class="pStats" style="margin-top:14px">'
+ +'<div class="pStat"><b>🚗 '+pNum(carsGot)+' / '+pNum(cars)+'</b><span>'+t.gCars+'</span>'+pBar(carsGot,cars,'#f72585')+'</div>'
+ +'<div class="pStat"><b>🔫 '+pNum(gunsGot)+' / '+pNum(guns)+'</b><span>'+t.gGuns+'</span>'+pBar(gunsGot,guns,'#8d99ae')+'</div></div>'
+ +'<div class="cBar">'
+ +chip(t.gAll,'all',garageType,'data-gtype')+chip(t.gCars,'vehicle',garageType,'data-gtype')+chip(t.gGuns,'weapon',garageType,'data-gtype')
+ +'<button class="chip'+(garageStar?' on':'')+'" id="gStarBtn">'+t.gStar+'</button>'
+ +'<button class="chip'+(garageOnlyNew?' on':'')+'" id="gNewBtn">'+t.gOnlyNew+'</button>'
+ +'<select id="gDistrict"><option value="all">📍 '+T().all+'</option>'
+ +D.districts.map(function(d){return '<option'+(garageDistrict===d.name?' selected':'')+'>'+esc(d.name)+'</option>'}).join('')
+ +'</select></div>'
+ +'<input id="garageSearch" type="search" placeholder="'+esc(t.gSearch)+'" value="'+esc(garageQuery)+'">'
+ +'<p class="cCount" id="garageCount"></p><div id="garageList"></div>';
+ refreshInstallLabels();
+ $('garageInner').querySelectorAll('[data-gtype]').forEach(function(b){
+  b.onclick=function(){garageType=b.dataset.gtype;garageCount=40;renderGarage()}});
+ $('gStarBtn').onclick=function(){garageStar=!garageStar;garageCount=40;renderGarage()};
+ $('gNewBtn').onclick=function(){garageOnlyNew=!garageOnlyNew;garageCount=40;renderGarage()};
+ $('gDistrict').onchange=function(e){garageDistrict=e.target.value;garageCount=40;renderGarageList()};
+ var gs=$('garageSearch');gs.oninput=function(e){garageQuery=e.target.value;garageCount=40;renderGarageList()};
+ renderGarageList();$('garageView').scrollTop=gsc}
+function renderGarageList(){
+ if(!D||!$('garageList'))return;var t=NT();
+ var list=garageFiltered(),shown=list.slice(0,garageCount);
+ $('garageCount').textContent=t.gCount.replace('{n}',pNum(list.length));
+ if(!list.length){$('garageList').innerHTML='<div class="cEmpty">'+t.gEmpty+'</div>';return}
+ $('garageList').innerHTML='<div class="gGrid">'+shown.map(function(p){
+  var k=D.kmap[p.k],isDone=found.has(p.id);
+  var tag=p.k==='weapon'?t.gWeapon:(p.t==='Standout vehicle'?t.gStandout:t.gSpawn);
+  return '<article class="gCard'+(isDone?' done':'')+'"><div class="top">'
+   +'<span class="dot" style="background:'+k.colour+';width:42px;height:42px;font-size:21px">'+k.icon+'</span>'
+   +'<span style="flex:1;min-width:0"><span class="nm">'+esc(pName(p))+'</span>'
+   +'<span class="mt" style="display:block">'+tag+' · 📍 '+esc(p.d)+(p.a&&p.a!==p.d?' · '+esc(trText(p.a)):'')+'</span></span></div>'
+   +(p.desc?'<div class="ds">'+esc(pDesc(p))+'</div>':'')
+   +'<div class="acts"><button class="main" data-gmap="'+p.id+'">'+T().seeMap+'</button>'
+   +'<button data-gvideo="'+p.id+'">'+t.gVideo+'</button>'
+   +'<button data-gfound="'+p.id+'" class="'+(isDone?'doneBtn':'')+'">'+(isDone?'✓ ':'')+T().found+'</button></div></article>'}).join('')
+  +'</div>'
+  +(list.length>shown.length?'<button class="rMore" id="gMore">'+t.gMore+' ('+pNum(shown.length)+' / '+pNum(list.length)+')</button>':'');
+ $('garageList').querySelectorAll('[data-gmap]').forEach(function(b){
+  b.onclick=function(){var p=D.byId[b.dataset.gmap];if(p)goToPoint(p)}});
+ $('garageList').querySelectorAll('[data-gvideo]').forEach(function(b){
+  b.onclick=function(){var p=D.byId[b.dataset.gvideo];if(p){goToPoint(p);tab='video';openDetail(p)}}});
+ $('garageList').querySelectorAll('[data-gfound]').forEach(function(b){
+  b.onclick=function(){var p=D.byId[b.dataset.gfound];if(p)toggleFound(p)}});
+ var gm=$('gMore');if(gm)gm.onclick=function(){garageCount+=60;renderGarageList()}}
+/* ===== NOTÍCIAS (resumo datado, verificado em 14/12/2026) ===== */
+var NEWS=[
+ {tag:'patch',hot:1,date:{pt:'8 de dezembro de 2026',en:'December 8, 2026',es:'8 de diciembre de 2026'},
+  title:{pt:'Atualização 01.003.001 destrava 3 missões da história',en:'Update 01.003.001 unblocks 3 story missions',es:'La actualización 01.003.001 desbloquea 3 misiones de la historia'},
+  body:{pt:'A Rockstar acrescentou correções à Title Update 930.087.001: <b>Fully Catered</b> não aparece mais duplicada nem trava ao terminar, <b>Power Play</b> voltou a deixar fotografar os objetivos e virar o quadro branco, e em <b>The Cartel Heist</b> as bolsas de explosivos não somem mais da van. Mais 10 correções gerais (salvamento automático, modelos invisíveis, nível de procurado, ficar preso na Joey’s Mod Shop). Testes de jogadores mostram que o glitch de duplicar a bolsa de saque também acabou.',
+        en:'Rockstar added fixes to Title Update 930.087.001: <b>Fully Catered</b> no longer appears twice or crashes on completion, <b>Power Play</b> lets you photograph the objectives and flip the whiteboard again, and in <b>The Cartel Heist</b> the explosive bags no longer vanish from the van. Plus 10 general fixes (autosave, invisible models, wanted level, getting stuck in Joey’s Mod Shop). Player tests show the loot-bag duplication glitch is gone too.',
+        es:'Rockstar añadió correcciones a la Title Update 930.087.001: <b>Fully Catered</b> ya no aparece duplicada ni bloquea el juego al terminarla, <b>Power Play</b> vuelve a dejar fotografiar los objetivos y girar la pizarra, y en <b>The Cartel Heist</b> las bolsas de explosivos ya no desaparecen de la furgoneta. Más 10 correcciones generales (guardado automático, modelos invisibles, nivel de búsqueda, quedarse atrapado en Joey’s Mod Shop). Las pruebas de jugadores muestran que el glitch de duplicar la bolsa de saqueo también se acabó.'},
+  src:'https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s',srcName:'Rockstar Support'},
+ {tag:'award',date:{pt:'10 de dezembro de 2026',en:'December 10, 2026',es:'10 de diciembre de 2026'},
+  title:{pt:'GTA 6 domina o The Game Awards: Jogo do Ano e mais 7 prêmios',en:'GTA 6 dominates The Game Awards: Game of the Year plus 7 more',es:'GTA 6 domina The Game Awards: Juego del Año y 7 premios más'},
+  body:{pt:'No The Game Awards 2026, em Los Angeles, o GTA 6 venceu <b>8 das 9 indicações</b>: Jogo do Ano, Melhor Direção, Melhor Narrativa, Melhor Trilha Sonora e Música (Justice), Melhor Design de Áudio, Melhor Ação/Aventura, Players’ Voice e Melhor Atuação para <b>Manni L. Perez</b>, a Lucia.',
+        en:'At The Game Awards 2026 in Los Angeles, GTA 6 won <b>8 of its 9 nominations</b>: Game of the Year, Best Direction, Best Narrative, Best Score and Music (Justice), Best Audio Design, Best Action/Adventure, Players’ Voice and Best Performance for <b>Manni L. Perez</b>, who plays Lucia.',
+        es:'En The Game Awards 2026, en Los Ángeles, GTA 6 ganó <b>8 de sus 9 nominaciones</b>: Juego del Año, Mejor Dirección, Mejor Narrativa, Mejor Banda Sonora y Música (Justice), Mejor Diseño de Audio, Mejor Acción/Aventura, Players’ Voice y Mejor Actuación para <b>Manni L. Perez</b>, Lucia.'},
+  src:'https://askpal.ca/pt/news/',srcName:'AskPal (fontes: IGN, GamesIndustry.biz)'},
+ {tag:'music',date:{pt:'11 de dezembro de 2026',en:'December 11, 2026',es:'11 de diciembre de 2026'},
+  title:{pt:'Trilha original do Justice sai em streaming, CD e vinil',en:'Justice original score out on streaming, CD and vinyl',es:'La banda sonora original de Justice sale en streaming, CD y vinilo'},
+  body:{pt:'<b>Grand Theft Auto VI: Original Score</b>, do Justice, saiu com mais de 3 horas e 51 faixas no digital, além de CD duplo e vinil triplo limitado com 30 faixas. Em março de 2027 chega <b>Vice City Dreamin’</b>, o álbum da rádio CircoLoco.',
+        en:'<b>Grand Theft Auto VI: Original Score</b> by Justice is out with over 3 hours and 51 tracks digitally, plus a double CD and limited triple vinyl with 30 tracks. In March 2027 comes <b>Vice City Dreamin’</b>, the CircoLoco radio album.',
+        es:'<b>Grand Theft Auto VI: Original Score</b>, de Justice, salió con más de 3 horas y 51 temas en digital, además de CD doble y vinilo triple limitado con 30 temas. En marzo de 2027 llega <b>Vice City Dreamin’</b>, el álbum de la radio CircoLoco.'},
+  src:'https://askpal.ca/pt/news/',srcName:'AskPal (fontes: Rockstar Newswire)'},
+ {tag:'platform',date:{pt:'8 de dezembro de 2026',en:'December 8, 2026',es:'8 de diciembre de 2026'},
+  title:{pt:'GTA 6 chega às Smart TVs Samsung pelo Xbox Cloud Gaming',en:'GTA 6 arrives on Samsung Smart TVs via Xbox Cloud Gaming',es:'GTA 6 llega a las Smart TVs Samsung con Xbox Cloud Gaming'},
+  body:{pt:'Donos de <b>Samsung Smart TVs de 2021 em diante</b> já podem transmitir o jogo direto na TV, com um controle Bluetooth e sem console. Precisa ter a cópia digital no Xbox e acesso à nuvem por plano elegível. Versão de PC segue <b>sem anúncio oficial</b>.',
+        en:'Owners of <b>Samsung Smart TVs from 2021 onward</b> can now stream the game straight on the TV, with a Bluetooth controller and no console. You need the digital Xbox copy and cloud access through an eligible plan. A PC version is still <b>not officially announced</b>.',
+        es:'Los dueños de <b>Samsung Smart TVs de 2021 en adelante</b> ya pueden transmitir el juego directo en la TV, con un mando Bluetooth y sin consola. Necesitas la copia digital en Xbox y acceso a la nube con un plan elegible. La versión de PC sigue <b>sin anuncio oficial</b>.'},
+  src:'https://www.extraportale.com/pt/news/giochi/gta-6.html',srcName:'ExtraPortale'},
+ {tag:'rumor',date:{pt:'9 de dezembro de 2026',en:'December 9, 2026',es:'9 de diciembre de 2026'},
+  title:{pt:'GTA VI Online: fontes dizem verão de 2027, Rockstar não confirma',en:'GTA VI Online: sources say summer 2027, Rockstar has not confirmed',es:'GTA VI Online: las fuentes dicen verano de 2027, Rockstar no lo confirma'},
+  body:{pt:'Segundo o Kotaku, citando várias fontes, o modo online <b>não chega em dezembro de 2026</b> e mira o verão de 2027 no mais cedo, talvez em formato beta. Trate como <b>rumor</b>: a Rockstar ainda não anunciou data nenhuma pro online.',
+        en:'According to Kotaku, citing multiple sources, the online mode <b>is not coming in December 2026</b> and targets summer 2027 at the earliest, possibly as a beta. Treat it as a <b>rumor</b>: Rockstar has not announced any online date.',
+        es:'Según Kotaku, citando varias fuentes, el modo online <b>no llega en diciembre de 2026</b> y apunta al verano de 2027 como muy pronto, quizá en formato beta. Trátalo como <b>rumor</b>: Rockstar aún no ha anunciado ninguna fecha para el online.'},
+  src:'https://askpal.ca/pt/news/',srcName:'AskPal (fonte: Kotaku)'},
+ {tag:'sales',date:{pt:'10–11 de dezembro de 2026',en:'December 10–11, 2026',es:'10–11 de diciembre de 2026'},
+  title:{pt:'Analistas estimam 60 milhões de cópias em 21 dias',en:'Analysts estimate 60 million copies in 21 days',es:'Los analistas estiman 60 millones de copias en 21 días'},
+  body:{pt:'Estimativa da Alinea Analytics: <b>60 milhões de cópias</b> no PS5 e Xbox Series X|S em 21 dias — marca que o GTA V levou cerca de 869 dias pra alcançar. É <b>estimativa de analista</b>, não número oficial da Rockstar/Take-Two.',
+        en:'An Alinea Analytics estimate: <b>60 million copies</b> on PS5 and Xbox Series X|S in 21 days — a mark GTA V took about 869 days to reach. It is an <b>analyst estimate</b>, not an official Rockstar/Take-Two number.',
+        es:'Estimación de Alinea Analytics: <b>60 millones de copias</b> en PS5 y Xbox Series X|S en 21 días, una marca que GTA V tardó unos 869 días en alcanzar. Es una <b>estimación de analistas</b>, no un número oficial de Rockstar/Take-Two.'},
+  src:'https://askpal.ca/pt/news/',srcName:'AskPal (fontes: GamesIndustry.biz)'},
+ {tag:'patch',date:{pt:'30 de novembro de 2026',en:'November 30, 2026',es:'30 de noviembre de 2026'},
+  title:{pt:'Title Update 930.087.001: o maior patch até agora',en:'Title Update 930.087.001: the biggest patch so far',es:'Title Update 930.087.001: el parche más grande hasta ahora'},
+  body:{pt:'Mais de cem correções: <b>bloqueios de progresso em todos os capítulos</b>, missões que não ficavam disponíveis, clima e hora parados, telas pretas, travamentos e o registro errado dos Stunt Jumps. Se sua porcentagem do 100% parecia estranha antes, confere de novo depois de atualizar.',
+        en:'Over a hundred fixes: <b>progress blockers in every chapter</b>, missions that never became available, frozen weather and time, black screens, crashes and wrong Stunt Jump registration. If your 100% percentage looked off before, check it again after updating.',
+        es:'Más de cien correcciones: <b>bloqueos de progreso en todos los capítulos</b>, misiones que no se desbloqueaban, clima y hora detenidos, pantallas negras, cuelgues y el registro erróneo de los Stunt Jumps. Si tu porcentaje del 100% parecía raro antes, revísalo después de actualizar.'},
+  src:'https://gta6space.com/pt/guias/gta-6-atualizacoes-notas-patch',srcName:'GTA6Space (notas da Rockstar)'},
+ {tag:'patch',date:{pt:'23 de novembro de 2026',en:'November 23, 2026',es:'23 de noviembre de 2026'},
+  title:{pt:'Primeiras correções pós-lançamento',en:'First post-launch fixes',es:'Primeras correcciones tras el lanzamiento'},
+  body:{pt:'As atualizações de lançamento miraram travamentos, salvamento automático, ligações da história que não disparavam e nível de procurado impossível de perder. O jogo saiu em <b>19 de novembro de 2026</b> pra PS5 e Xbox Series X|S.',
+        en:'The launch updates targeted crashes, autosave, story calls that never triggered and a wanted level you could not lose. The game launched on <b>November 19, 2026</b> for PS5 and Xbox Series X|S.',
+        es:'Las actualizaciones de lanzamiento apuntaron a cuelgues, guardado automático, llamadas de la historia que no se activaban y un nivel de búsqueda imposible de perder. El juego salió el <b>19 de noviembre de 2026</b> para PS5 y Xbox Series X|S.'},
+  src:'https://gta6space.com/pt/guias/gta-6-atualizacoes-notas-patch',srcName:'GTA6Space (notas da Rockstar)'}];
+var newsTag='all';
+function renderNews(){
+ var t=NT(),tags=['patch','award','music','platform','rumor','sales'];
+ var list=NEWS.filter(function(n){return newsTag==='all'||n.tag===newsTag});
+ $('newsInner').innerHTML='<div class="credit"><small>Criado por</small><b>Bryan Rodrigues</b></div>'
+ +'<h2 class="ptitle2">'+t.newsTitle+'</h2><p class="psub">'+t.newsSub+'</p>'
+ +'<button class="installBtn" data-install>'+IT().btn+'</button>'
+ +'<div class="cBar"><button class="chip'+(newsTag==='all'?' on':'')+'" data-newstag="all">📰 '+t.newsAll+' · '+NEWS.length+'</button>'
+ +tags.map(function(tag){var n=NEWS.filter(function(x){return x.tag===tag}).length;
+   return n?'<button class="chip'+(newsTag===tag?' on':'')+'" data-newstag="'+tag+'">'+t.newsTags[tag]+' · '+n+'</button>':''}).join('')
+ +'</div>'
+ +list.map(function(n){
+   var cls=n.tag==='patch'?'gold':(n.tag==='rumor'?'cyan':'');
+   return '<article class="newsCard'+(n.hot?' hot':'')+'"><div class="newsMeta">'
+    +'<span class="newsTag '+cls+'">'+t.newsTags[n.tag]+'</span>'
+    +'<span class="newsDate">📅 '+esc(n.date[lang]||n.date.pt)+'</span></div>'
+    +'<h3>'+esc(n.title[lang]||n.title.pt)+'</h3>'
+    +'<p>'+(n.body[lang]||n.body.pt)+'</p>'
+    +'<div class="newsSrc">'+t.newsSrc+': <a href="'+n.src+'" target="_blank" rel="noopener">'+esc(n.srcName)+' ↗</a></div></article>'}).join('')
+ +'<p class="cSrc">'+(lang==='en'?'Fan map, not affiliated with Rockstar/Take-Two. News summary checked on Dec 14, 2026.'
+   :lang==='es'?'Mapa de fans, sin afiliación con Rockstar/Take-Two. Resumen de noticias comprobado el 14/12/2026.'
+   :'Mapa de fãs, sem afiliação com Rockstar/Take-Two. Resumo de notícias verificado em 14/12/2026.')+'</p>';
+ refreshInstallLabels();
+ $('newsInner').querySelectorAll('[data-newstag]').forEach(function(b){
+  b.onclick=function(){newsTag=b.dataset.newstag;renderNews()}})}
+/* ===== PERTO DE MIM NO MAPA ===== */
+var nearMode=false,nearCenter=null,nearFromName=null,nearRadius=8,nearOnlyNew=false,nearCount=30;
+var NEAR_RADII=[3,8,20];
+function setNearMode(on){
+ nearMode=on;
+ $('nearBtn').className=on?'on':'';
+ if(on){var t=NT();
+  $('pickTitle').textContent=t.nearTapTitle;
+  $('pickSub').textContent=t.nearTapSub;
+  $('pickCancel').textContent=t.nearCancel;
+  $('pickBanner').classList.add('show')}
+ else $('pickBanner').classList.remove('show')}
+$('nearBtn').onclick=function(){showView('map');setNearMode(!nearMode)};
+$('pickCancel').onclick=function(){setNearMode(false)};
+function setNearCenter(x,y,fromPoint){
+ nearCenter={x:x,y:y};
+ nearFromName=fromPoint?pName(fromPoint):null;
+ nearCount=30;
+ setNearMode(false);
+ if(fromPoint){$('detail').style.display='none';sel=null}
+ renderNearPanel();draw()}
+function nearList(){
+ if(!D||!nearCenter)return[];
+ var out=[];
+ D.points.forEach(function(p){
+  var dx=p.x-nearCenter.x,dy=p.y-nearCenter.y,d=Math.sqrt(dx*dx+dy*dy);
+  if(d<=nearRadius)out.push({p:p,d:d,dir:((Math.round(Math.atan2(dy,dx)*180/Math.PI/45)%8)+8)%8})});
+ out.sort(function(a,b){return a.d-b.d});
+ return out}
+function renderNearPanel(){
+ var el=$('nearPanel');if(!nearCenter){el.style.display='none';return}
+ var t=NT(),rt=RT(),all=nearList();
+ var left=all.filter(function(x){return !found.has(x.p.id)}).length;
+ var list=nearOnlyNew?all.filter(function(x){return !found.has(x.p.id)}):all;
+ var shown=list.slice(0,nearCount);
+ var kindCount={};
+ all.forEach(function(x){kindCount[x.p.k]=(kindCount[x.p.k]||0)+1});
+ var topKinds=Object.keys(kindCount).sort(function(a,b){return kindCount[b]-kindCount[a]}).slice(0,6);
+ el.innerHTML='<button class="x" id="nearX" aria-label="Fechar">✕</button>'
+ +'<h2>'+t.nearTitle+'</h2><div class="meta">'
+ +t.nearFrom.replace('{name}','<b>'+esc(nearFromName||t.nearFree)+'</b>')
+ +'<br>'+t.nearCount.replace('{n}',pNum(all.length)).replace('{left}',pNum(left))+'</div>'
+ +'<div class="nearChips">'
+ +NEAR_RADII.map(function(r,i){return '<button data-nearradius="'+r+'" class="'+(nearRadius===r?'on':'')+'">📏 '+t.nearRadius[i]+'</button>'}).join('')
+ +'<button id="nearNewBtn" class="'+(nearOnlyNew?'on':'')+'">'+t.nearOnlyNew+'</button>'
+ +'<button id="nearAgainBtn">📍 '+t.near+'</button>'
+ +'<button id="nearClearBtn">'+t.nearClear+'</button></div>'
+ +(topKinds.length?'<div class="nearKinds">'+topKinds.map(function(k){
+   var kd=D.kmap[k];return '<span>'+kd.icon+' '+esc(kindName(kd))+' · '+kindCount[k]+'</span>'}).join('')+'</div>':'')
+ +(list.length?'<p class="rShowing">'+t.nearShowing.replace('{n}',pNum(shown.length))+'</p>'
+   +shown.map(function(x){
+     var p=x.p,k=D.kmap[p.k],isDone=found.has(p.id);
+     var tier=x.d<0.8?0:x.d<2.5?1:x.d<6?2:x.d<15?3:x.d<40?4:5;
+     return '<button class="nRow'+(isDone?' done':'')+'" data-nearpoint="'+p.id+'">'
+      +'<span class="dot" style="background:'+(isDone?'#39d98a':k.colour)+'">'+(isDone?'✓':k.icon)+'</span>'
+      +'<span class="mid"><span class="nm">'+esc(pName(p))+'</span>'
+      +'<span class="ct" style="display:block">'+esc(kindName(k))+' · 📍 '+esc(p.d)+(p.a&&p.a!==p.d?' · '+esc(trText(p.a)):'')+'</span></span>'
+      +'<span class="dir">'+(x.d<0.05?'📍 '+(lang==='en'?'here':lang==='es'?'aquí':'aqui'):DIR_ARROWS[x.dir]+' '+rt.dirs[x.dir]+'<br>'+rt.tiers[tier])+'</span></button>'}).join('')
+   +(list.length>shown.length?'<button class="rMore" id="nearMoreBtn">'+t.nearMore+' ('+pNum(shown.length)+' / '+pNum(list.length)+')</button>':'')
+  :'<div class="cEmpty">'+t.nearEmpty+'</div>');
+ el.style.display='block';
+ $('nearX').onclick=function(){el.style.display='none'};
+ el.querySelectorAll('[data-nearradius]').forEach(function(b){
+  b.onclick=function(){nearRadius=+b.dataset.nearradius;nearCount=30;renderNearPanel();draw()}});
+ $('nearNewBtn').onclick=function(){nearOnlyNew=!nearOnlyNew;nearCount=30;renderNearPanel()};
+ $('nearAgainBtn').onclick=function(){setNearMode(true)};
+ $('nearClearBtn').onclick=function(){nearCenter=null;nearFromName=null;el.style.display='none';draw()};
+ var nm=$('nearMoreBtn');if(nm)nm.onclick=function(){nearCount+=40;renderNearPanel()};
+ el.querySelectorAll('[data-nearpoint]').forEach(function(b){
+  b.onclick=function(){var p=D.byId[b.dataset.nearpoint];if(!p)return;
+   active.add(p.k);buildFilters();tab='info';openDetail(p)}})}
 /* load data — visible loading + retry, never a blank screen */
 function loadData(){
  $('loadSpin').style.display='block';$('retryBtn').style.display='none';
