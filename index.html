@@ -1471,6 +1471,14 @@ function buildFilters(){if(!D)return;var f=$('filters');f.innerHTML='';
   var on=active.size===ks.length&&ks.every(function(k){return active.has(k)});
   hotChips.appendChild(hotChip(h,on,applyHotMap))});
  hotBox.appendChild(hotChips);f.appendChild(hotBox);
+ var allRow=document.createElement('div');allRow.className='hotChips';allRow.style.margin='2px 0 10px';
+ var allBtn=document.createElement('button');allBtn.className='hotChip'+(D.kinds.length&&active.size===D.kinds.length?' on':'');
+ allBtn.textContent='🗺️ '+T().all;
+ allBtn.onclick=function(){active=new Set(D.kinds.map(function(k){return k.key}));buildFilters();draw()};
+ var noneBtn=document.createElement('button');noneBtn.className='hotChip'+(active.size===0?' on':'');
+ noneBtn.textContent='🚫 '+(lang==='en'?'None':lang==='es'?'Ninguno':'Nenhum');
+ noneBtn.onclick=function(){active=new Set();buildFilters();draw()};
+ allRow.appendChild(allBtn);allRow.appendChild(noneBtn);f.appendChild(allRow);
  D.groups.forEach(function(g){
   var h=document.createElement('div');h.className='grp';h.textContent=T().groups[g]||g;f.appendChild(h);
   D.kinds.filter(function(k){return k.group===g}).forEach(function(k){
@@ -3120,7 +3128,7 @@ function loadData(){
   D=d;D.kmap={};D.byId={};
   d.kinds.forEach(function(k){D.kmap[k.key]=k;kindPts[k.key]=[]});
   d.points.forEach(function(p,i){p._i=i;D.byId[p.id]=p;if(kindPts[p.k])kindPts[p.k].push(p)});
-  active=new Set(d.kinds.map(function(k){return k.key}));
+  active=new Set();
   ensureBaseLod('low');ensureBaseLod('mid');
   applyLang();fitView();resize();
   primeBaseTiles(document.body.classList.contains('day'));
