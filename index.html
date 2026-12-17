@@ -77,6 +77,14 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor
 .safeCodeBox .scNote{margin-top:8px;font-size:12.5px;line-height:1.5;color:var(--mut)}
 .safeCodeBox.noCode{border-color:var(--line);text-align:left}
 .safeCodeBox.noCode .scNote{margin-top:4px}
+.refBox,.guideBox,.photoBox{margin-top:12px;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.refBox h3,.guideBox h3,.photoBox h3{margin:2px 0 6px;font-size:16px}
+.refBox p,.guideBox p{margin:0;font-size:14px;line-height:1.55}
+.factChips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.fchip{background:#0006;border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:4px 10px;font-weight:800;font-size:12.5px}
+.gSteps{margin:4px 0 10px;padding-left:20px}
+.gSteps li{margin:3px 0;font-size:14px;line-height:1.5}
+.photoBox img{width:100%;border-radius:10px;margin-top:6px;display:block}
 .howTo{margin-top:4px}
 .howTo h3{margin:10px 0 4px;font-size:16px}
 .howTo p{margin:0}
@@ -1936,6 +1944,17 @@ pt:{how:'🧭 Como fazer',
  codeUnknownNoDesc:'Os dados deste ponto não trazem o número do código nem uma explicação de como abrir.',
  codeInGame:'🔢 Código dentro do jogo',
  codeInGameTxt:'O número não está registrado aqui: ele está definido no jogo, por perto — num bilhete, num computador ou com uma pessoa, como diz a explicação abaixo.',
+ steps:'🧭 Passo a passo',look:'👀 O que olhar',ref:'📍 Ponto de referência',
+ near:'Perto de',realRef:'Na vida real',
+ security:'Segurança',take:'Valor estimado',depth:'Profundidade',robType:'Tipo',
+ photo:'📷 Foto do local real',
+ codeGuides:'Código publicado por guias da comunidade (GTADB e guias de cofres).',
+ codeRandom:'🔀 Código muda a cada jogo',
+ codeRandomTxt:'Cofres de lojas e bancos não têm código fixo: o número muda a cada assalto. Para descobrir o seu: ameace um funcionário e pergunte pelo código, procure um bilhete ou uma tela de computador na loja, ou use o Foco (L3+R3), que destaca quem pode saber. Uma bomba adesiva também abre o cofre, mas faz barulho.',
+ codeNotPub:'🔢 Senha ainda não publicada',
+ codeNotPubTxt:'Buscamos nos dados do mapa e nos guias da comunidade (GTADB e outros guias de cofres) e nenhuma fonte publica o número deste cofre ainda. Se a explicação abaixo indicar uma pista, ela está dentro do jogo, por perto deste ponto.',
+ codeClueTxt:'O número não está registrado aqui: a explicação abaixo diz onde a pista está neste local (bilhete, computador, pessoa...).',
+ dirs:{n:'ao norte',s:'ao sul',e:'a leste',w:'a oeste',ne:'a nordeste',nw:'a noroeste',se:'ao sudeste',sw:'ao sudoeste'},
  isolated:'🎯 Só este ponto no mapa, bem ampliado. Arraste a barrinha para baixo (ou toque em ▼) para minimizar e ver o mapa; feche para ver todos.',
  close:'Fechar detalhes',min:'Minimizar informações',expand:'Expandir informações'},
 en:{how:'🧭 How to do it',
@@ -1953,6 +1972,17 @@ en:{how:'🧭 How to do it',
  codeUnknownNoDesc:'The data for this point includes neither the code number nor an explanation of how to open it.',
  codeInGame:'🔢 Code inside the game',
  codeInGameTxt:'The number is not recorded here: it is set in the game, nearby — on a note, a computer or a person, as the explanation below says.',
+ steps:'🧭 Step by step',look:'👀 What to look for',ref:'📍 Reference point',
+ near:'Near',realRef:'In real life',
+ security:'Security',take:'Take value',depth:'Depth',robType:'Type',
+ photo:'📷 Photo of the real place',
+ codeGuides:'Code published by community guides (GTADB and safe-code guides).',
+ codeRandom:'🔀 Code changes every game',
+ codeRandomTxt:'Store and bank safes have no fixed code: the number changes with every robbery. To learn yours: threaten a staff member and ask for the code, look for a note or a computer screen in the store, or use Focus (L3+R3), which highlights who may know it. A sticky bomb also opens the safe, but it is loud.',
+ codeNotPub:'🔢 Code not published yet',
+ codeNotPubTxt:'We searched the map data and the community guides (GTADB and other safe-code guides) and no source publishes this safe number yet. If the explanation below points to a clue, it is inside the game, near this point.',
+ codeClueTxt:'The number is not recorded here: the explanation below says where the clue is at this location (note, computer, person...).',
+ dirs:{n:'to the north',s:'to the south',e:'to the east',w:'to the west',ne:'to the north-east',nw:'to the north-west',se:'to the south-east',sw:'to the south-west'},
  isolated:'🎯 Only this point on the map, zoomed right in. Drag the bar down (or tap ▼) to minimize and see the map; close to see them all.',
  close:'Close details',min:'Minimize details',expand:'Expand details'},
 es:{how:'🧭 Cómo hacerlo',
@@ -1970,9 +2000,220 @@ es:{how:'🧭 Cómo hacerlo',
  codeUnknownNoDesc:'Los datos de este punto no traen el número del código ni una explicación de cómo abrirla.',
  codeInGame:'🔢 Código dentro del juego',
  codeInGameTxt:'El número no está registrado aquí: está definido en el juego, cerca — en una nota, una computadora o con una persona, como dice la explicación de abajo.',
+ steps:'🧭 Paso a paso',look:'👀 Qué buscar',ref:'📍 Punto de referencia',
+ near:'Cerca de',realRef:'En la vida real',
+ security:'Seguridad',take:'Valor estimado',depth:'Profundidad',robType:'Tipo',
+ photo:'📷 Foto del lugar real',
+ codeGuides:'Código publicado por guías de la comunidad (GTADB y guías de cajas fuertes).',
+ codeRandom:'🔀 El código cambia en cada partida',
+ codeRandomTxt:'Las cajas de tiendas y bancos no tienen código fijo: el número cambia en cada asalto. Para descubrir el tuyo: amenaza a un empleado y pregúntale el código, busca una nota o una pantalla de computadora en la tienda, o usa el Foco (L3+R3), que destaca quién puede saberlo. Una bomba adhesiva también abre la caja, pero hace ruido.',
+ codeNotPub:'🔢 Código aún no publicado',
+ codeNotPubTxt:'Buscamos en los datos del mapa y en las guías de la comunidad (GTADB y otras guías de cajas fuertes) y ninguna fuente publica todavía el número de esta caja. Si la explicación de abajo señala una pista, está dentro del juego, cerca de este punto.',
+ codeClueTxt:'El número no está registrado aquí: la explicación de abajo dice dónde está la pista en este lugar (nota, computadora, persona...).',
+ dirs:{n:'al norte',s:'al sur',e:'al este',w:'al oeste',ne:'al noreste',nw:'al noroeste',se:'al sureste',sw:'al suroeste'},
  isolated:'🎯 Solo este punto en el mapa, bien ampliado. Arrastra la barra hacia abajo (o toca ▼) para minimizar y ver el mapa; cierra para verlos todos.',
  close:'Cerrar detalles',min:'Minimizar información',expand:'Expandir información'}};
 function DT(){return DETAIL_I18N[lang]||DETAIL_I18N.pt}
+/* ===== ENRIQUECIMENTO FASE 1 (Mais procurados) =====
+   Passo a passo e "o que olhar" por TIPO de ponto, escritos a partir de
+   fatos publicados por guias da comunidade (GTADB, PowerPyx, IGN,
+   GamesRadar, vicecity.fyi, leonidainsights) em dez/2026. Nada aqui e
+   especifico de um ponto individual: o que e do ponto vem da descricao
+   real dele (Como fazer), dos fatos extraidos dela (seguranca, valor,
+   profundidade) e do marco real mais proximo nos dados do mapa. */
+var PHASE1={safe:1,store:1,bank:1,smash:1,gang:1,towatm:1,fence:1,kittylab:1,payday:1,loot:1,card:1,scoop:1,meteorite:1,package:1,magazine:1,waink:1,flamingo:1,streetart:1,doubloon:1,treasure:1,watch:1,clothing:1,underwater:1,bottle:1,bookswap:1,mural:1,kenton:1,playlist:1,vehicle:1,weapon:1,easteregg:1};
+var SAFE_EXTRA={
+ 'safe-102':{codes:['955214'],src:'GTADB + guias (6 fontes)',vary:false},
+ 'safe-111':{codes:['6815'],src:'GTADB + guias da missao Yasmani',vary:false},
+ 'safe-047':{codes:['9946'],src:'GTADB',vary:true},
+ 'safe-062':{codes:['3260','6028'],src:'GTADB',vary:true}};
+var GUIDE={
+safe:{steps:{pt:['Vá até o prédio indicado na referência e ache o cômodo do cofre (a descrição diz onde ele fica: escritório, fundos, quarto...).','Se houver código nesta página, digite-o no teclado do cofre, com os zeros à esquerda.','Se não houver código aqui, a pista está por perto no jogo: bilhete adesivo, papel, laptop, mapa na parede ou uma pessoa do local.','Cofre dentro de loja assaltada tem código aleatório: ameace o funcionário ou ache o bilhete dentro da loja.'],
+en:['Go to the building in the reference and find the room with the safe (the description says where: office, back room, bedroom...).','If there is a code on this page, type it on the safe keypad, leading zeroes included.','If there is no code here, the clue is nearby in the game: a sticky note, paper, laptop, wall map or a person on site.','A safe inside a robbed store has a random code: threaten the staff or find the note inside the store.'],
+es:['Ve al edificio de la referencia y busca la habitación de la caja fuerte (la descripción dice dónde: oficina, trastienda, dormitorio...).','Si hay un código en esta página, escríbelo en el teclado de la caja, con los ceros a la izquierda.','Si no hay código aquí, la pista está cerca en el juego: nota adhesiva, papel, laptop, mapa en la pared o una persona del lugar.','La caja de una tienda asaltada tiene código aleatorio: amenaza al empleado o busca la nota dentro de la tienda.']},
+look:{pt:'Perto do cofre, procure bilhete adesivo, papel, laptop ou mapa na parede — é lá que o jogo guarda a pista do código.',en:'Near the safe, look for a sticky note, paper, laptop or wall map — that is where the game keeps the code clue.',es:'Cerca de la caja, busca una nota adhesiva, un papel, un laptop o un mapa en la pared: ahí guarda el juego la pista del código.'}},
+store:{steps:{pt:['Coloque a máscara antes de entrar e deixe o carro de fuga junto à saída.','Mire no atendente e use Ameaçar: ele entrega o dinheiro do caixa. Pegue todas as pilhas de dinheiro.','Se houver cofre nos fundos, o código está na loja ou com um funcionário — use o Foco (L3+R3) para destacar quem pode saber.','Desligue o painel de alarme e destrua as imagens das câmeras antes de sair.'],
+en:['Put the mask on before going in and park the getaway car by the exit.','Aim at the clerk and use Threaten: he hands over the register cash. Pick up every cash stack.','If there is a back-room safe, the code is in the store or with a staff member — use Focus (L3+R3) to highlight who may know it.','Turn off the alarm panel and destroy the camera footage before leaving.'],
+es:['Ponte la máscara antes de entrar y deja el auto de fuga junto a la salida.','Apunta al dependiente y usa Amenazar: entrega el dinero de la caja. Recoge todos los fajos.','Si hay caja fuerte en la trastienda, el código está en la tienda o lo sabe un empleado: usa el Foco (L3+R3) para destacar quién puede saberlo.','Apaga el panel de alarma y destruye las grabaciones de las cámaras antes de salir.']},
+look:{pt:'Atendente, painel de alarme, câmeras e o cofre dos fundos.',en:'The clerk, the alarm panel, cameras and the back-room safe.',es:'El dependiente, el panel de alarma, las cámaras y la caja de la trastienda.'}},
+bank:{steps:{pt:['Pré-requisito para notas marcadas: o bloqueador de tinta (Dye Pack Jammer), que vem da missão Credit Check, no Capítulo 3.','Entre de máscara e renda os seguranças primeiro, antes que eles saquem a arma.','Atrás do balcão, esvazie as gavetas de notas marcadas para a sua bolsa.','Cofre: o código pode estar no local ou com um funcionário (Foco L3+R3 mostra quem pode saber). O cofre-forte (vault) não abre com código: só durante a entrega do carro-forte.'],
+en:['Prerequisite for marked bills: the Dye Pack Jammer, from the Credit Check mission in Chapter 3.','Go in masked and make the guards stand down first, before they draw.','Behind the counter, empty the marked-bill drawers into your stash bag.','Safe: the code may be on site or with a staff member (Focus L3+R3 shows who may know). The vault does not open with a code: only during an armoured van delivery.'],
+es:['Requisito para billetes marcados: el bloqueador de tinta (Dye Pack Jammer), de la misión Credit Check, en el Capítulo 3.','Entra con máscara y haz que los guardias se rindan primero, antes de que desenfunden.','Detrás del mostrador, vacía los cajones de billetes marcados en tu bolsa.','Caja fuerte: el código puede estar en el lugar o tenerlo un empleado (el Foco L3+R3 muestra quién puede saberlo). La bóveda no se abre con código: solo durante la entrega del furgón blindado.']},
+look:{pt:'Seguranças, gavetas de notas marcadas atrás do balcão, porta de funcionários e o cofre.',en:'Guards, marked-bill drawers behind the counter, the staff door and the safe.',es:'Guardias, cajones de billetes marcados tras el mostrador, la puerta de personal y la caja fuerte.'}},
+smash:{steps:{pt:['Ameace a equipe para ninguém apertar o alarme.','Desligue o sistema de segurança na sala dos fundos.','Quebre as vitrines e pegue tudo; abra também o cofre dos fundos — só as vitrines não contam como assalto completo.','Venda o saque a um receptador (fence).'],
+en:['Threaten the staff so nobody hits the alarm.','Turn off the security system in the back room.','Smash the cases and take everything; crack the back-room safe too — the cases alone do not count as a full robbery.','Sell the loot to a fence.'],
+es:['Amenaza al personal para que nadie active la alarma.','Apaga el sistema de seguridad en la trastienda.','Rompe las vitrinas y llévate todo; abre también la caja de la trastienda: las vitrinas solas no cuentan como asalto completo.','Vende el botín a un perista (fence).']},
+look:{pt:'Vitrines, sala dos fundos com o painel de segurança e o cofre.',en:'Display cases, the back room with the security panel and the safe.',es:'Vitrinas, la trastienda con el panel de seguridad y la caja fuerte.'}},
+gang:{steps:{pt:['É uma operação ilegal de gangue: espere guardas armados e vá preparado.','Ache o cofre do acampamento; o código costuma estar num bilhete, mapa ou cartaz por perto (ou nesta página, quando já foi publicado).','Saqueie rápido e saia antes que cheguem reforços.'],
+en:['This is an illegal gang operation: expect armed guards and go in prepared.','Find the camp safe; the code is usually on a note, map or poster nearby (or on this page, when already published).','Loot fast and get out before reinforcements arrive.'],
+es:['Es una operación ilegal de una banda: espera guardias armados y ve preparado.','Busca la caja fuerte del campamento; el código suele estar en una nota, mapa o cartel cercano (o en esta página, cuando ya se publicó).','Saquea rápido y sal antes de que lleguen refuerzos.']},
+look:{pt:'Guardas, o cofre do acampamento e bilhetes/mapas com o código.',en:'Guards, the camp safe and notes/maps with the code.',es:'Guardias, la caja del campamento y notas/mapas con el código.'}},
+towatm:{steps:{pt:['Você precisa de caminhonete ou reboque com guincho (na oficina: Carroceria > Reboque > Guincho) ou de um caminhão-reboque.','Dê ré devagar até o gancho prender no caixa eletrônico e acelere para arrancá-lo da parede — o alarme dispara.','Arraste o caixa até ele quebrar ou abra com uma bomba adesiva, longe do seu veículo.','Atire nos cassetes de dinheiro que caírem e pegue as notas marcadas.'],
+en:['You need a pickup or tow truck with a winch (mod shop: Bodywork > Towing > Winch) or a tow truck.','Reverse slowly until the hook catches the ATM, then floor it to rip it off the wall — the alarm goes off.','Drag the ATM until it breaks or crack it with a sticky bomb, away from your vehicle.','Shoot the cash cassettes that fall out and pick up the marked bills.'],
+es:['Necesitas una camioneta o remolque con cabrestante (en el taller: Carrocería > Remolque > Cabrestante) o un camión grúa.','Da marcha atrás despacio hasta que el gancho agarre el cajero y acelera para arrancarlo de la pared: salta la alarma.','Arrastra el cajero hasta que se rompa o ábrelo con una bomba adhesiva, lejos de tu vehículo.','Dispara a los casetes de dinero que caigan y recoge los billetes marcados.']},
+look:{pt:'Só caixas externos, presos na parede, podem ser arrancados. Caixas dentro de lojas e bancos não. Sem o bloqueador de tinta (Capítulo 3), as notas marcadas estragam: venda-as a um receptador como o Yasmani.',en:'Only outdoor, wall-mounted ATMs can be ripped out. Indoor ones cannot. Without the Dye Pack Jammer (Chapter 3) the marked bills are ruined: sell them to a fence like Yasmani.',es:'Solo los cajeros exteriores, fijados a la pared, se pueden arrancar. Los de dentro no. Sin el bloqueador de tinta (Capítulo 3), los billetes marcados se arruinan: véndelos a un perista como Yasmani.'}},
+fence:{steps:{pt:['É um receptador: venda aqui itens roubados, joias e notas marcadas.','Notas marcadas de bancos e caixas eletrônicos valem mais em receptadores específicos — o Yasmani, em Little Cuba, paga melhor a partir do Capítulo 3.'],
+en:['This is a fence: sell stolen goods, jewelry and marked bills here.','Marked bills from banks and ATMs pay better at specific fences — Yasmani in Little Cuba pays best from Chapter 3 on.'],
+es:['Es un perista: vende aquí objetos robados, joyas y billetes marcados.','Los billetes marcados de bancos y cajeros valen más en peristas específicos: Yasmani, en Little Cuba, paga mejor desde el Capítulo 3.']},
+look:{pt:'O balcão do receptador e a opção de vender itens e notas marcadas.',en:'The fence counter and the option to sell goods and marked bills.',es:'El mostrador del perista y la opción de vender objetos y billetes marcados.'}},
+kittylab:{steps:{pt:['É um laboratório/operação ilegal: espere gente armada.','Procure o cofre e o saque do local; senhas de portas e cofres costumam estar em bilhetes ou outdoors por perto.','Saqueie e saia rápido.'],
+en:['This is an illegal lab/operation: expect armed people.','Look for the safe and the loot on site; door and safe codes are usually on notes or billboards nearby.','Loot and leave fast.'],
+es:['Es un laboratorio/operación ilegal: espera gente armada.','Busca la caja fuerte y el botín del lugar; las claves de puertas y cajas suelen estar en notas o carteles cercanos.','Saquea y sal rápido.']},
+look:{pt:'O cofre, bilhetes com códigos e o saque do laboratório.',en:'The safe, notes with codes and the lab loot.',es:'La caja fuerte, notas con códigos y el botín del laboratorio.'}},
+payday:{steps:{pt:['Lojas de empréstimo pagam em notas marcadas: o assalto rende de verdade com o bloqueador de tinta (Dye Pack Jammer), da missão Credit Check (Capítulo 3).','Entre de máscara, ameace a equipe e esvazie caixa e cofre.','Segurança e valor estimado deste alvo estão na descrição acima.'],
+en:['Payday loan stores pay in marked bills: the job really pays with the Dye Pack Jammer, from the Credit Check mission (Chapter 3).','Go in masked, threaten the staff and empty the register and the safe.','This target security and take value are in the description above.'],
+es:['Las casas de préstamo pagan en billetes marcados: el asalto rinde de verdad con el bloqueador de tinta (Dye Pack Jammer), de la misión Credit Check (Capítulo 3).','Entra con máscara, amenaza al personal y vacía la caja y la caja fuerte.','La seguridad y el valor estimado de este objetivo están en la descripción de arriba.']},
+look:{pt:'Atendente, caixa, cofre e o painel de alarme.',en:'The clerk, the register, the safe and the alarm panel.',es:'El dependiente, la caja, la caja fuerte y el panel de alarma.'}},
+loot:{steps:{pt:['Ache a caixa de saque amarela no local da descrição (becos, telhados, obras e interiores).','Abra a caixa para pegar dinheiro e itens.'],
+en:['Find the yellow loot box where the description says (alleys, rooftops, worksites and interiors).','Open the box to take cash and items.'],
+es:['Busca la caja de botín amarilla donde dice la descripción (callejones, tejados, obras e interiores).','Abre la caja para recoger dinero y objetos.']},
+look:{pt:'Uma caixa amarela chamativa — difícil de confundir com o cenário.',en:'A bright yellow box — hard to mistake for scenery.',es:'Una caja amarilla llamativa: difícil de confundir con el escenario.'}},
+card:{steps:{pt:['As cartas ficam em superfícies pequenas: mesas, balcões, prateleiras, varandas, caixas de ferramentas e cabines telefônicas amarelas.','Pegue a carta para a sua coleção: são 18 conjuntos, e 15 conjuntos completos contam para os 100%.','Cartas repetidas podem ser vendidas em lojas de penhores.'],
+en:['Cards sit on small surfaces: desks, counters, shelves, porches, toolboxes and yellow phone boxes.','Pick the card up for your collection: there are 18 sets, and 15 complete sets count toward 100%.','Spare cards can be sold at pawn shops.'],
+es:['Las cartas están en superficies pequeñas: escritorios, mostradores, estanterías, porches, cajas de herramientas y cabinas telefónicas amarillas.','Recoge la carta para tu colección: hay 18 conjuntos, y 15 conjuntos completos cuentan para el 100%.','Las cartas repetidas se pueden vender en casas de empeño.']},
+look:{pt:'Uma carta de colecionador sobre a superfície indicada na descrição.',en:'A trading card on the surface named in the description.',es:'Una carta coleccionable sobre la superficie indicada en la descripción.'}},
+scoop:{steps:{pt:['Ache o contêiner SCOOP no local indicado.','Abra o contêiner para pegar dinheiro e itens.'],
+en:['Find the SCOOP container at the marked spot.','Open the container to take cash and items.'],
+es:['Busca el contenedor SCOOP en el lugar indicado.','Abre el contenedor para recoger dinero y objetos.']},
+look:{pt:'O contêiner/caixa SCOOP, geralmente em áreas de carga, becos e pátios.',en:'The SCOOP container/crate, usually in loading areas, alleys and yards.',es:'El contenedor/caja SCOOP, normalmente en zonas de carga, callejones y patios.'}},
+meteorite:{steps:{pt:['Procure a pedra brilhante no ponto exato da descrição — muitos ficam no fundo do mar (barco e equipamento de mergulho ajudam).','À noite o brilho vermelho/roxo aparece melhor.','Venda por cerca de $50 ao Kenton ou numa loja de penhores. Meteoritos não contam para os 100%.'],
+en:['Look for the glowing rock at the exact spot in the description — many lie on the sea floor (a boat and scuba gear help).','At night the red/purple glow shows best.','Sell it for about $50 to Kenton or at a pawn shop. Meteorites do not count toward 100%.'],
+es:['Busca la piedra brillante en el punto exacto de la descripción: muchas están en el fondo del mar (un barco y equipo de buceo ayudan).','De noche el brillo rojo/morado se ve mejor.','Véndela por unos $50 a Kenton o en una casa de empeño. Los meteoritos no cuentan para el 100%.']},
+look:{pt:'Um fragmento de rocha que brilha no escuro.',en:'A rock fragment that glows in the dark.',es:'Un fragmento de roca que brilla en la oscuridad.'}},
+package:{steps:{pt:['Vá ao ponto exato e procure o pacote escondido onde a descrição indica (telhado, beco, interior, debaixo de algo).','Pegue o pacote para coletar.'],
+en:['Go to the exact point and look for the hidden package where the description says (rooftop, alley, interior, under something).','Pick the package up to collect it.'],
+es:['Ve al punto exacto y busca el paquete escondido donde dice la descripción (tejado, callejón, interior, debajo de algo).','Recoge el paquete para coleccionarlo.']},
+look:{pt:'Um pacote/caixa pequeno escondido no ponto.',en:'A small hidden package/box at the point.',es:'Un paquete/caja pequeño escondido en el punto.'}},
+magazine:{steps:{pt:['Procure a revista, livro ou quadrinho na superfície indicada na descrição.','Pegue para colecionar.'],
+en:['Look for the magazine, book or comic on the surface named in the description.','Pick it up to collect it.'],
+es:['Busca la revista, libro o cómic en la superficie indicada en la descripción.','Recógelo para coleccionarlo.']},
+look:{pt:'A publicação sobre a mesa, balcão ou prateleira indicada.',en:'The publication on the desk, counter or shelf named.',es:'La publicación sobre la mesa, mostrador o estantería indicada.'}},
+waink:{steps:{pt:['Fique em frente ao local/objeto marcado.','Abra o app WAiNK no celular (segure ↑ no D-pad) e escaneie o objeto com a estrela do WAiNK.','São necessários 100 escaneamentos para os 100% e para o troféu.'],
+en:['Stand in front of the marked place/object.','Open the WAiNK app on your phone (hold D-Pad Up) and scan the object with the WAiNK starburst.','100 scans are needed for 100% and for the trophy.'],
+es:['Ponte frente al lugar/objeto marcado.','Abre la app WAiNK en el celular (mantén ↑ en el D-pad) y escanea el objeto con la estrella de WAiNK.','Se necesitan 100 escaneos para el 100% y para el trofeo.']},
+look:{pt:'O marco, escultura ou curiosidade indicada — o jogo avisa com vibração e som quando há um escaneamento por perto.',en:'The landmark, sculpture or curiosity named — the game buzzes and sounds when a scan is near.',es:'El monumento, escultura o curiosidad indicada: el juego vibra y suena cuando hay un escaneo cerca.'}},
+flamingo:{steps:{pt:['Confira o bico: só conta o flamingo de bico preto e branco. O de bico preto e amarelo é decorativo e não quebra.','Atire no corpo do flamingo para quebrá-lo e pegue o pacote que cai.','Destruir 50 libera o truque do Flamingo Inflável; 100 de 125 contam para os 100%.'],
+en:['Check the beak: only the black-and-white beaked flamingo counts. The black-and-yellow beaked one is decoration and will not break.','Shoot the flamingo body to break it and pick up the package that drops.','Destroying 50 unlocks the Inflatable Flamingo cheat; 100 of 125 count toward 100%.'],
+es:['Revisa el pico: solo cuenta el flamenco de pico blanco y negro. El de pico negro y amarillo es decorativo y no se rompe.','Dispara al cuerpo del flamenco para romperlo y recoge el paquete que cae.','Destruir 50 desbloquea el truco del Flamenco Inflable; 100 de 125 cuentan para el 100%.']},
+look:{pt:'Um flamingo rosa de jardim com o bico preto e branco.',en:'A pink lawn flamingo with a black-and-white beak.',es:'Un flamenco rosa de jardín con el pico blanco y negro.'}},
+streetart:{steps:{pt:['Ache a montagem de lixo (colchões, pneus, geladeiras, cadeiras, TVs...) no ponto indicado.','Escaneie com o app WAiNK do celular.','A arte AHOL tem lista própria e não conta para os 100 escaneamentos do WAiNK.'],
+en:['Find the trash arrangement (mattresses, tires, fridges, chairs, TVs...) at the marked point.','Scan it with the WAiNK phone app.','AHOL art has its own list and does not count toward the 100 WAiNK scans.'],
+es:['Busca la composición de basura (colchones, neumáticos, neveras, sillas, televisores...) en el punto indicado.','Escanéala con la app WAiNK del celular.','El arte AHOL tiene su propia lista y no cuenta para los 100 escaneos de WAiNK.']},
+look:{pt:'A composição de objetos descartados indicada na descrição.',en:'The arrangement of dumped objects named in the description.',es:'La composición de objetos tirados indicada en la descripción.'}},
+doubloon:{steps:{pt:['Mergulhe no ponto exato (equipamento de mergulho vem da missão Island Dreams, no Capítulo 1).','Pegue o dobrão de ouro no fundo do mar.','Venda ao Kenton por cerca de $200 (loja de penhores paga menos). Dobrões não contam para os 100%.'],
+en:['Dive at the exact point (scuba gear comes from the Island Dreams mission in Chapter 1).','Pick up the gold doubloon on the sea floor.','Sell it to Kenton for about $200 (a pawn shop pays less). Doubloons do not count toward 100%.'],
+es:['Bucea en el punto exacto (el equipo de buceo viene de la misión Island Dreams, en el Capítulo 1).','Recoge el doblón de oro en el fondo del mar.','Véndelo a Kenton por unos $200 (la casa de empeño paga menos). Los doblones no cuentan para el 100%.']},
+look:{pt:'Uma moeda de ouro brilhando no fundo do mar, muitas vezes perto de naufrágios.',en:'A gold coin glinting on the sea floor, often near wrecks.',es:'Una moneda de oro brillando en el fondo del mar, a menudo cerca de pecios.'}},
+treasure:{steps:{pt:['Estes itens fazem parte dos conjuntos de tesouros do Kenton: use o detector de metais na área indicada.','Pegue o item e venda ao Kenton, em Key Lento — conjunto completo paga mais.','Completar 5 conjuntos conta para os 100%.'],
+en:['These items belong to Kenton treasure sets: use the metal detector in the marked area.','Pick the item up and sell it to Kenton in Key Lento — a full set pays more.','Completing 5 sets counts toward 100%.'],
+es:['Estos objetos pertenecen a los conjuntos de tesoros de Kenton: usa el detector de metales en la zona indicada.','Recoge el objeto y véndelo a Kenton, en Key Lento: el conjunto completo paga más.','Completar 5 conjuntos cuenta para el 100%.']},
+look:{pt:'O ponto de escavação/mergulho indicado na descrição; o detector apita mais forte perto do item.',en:'The dig/dive spot named in the description; the detector beeps stronger near the item.',es:'El punto de excavación/buceo indicado en la descripción; el detector pita más fuerte cerca del objeto.'}},
+watch:{steps:{pt:['Pegue o relógio de luxo no local exato da descrição.','Coletar 10 relógios libera o truque de avançar o tempo; 20 libera o de congelar a hora do dia.'],
+en:['Pick up the luxury watch at the exact spot in the description.','Collecting 10 watches unlocks the move-time-forward cheat; 20 unlocks the pause-time-of-day cheat.'],
+es:['Recoge el reloj de lujo en el punto exacto de la descripción.','Coleccionar 10 relojes desbloquea el truco de adelantar el tiempo; 20, el de congelar la hora del día.']},
+look:{pt:'Um relógio de luxo sobre a superfície indicada.',en:'A luxury watch on the surface named.',es:'Un reloj de lujo sobre la superficie indicada.'}},
+clothing:{steps:{pt:['Pegue a peça de roupa no local indicado na descrição.'],
+en:['Pick up the clothing item where the description says.'],
+es:['Recoge la prenda de ropa donde dice la descripción.']},
+look:{pt:'A peça de roupa no ponto indicado.',en:'The clothing item at the marked spot.',es:'La prenda de ropa en el punto indicado.'}},
+underwater:{steps:{pt:['Você precisa do equipamento de mergulho, liberado na missão Island Dreams (Capítulo 1).','Mergulhe no ponto exato e chegue ao local da descoberta (naufrágio, laboratório, escultura, carcaça...).','Todas as 33 descobertas submarinas contam para os 100%.'],
+en:['You need scuba gear, unlocked in the Island Dreams mission (Chapter 1).','Dive at the exact point and reach the discovery site (wreck, lab, sculpture, carcass...).','All 33 underwater discoveries count toward 100%.'],
+es:['Necesitas el equipo de buceo, desbloqueado en la misión Island Dreams (Capítulo 1).','Bucea en el punto exacto y llega al sitio del descubrimiento (pecio, laboratorio, escultura, carcasa...).','Los 33 descubrimientos submarinos cuentan para el 100%.']},
+look:{pt:'O naufrágio, estrutura ou criatura indicada na descrição, no fundo do mar.',en:'The wreck, structure or creature named in the description, on the sea floor.',es:'El pecio, estructura o criatura indicada en la descripción, en el fondo del mar.'}},
+bottle:{steps:{pt:['Procure a garrafa com mensagem na areia ou na água rasa do ponto indicado.','Pegue a garrafa para coletar.'],
+en:['Look for the message bottle on the sand or in the shallows at the marked point.','Pick the bottle up to collect it.'],
+es:['Busca la botella con mensaje en la arena o en el agua poco profunda del punto indicado.','Recoge la botella para coleccionarla.']},
+look:{pt:'Uma garrafa de vidro com um papel dentro.',en:'A glass bottle with a paper inside.',es:'Una botella de vidrio con un papel dentro.'}},
+bookswap:{steps:{pt:['Vá à prateleira/caixa de troca de livros indicada.','Pegue ou troque o livro para coletar.'],
+en:['Go to the book swap shelf/box named.','Take or swap the book to collect it.'],
+es:['Ve a la estantería/caja de intercambio de libros indicada.','Recoge o intercambia el libro para coleccionarlo.']},
+look:{pt:'A prateleira ou caixa de livros do ponto.',en:'The book shelf or box at the point.',es:'La estantería o caja de libros del punto.'}},
+mural:{steps:{pt:['Fique em frente ao mural 1010 indicado.','Fotografe com o app Câmera do celular (não é o WAiNK).','Os 5 murais liberam a garagem Southside Storage com o Grotti 1010 Cheetah dentro.'],
+en:['Stand in front of the 1010 mural named.','Photograph it with the phone Camera app (not WAiNK).','All 5 murals unlock the Southside Storage garage with the Grotti 1010 Cheetah inside.'],
+es:['Ponte frente al mural 1010 indicado.','Fotografíalo con la app Cámara del celular (no es WAiNK).','Los 5 murales desbloquean el garaje Southside Storage con el Grotti 1010 Cheetah dentro.']},
+look:{pt:'O mural com o número 1010 na parede indicada.',en:'The mural with the number 1010 on the wall named.',es:'El mural con el número 1010 en la pared indicada.'}},
+kenton:{steps:{pt:['Item de um conjunto do Kenton: use o detector de metais na área indicada e desenterre/pegue o item.','Venda os itens ao Kenton, em Key Lento; conjunto completo paga mais.','Completar 5 conjuntos conta para os 100%.'],
+en:['A Kenton set item: use the metal detector in the marked area and dig up/pick up the item.','Sell items to Kenton in Key Lento; a full set pays more.','Completing 5 sets counts toward 100%.'],
+es:['Objeto de un conjunto de Kenton: usa el detector de metales en la zona indicada y desentierra/recoge el objeto.','Vende los objetos a Kenton, en Key Lento: el conjunto completo paga más.','Completar 5 conjuntos cuenta para el 100%.']},
+look:{pt:'O ponto indicado na descrição; o detector apita mais forte perto do item.',en:'The spot named in the description; the detector beeps stronger near the item.',es:'El punto indicado en la descripción; el detector pita más fuerte cerca del objeto.'}},
+playlist:{steps:{pt:['Interaja com o ponto indicado na descrição para tocar a playlist única.'],
+en:['Interact at the spot named in the description to play the unique playlist.'],
+es:['Interactúa en el punto indicado en la descripción para reproducir la playlist única.']},
+look:{pt:'O aparelho/local de som indicado na descrição.',en:'The sound device/spot named in the description.',es:'El aparato/lugar de sonido indicado en la descripción.'}},
+vehicle:{steps:{pt:['Vá ao ponto exato: o veículo de destaque está parado onde a descrição indica.','Entre e dirija — veículos únicos e raros valem guardar numa garagem.','Se a descrição citar um conjunto (Set), ele faz parte de uma coleção temática de carros.'],
+en:['Go to the exact point: the standout vehicle is parked where the description says.','Get in and drive — unique and rare vehicles are worth storing in a garage.','If the description names a Set, it belongs to a themed car collection.'],
+es:['Ve al punto exacto: el vehículo destacado está estacionado donde dice la descripción.','Entra y conduce: los vehículos únicos y raros vale la pena guardarlos en un garaje.','Si la descripción nombra un Set, pertenece a una colección temática de autos.']},
+look:{pt:'O veículo parado no ponto — confira modelo e cor na descrição.',en:'The vehicle parked at the point — check the model and colour in the description.',es:'El vehículo estacionado en el punto: revisa el modelo y el color en la descripción.'}},
+weapon:{steps:{pt:['Vá ao ponto exato e pegue a arma onde a descrição indica (topo de torre, dentro de naufrágio, telhado...).','Armas de variante única são exclusivas daquele local.'],
+en:['Go to the exact point and pick the weapon up where the description says (tower top, inside a wreck, rooftop...).','Unique-variant weapons are exclusive to that spot.'],
+es:['Ve al punto exacto y recoge el arma donde dice la descripción (alto de una torre, dentro de un pecio, tejado...).','Las armas de variante única son exclusivas de ese lugar.']},
+look:{pt:'A arma apoiada/brilhando no ponto indicado na descrição.',en:'The weapon resting/glinting at the spot named in the description.',es:'El arma apoyada/brillando en el punto indicado en la descripción.'}},
+easteregg:{steps:{pt:['Siga a descrição deste ponto passo a passo — segredos costumam exigir uma ordem de interações.','Confira se há pré-requisito na descrição (missão, horário, objeto ou código de outro local).','Explore o cômodo/objeto final indicado para ver o segredo completo.'],
+en:['Follow this point description step by step — secrets usually need an order of interactions.','Check the description for prerequisites (mission, time of day, item or a code from elsewhere).','Explore the final room/object named to see the whole secret.'],
+es:['Sigue la descripción de este punto paso a paso: los secretos suelen exigir un orden de interacciones.','Revisa si la descripción pide un requisito (misión, hora, objeto o un código de otro lugar).','Explora la habitación/objeto final indicado para ver el secreto completo.']},
+look:{pt:'O objeto, cômodo ou detalhe estranho que a descrição destaca — é ele que dispara o segredo.',en:'The odd object, room or detail the description highlights — that is what triggers the secret.',es:'El objeto, habitación o detalle extraño que destaca la descripción: eso es lo que activa el secreto.'}}};
+function nearestLandmark(p){
+ if(!D||!D.points)return null;
+ var kinds={building:1,hotel:1,civic:1,nature:1,transport:1,safehouse:1};
+ var best=null,bd=626;
+ for(var i=0;i<D.points.length;i++){var q=D.points[i];
+  if(q===p||!kinds[q.k])continue;
+  var dx=q.x-p.x,dy=q.y-p.y,d=dx*dx+dy*dy;
+  if(d<bd){bd=d;best={q:q,dx:dx,dy:dy}}}
+ return best}
+function dirKey(dx,dy){
+ var ns=dy>2?'s':(dy<-2?'n':''),ew=dx>2?'e':(dx<-2?'w':'');
+ return ns+ew}
+function factChips(p){
+ var d=String(p.desc||''),t=DT(),out=[],m;
+ if(m=d.match(/Security:\s*(Low|Medium|High)/i))out.push('🛡️ '+t.security+': '+esc(trText(m[1])));
+ if(m=d.match(/Take value:\s*(\$[\d,]+(?:\s*-\s*\$[\d,]+)?)/i))out.push('💰 '+t.take+': '+esc(m[1]));
+ if(m=d.match(/about\s+(\d+)\s*m\s+under\s*water/i))out.push('🌊 '+t.depth+': ~'+m[1]+' m');
+ if(m=d.match(/Robbery:\s*([A-Za-z][A-Za-z ]*?)(?:;|\.|$)/i))out.push('🎯 '+t.robType+': '+esc(trText(m[1].trim())));
+ if(!out.length)return '';
+ return '<div class="factChips">'+out.map(function(c){return '<span class="fchip">'+c+'</span>'}).join('')+'</div>'}
+function lookSentence(p){
+ var d=String(p.desc||'');
+ if(!d)return '';
+ var parts=d.split(/(?<=[.!?])\s+/);
+ for(var i=0;i<parts.length;i++){
+  var s=parts[i].trim();
+  if(s.length>10&&s.length<220&&/(on top of|inside|behind|under|in the|on the|next to|between|at the|above|below|through|up the|down the|in front of|near the)/i.test(s))
+   return trText(s.replace(/;.*$/,'').trim())}
+ return ''}
+function guideHtml(p){
+ if(!PHASE1[p.k])return '';
+ var t=DT(),g=GUIDE[p.k],out='';
+ var lm=nearestLandmark(p);
+ var ref='<b>'+esc(p.d)+'</b>'+(p.a&&p.a!==p.d?' · '+esc(trText(p.a)):'');
+ if(lm)ref+='<br>'+esc(t.near)+' <b>'+esc(pName(lm.q))+'</b>'+(t.dirs[dirKey(lm.dx,lm.dy)]?' ('+esc(t.dirs[dirKey(lm.dx,lm.dy)])+')':'');
+ if(p.rl)ref+='<br>'+esc(t.realRef)+': '+esc(p.rl);
+ out+='<div class="refBox"><h3>'+esc(t.ref)+'</h3><p>'+ref+'</p></div>';
+ out+=factChips(p);
+ if(g){
+  var steps=g.steps[lang]||g.steps.pt;
+  out+='<div class="guideBox"><h3>'+esc(t.steps)+'</h3><ol class="gSteps">'
+   +steps.map(function(s){return '<li>'+esc(s)+'</li>'}).join('')+'</ol>';
+  var look=g.look[lang]||g.look.pt,cue=lookSentence(p);
+  if(cue&&look.indexOf(cue)<0)look+=' '+cue;
+  out+='<h3>'+esc(t.look)+'</h3><p>'+esc(look)+'</p></div>'}
+ if(p.rl)out+='<div class="photoBox"><h3>'+esc(t.photo)+'</h3><div class="photoSlot" data-rl="'+esc(p.rl)+'"></div></div>';
+ return out}
+function loadPhoto(body,p){
+ var slot=body?body.querySelector('.photoSlot'):null;
+ if(!slot||!p.rl)return;
+ var q=p.rl.split(',')[0].replace(/^\d+\s+/,'').trim();
+ if(!q){slot.parentElement.style.display='none';return}
+ var url='https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch='
+  +encodeURIComponent(q)+'&gsrnamespace=6&gsrlimit=1&prop=pageimages|info&inprop=url&piprop=thumbnail&pithumbsize=900&format=json&origin=*';
+ fetch(url).then(function(r){return r.json()}).then(function(j){
+  var pages=j&&j.query&&j.query.pages?Object.values(j.query.pages):[];
+  var pg=pages[0];
+  if(!pg||!pg.thumbnail){slot.parentElement.style.display='none';return}
+  slot.innerHTML='<img src="'+esc(pg.thumbnail.source)+'" alt="'+esc(pg.title.replace(/^File:/,''))+'" loading="lazy">'
+   +'<div class="meta" style="margin-top:6px">'+esc(DT().photo)+': <a target="_blank" rel="noopener" href="'+esc(pg.canonicalurl||pg.fullurl||'')+'">Wikimedia Commons</a></div>';
+ }).catch(function(){slot.parentElement.style.display='none'})}
+
 function safeCodeInfo(p){
  if(!p||p.k!=='safe')return null;
  var text=String(p.desc||''),events=[],memberSpans=[],oneOf=false,m;
@@ -2001,15 +2242,22 @@ function safeCodeInfo(p){
   if(!byCode[e.code]){byCode[e.code]={code:e.code,member:false,official:false};codes.push(byCode[e.code])}
   if(e.member)byCode[e.code].member=true;
   if(e.official)byCode[e.code].official=true});
+ if(!codes.length&&typeof SAFE_EXTRA!=='undefined'&&SAFE_EXTRA[p.id]){
+  var ex=SAFE_EXTRA[p.id],xcodes=ex.codes.map(function(cd){return{code:cd,member:true,official:false,guide:true}});
+  return{codes:xcodes,oneOf:false,guide:true,vary:!!ex.vary,
+   inGame:false,noCode:false,clue:false,store:false}}
  return{codes:codes,oneOf:oneOf,
   inGame:/code that is set in the game/i.test(text),
-  noCode:/no code (needed|required)|needs no code|no key or code was required/i.test(text)}}
+  noCode:/no code (needed|required)|needs no code|no key or code was required/i.test(text),
+  clue:/\bcode\b/i.test(text),
+  store:/store|shop|gas station|convenience|pawn|liquor|grocer|food mart|pharmacy|market|loan/i.test(String(p.n||'')+' '+text)}}
 function safeCodeHtml(p){
  var info=safeCodeInfo(p);if(!info)return '';
  var t=DT();
  if(info.codes.length){
   var note='';
-  if(info.oneOf)note=t.codeOneOf;
+  if(info.guide)note=t.codeGuides+(info.vary?' '+t.codeVary:'');
+  else if(info.oneOf)note=t.codeOneOf;
   else if(info.codes.some(function(c){return c.member&&!c.official}))note=t.codeMember;
   else if(info.codes.length>1)note=t.codeVary;
   return '<div class="safeCodeBox"><div class="scTitle">'
@@ -2018,9 +2266,11 @@ function safeCodeHtml(p){
      return '<span class="safeCodeNum">'+esc(c.code)+'</span>'}).join('')+'</div>'
    +(note?'<div class="scNote">'+esc(note)+'</div>':'')+'</div>'}
  var title,txt;
- if(info.inGame){title=t.codeInGame;txt=t.codeInGameTxt}
- else if(info.noCode){title=t.noCode;txt=t.noCodeTxt}
- else{title=t.codeUnknown;txt=String(p.desc||'').trim()?t.codeUnknownTxt:t.codeUnknownNoDesc}
+ if(info.noCode){title=t.noCode;txt=t.noCodeTxt}
+ else if(info.inGame){title=t.codeInGame;txt=t.codeInGameTxt}
+ else if(info.clue){title=t.codeInGame;txt=t.codeClueTxt}
+ else if(info.store){title=t.codeRandom;txt=t.codeRandomTxt}
+ else{title=t.codeNotPub;txt=t.codeNotPubTxt}
  return '<div class="safeCodeBox noCode"><div class="scTitle">'+esc(title)+'</div>'
   +'<div class="scNote">'+esc(txt)+'</div></div>'}
 function howToHtml(p){
@@ -2034,7 +2284,7 @@ function howToHtml(p){
   txt=info.codes.length>1?t.codesUse:t.codeUse;
  else txt=pDesc(p).replace(/\s*\.;\s*/g,'. ').trim();
  if(txt&&!/[.!?…]$/.test(txt))txt+='.';
- return '<div class="howTo"><h3>'+esc(t.how)+'</h3><p>'+esc(txt)+'</p></div>'}
+ return '<div class="howTo"><h3>'+esc(t.how)+'</h3><p>'+esc(txt)+'</p></div>'+guideHtml(p)}
 /* ===== PAINEL MINIMIZAVEL (bottom sheet) =====
    Arrastar a alca para baixo minimiza para uma barrinha com o nome;
    arrastar/tocar para cima ou o botao ▲ restaura sem perder aba nem
@@ -2134,7 +2384,7 @@ function openDetail(p,expand){
  $('detailX').onclick=closeDetail;
  initSheet(el,detailMin,function(v){detailMin=v});
  var body=$('tabBody');
- if(tab==='info')body.innerHTML=howToHtml(p);
+ if(tab==='info'){body.innerHTML=howToHtml(p);loadPhoto(body,p)}
  else{
   /* principal: vídeo/busca ESPECÍFICO deste ponto; curado é complemento */
   var html='<div class="vlabel">🎯 '+esc(T().ownVideo)+'</div>';
